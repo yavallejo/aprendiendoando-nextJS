@@ -10,6 +10,7 @@ export const translations = {
     nav: {
       about: 'Sobre mí',
       videos: 'Videos',
+      games: 'Juegos',
       contact: 'Contacto',
       subscribe: 'Suscribirme',
       subscribeAria: 'Suscribirse al canal de YouTube',
@@ -106,6 +107,15 @@ export const translations = {
       submit: 'Enviar mensaje',
       submitErrorClient: 'Error al enviar el formulario',
     },
+    games: {
+      title: 'Juegos',
+      subtitle: 'Juegos casuales hechos por mí, gratis y sin descargar.',
+      play: 'Jugar',
+      fullscreen: 'Pantalla completa',
+      back: 'Volver a juegos',
+      alsoOn: 'También en',
+      frameTitle: 'Juego',
+    },
     footer: {
       tagline:
         'Comunidad de desarrolladores aprendiendo y creciendo juntos.',
@@ -118,6 +128,7 @@ export const translations = {
     nav: {
       about: 'About',
       videos: 'Videos',
+      games: 'Games',
       contact: 'Contact',
       subscribe: 'Subscribe',
       subscribeAria: 'Subscribe to the YouTube channel',
@@ -213,6 +224,15 @@ export const translations = {
       sending: 'Sending...',
       submit: 'Send message',
       submitErrorClient: 'Error submitting the form',
+    },
+    games: {
+      title: 'Games',
+      subtitle: 'Casual games I made: free, no download needed.',
+      play: 'Play',
+      fullscreen: 'Fullscreen',
+      back: 'Back to games',
+      alsoOn: 'Also on',
+      frameTitle: 'Game',
     },
     footer: {
       tagline:
