@@ -1,0 +1,14 @@
+Word Float! — credits and licenses
+
+Fonts (bundled, Latin subset, woff2)
+- Baloo 2 ExtraBold — Copyright The Baloo 2 Project Authors. SIL Open Font License 1.1 (see fonts/OFL-Baloo2.txt)
+- Nunito Black — Copyright The Nunito Project Authors. SIL Open Font License 1.1 (see fonts/OFL-Nunito.txt)
+
+Sound effects
+- All sound effects are synthesized at runtime with the Web Audio API (original, no sample files).
+
+Graphics
+- Character, balloons and UI are drawn procedurally in code (original).
+
+Engine
+- Phaser 4 — MIT License — https://phaser.io
