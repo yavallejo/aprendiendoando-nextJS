@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, startTransition } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { ThemeToggle } from './ThemeToggle'
@@ -11,16 +12,19 @@ import { Menu, X, Youtube } from 'lucide-react'
 
 const YOUTUBE_SUBSCRIBE_URL = 'https://www.youtube.com/@AprendiendoAndo?sub_confirmation=1'
 
+// '/#x' anchors work from any page (e.g. /games); on the home page they scroll in place.
 const NAV_ITEMS = [
-  { key: 'nav.about', href: '#about-me' },
-  { key: 'nav.videos', href: '#videos' },
-  { key: 'nav.contact', href: '#contact' },
+  { key: 'nav.about', href: '/#about-me' },
+  { key: 'nav.videos', href: '/#videos' },
+  { key: 'nav.games', href: '/games' },
+  { key: 'nav.contact', href: '/#contact' },
 ]
 
 const STICKY_SCROLL_THRESHOLD = 20
 
 export function Header() {
   const { t } = useLanguage()
+  const pathname = usePathname()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const headerRef = useRef(null)
@@ -285,6 +289,8 @@ export function Header() {
           <Link
             href="/"
             onClick={(e) => {
+              // on the home page the logo scrolls to the top; elsewhere it navigates home
+              if (pathname !== '/') return
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
