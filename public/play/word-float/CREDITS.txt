@@ -5,7 +5,13 @@ Fonts (bundled, Latin subset, woff2)
 - Nunito Black — Copyright The Nunito Project Authors. SIL Open Font License 1.1 (see fonts/OFL-Nunito.txt)
 
 Sound effects
-- All sound effects are synthesized at runtime with the Web Audio API (original, no sample files).
+- Recorded samples in sfx/ (converted to MP3 mono 96 kbps, trimmed):
+  - tap, thump, sparkle, nope, power_lupa, power_escoba, power_escudo: Kenney "Interface Sounds" and "Impact Sounds" — Kenney (kenney.nl) — CC0 1.0
+  - jingle_win, jingle_lose: Kenney "Music Jingles" — Kenney (kenney.nl) — CC0 1.0
+  - pop_big: "3 Pop Sounds" — OpenGameArt.org (opengameart.org/content/3-pop-sounds) — CC0 1.0
+  - deflate: "Balloon Sounds" — OpenGameArt.org (opengameart.org/content/balloon-sounds) — CC0 1.0
+  - music_loop: "Ice cream truck chiptune (C major, 144 BPM)" — chungus43A (freesound.org/people/chungus43A/sounds/846171) — CC0 1.0
+- The musical layer (streak notes, heartbeat, Floaty's voice) is synthesized at runtime with the Web Audio API (original); the music loop is the recorded sample above.
 
 Graphics
 - Character, balloons and UI are drawn procedurally in code (original).
