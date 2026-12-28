@@ -17,7 +17,8 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 
 ## Conventions
 
-- All visible copy goes in `src/lib/i18n.js`, in both `es` (default) and `en`, and is read with `t()` from `useLanguage()`. That is client-only state from localStorage, so server components and page `metadata` are Spanish only.
+- All visible copy goes in `src/lib/i18n.js`, in both `es` (default) and `en`, and is read with `t()` from `useLanguage()`. That is client-only state from localStorage, so server components and page `metadata` are Spanish only. Long text for `/about`, `/privacy` and `/terms` lives in `src/data/pages.js`.
+- If a change alters what the site collects, stores in the browser or sends to third parties, update the privacy policy in `src/data/pages.js` (both languages and its date).
 - `useScrollAnimations` (`src/lib/gsap-config.js`) fades in every `<section>` on the page except the first. A section with its own entrance animation needs `data-skip-reveal` on it or an ancestor.
 - Animations must respect `prefers-reduced-motion`. Lenis and the scroll reveals are also off below 768px and with data saver.
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -225,6 +226,12 @@ export function ContactSection() {
                     </span>
                   )}
                 </Button>
+                <p className="text-xs text-muted-foreground text-center">
+                  {t('contact.consent')}{' '}
+                  <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+                    {t('contact.consentLink')}
+                  </Link>.
+                </p>
               </form>
             </Card>
           </div>

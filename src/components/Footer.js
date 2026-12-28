@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Youtube, Twitter, Github, Linkedin } from 'lucide-react'
 import { useLanguage } from '@/components/LanguageProvider'
 
@@ -12,13 +13,17 @@ const socialLinks = [
 ]
 
 const NAV_ITEMS = [
-  { key: 'nav.about', href: '#about-me' },
-  { key: 'nav.videos', href: '#videos' },
-  { key: 'nav.contact', href: '#contact' },
+  { key: 'nav.about', href: '/about' },
+  { key: 'nav.videos', href: '/#videos' },
+  { key: 'nav.games', href: '/games' },
+  { key: 'nav.contact', href: '/#contact' },
+  { key: 'footer.privacy', href: '/privacy' },
+  { key: 'footer.terms', href: '/terms' },
 ]
 
 export function Footer() {
   const { t } = useLanguage()
+  const pathname = usePathname()
 
   return (
     <footer className="border-t border-border/50">
@@ -29,6 +34,7 @@ export function Footer() {
             <Link
               href="/"
               onClick={(e) => {
+                if (pathname !== '/') return
                 e.preventDefault()
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }}

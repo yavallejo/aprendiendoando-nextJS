@@ -105,6 +105,8 @@ export const translations = {
       sending: 'Enviando...',
       submit: 'Enviar mensaje',
       submitErrorClient: 'Error al enviar el formulario',
+      consent: 'Al enviar, autorizas el uso de tus datos para responderte, según la',
+      consentLink: 'política de privacidad',
     },
     games: {
       title: 'Juegos',
@@ -121,6 +123,11 @@ export const translations = {
       copyright: 'Todos los derechos reservados.',
       madeWith: 'Hecho con',
       forCommunity: 'para la comunidad',
+      privacy: 'Privacidad y cookies',
+      terms: 'Términos de uso',
+    },
+    pages: {
+      updated: 'Última actualización:',
     },
   },
   en: {
@@ -222,6 +229,8 @@ export const translations = {
       sending: 'Sending...',
       submit: 'Send message',
       submitErrorClient: 'Error submitting the form',
+      consent: 'By sending, you authorize the use of your data to reply to you, under the',
+      consentLink: 'privacy policy',
     },
     games: {
       title: 'Games',
@@ -238,6 +247,11 @@ export const translations = {
       copyright: 'All rights reserved.',
       madeWith: 'Made with',
       forCommunity: 'for the community',
+      privacy: 'Privacy and cookies',
+      terms: 'Terms of use',
+    },
+    pages: {
+      updated: 'Last updated:',
     },
   },
 }
