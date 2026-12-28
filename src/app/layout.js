@@ -39,6 +39,10 @@ export const metadata = {
   alternates: {
     canonical: siteUrl,
   },
+  other: {
+    // Site ownership for AdSense; the seller line lives in public/ads.txt
+    'google-adsense-account': 'ca-pub-7099838184920040',
+  },
 }
 
 export default function RootLayout({ children }) {

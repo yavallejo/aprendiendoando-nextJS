@@ -16,6 +16,11 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    ...['about', 'privacy', 'terms'].map((page) => ({
+      url: `${siteUrl}/${page}`,
+      changeFrequency: 'yearly',
+      priority: page === 'about' ? 0.6 : 0.2,
+    })),
     ...GAMES.map((g) => ({
       url: `${siteUrl}/games/${g.slug}`,
       lastModified: new Date(),
