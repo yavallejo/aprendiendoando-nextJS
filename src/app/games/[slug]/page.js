@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { GameGuide } from '@/components/GameGuide'
 import { GamePlayer } from '@/components/GamePlayer'
 import { GAMES, getGame } from '@/data/games'
 
@@ -31,6 +32,7 @@ export default async function GamePage({ params }) {
       <Header />
       <main style={{ paddingTop: 'var(--header-height)' }}>
         <GamePlayer game={game} />
+        <GameGuide slug={game.slug} />
       </main>
       <Footer />
     </div>

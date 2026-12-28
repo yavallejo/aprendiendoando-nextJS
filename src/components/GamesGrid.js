@@ -13,6 +13,7 @@ export function GamesGrid() {
     <section className="max-w-6xl mx-auto px-6 py-16">
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">{t('games.title')}</h1>
       <p className="mt-3 text-lg text-muted-foreground">{t('games.subtitle')}</p>
+      <p className="mt-3 max-w-2xl text-muted-foreground">{t('games.about')}</p>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {GAMES.map((game) => (
           <Card key={game.slug} className="overflow-hidden rounded-2xl transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg">
