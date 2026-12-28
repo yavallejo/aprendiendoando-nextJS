@@ -1,0 +1,83 @@
+export const meta = {
+  title: 'Evita que tu Mac se duerma con Amphetamine y Raycast',
+  description:
+    'Configura sesiones de trabajo de 8 horas con Amphetamine, contrólalas con el teclado desde Raycast y conoce la alternativa que ya trae macOS.',
+  date: '2026-12-28',
+  videoId: '2K_gYmZBMHo',
+}
+
+Si dejas de usar tu Mac unos minutos, la pantalla se apaga y el equipo entra en reposo. Es útil para ahorrar batería, pero molesto durante una grabación, una descarga larga o un proceso que tarda. Te muestro cómo lo resuelvo con [Amphetamine](https://apps.apple.com/es/app/amphetamine/id937984704) y cómo lo controlo desde Raycast.
+
+## Qué hace Amphetamine
+
+Amphetamine es una aplicación gratuita de la Mac App Store que mantiene el equipo despierto durante una **sesión**. Mientras la sesión está activa, tu Mac ignora el reposo automático; cuando termina, todo vuelve a la normalidad.
+
+Una sesión puede durar:
+
+- un tiempo fijo, por ejemplo 8 horas;
+- hasta una hora concreta;
+- mientras se descarga un archivo o una aplicación está abierta;
+- de forma indefinida, hasta que la detengas.
+
+La diferencia con cambiar los ajustes de energía de macOS es que no tienes que acordarte de restaurarlos.
+
+## Configúrala para tu jornada
+
+Instálala desde la App Store y abre sus preferencias desde el icono de la barra de menús. Esto es lo que cambio yo:
+
+1. **Abrir al iniciar sesión**, para que siempre esté disponible.
+2. **Duración por defecto: 8 horas.** Viene como indefinida. Prefiero un límite, porque si olvido detenerla se apaga sola al final del día.
+3. **Mover el cursor** cada 5 minutos, después de 5 minutos de inactividad. macOS pide un permiso para que la aplicación controle el cursor.
+4. **Mostrar el tiempo restante** en la barra de menús, para saber de un vistazo si hay una sesión activa.
+
+El tercer punto es opcional. Actívalo solo si algún programa se bloquea por inactividad aunque la pantalla siga encendida. Si tu equipo es de una empresa, revisa antes su política de seguridad: el bloqueo automático suele estar ahí por una razón.
+
+## Contrólala desde Raycast
+
+Abrir el menú con el ratón cada mañana interrumpe. Con [la extensión de Amphetamine para Raycast](https://www.raycast.com/gstvds/amphetamine) lo haces desde el teclado. Necesitas tener Amphetamine instalada antes.
+
+1. Abre Raycast, busca la extensión en su Store e instálala.
+2. Ejecuta **Start New Session** y pulsa Enter.
+3. La primera vez, macOS pregunta si Raycast puede controlar Amphetamine. Pulsa **Permitir**.
+4. Comprueba en la barra de menús que la sesión empezó.
+
+Estos son los comandos que incluye:
+
+- **Start New Session** y **Quick Start Session**: inician una sesión.
+- **Configure New Session**: inicia una con otros valores.
+- **Get Remaining Time**: muestra cuánto falta.
+- **End Current Session**: la termina.
+
+Si usas uno a diario, asígnale un atajo de teclado en los ajustes de Raycast.
+
+## La alternativa que ya tienes: caffeinate
+
+macOS incluye un comando que hace lo básico sin instalar nada:
+
+```bash
+caffeinate -di -t 28800
+```
+
+- `-d` evita que se apague la pantalla.
+- `-i` evita que el sistema entre en reposo por inactividad.
+- `-t` indica la duración en segundos: 28800 son 8 horas.
+
+También puede acompañar a otro comando y terminar con él, que es como resulta más útil al programar:
+
+```bash
+caffeinate -i yarn build
+```
+
+Para detenerlo antes de tiempo, pulsa Control + C.
+
+¿Cuál elegir? `caffeinate` es suficiente para un proceso puntual en la terminal. Amphetamine es más cómoda para toda la jornada, porque ves el tiempo restante y no depende de una ventana abierta.
+
+## Problemas comunes
+
+**La pantalla se apaga con la sesión activa.** Revisa en las preferencias de Amphetamine si la sesión permite que la pantalla se apague. Es una opción aparte del reposo del equipo.
+
+**Se duerme al cerrar la tapa.** Es el comportamiento normal de un portátil. Amphetamine tiene un modo para pantalla cerrada; en los Mac con Apple Silicon requiere una descarga adicional. No lo uses con el equipo dentro de una mochila, porque puede calentarse.
+
+**Raycast no inicia la sesión.** Abre Ajustes del Sistema → Privacidad y seguridad → Automatización y comprueba que Raycast tenga permiso sobre Amphetamine.
+
+**La batería dura menos.** Es de esperar: el equipo no descansa. Conecta el cargador en las sesiones largas y termínalas cuando acabes.

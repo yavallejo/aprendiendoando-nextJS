@@ -22,6 +22,12 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 - `useScrollAnimations` (`src/lib/gsap-config.js`) fades in every `<section>` on the page except the first. A section with its own entrance animation needs `data-skip-reveal` on it or an ancestor.
 - Animations must respect `prefers-reduced-motion`. Lenis and the scroll reveals are also off below 768px and with data saver.
 
+## Blog
+
+- Articles are Spanish-only MDX files in `src/content/blog/<slug>.mdx` that export `meta` (`title`, `description`, `date`, `videoId`). Adding a file publishes it to `/blog` and the sitemap.
+- They are based on Yan's own videos. Check prices, versions and commands against official sources, and do not invent personal experience.
+- Link to YouTube videos instead of embedding the player, which would add third-party cookies.
+
 ## Games
 
 - `public/play/<slug>/` is build output; do not edit it. The source is the separate `playables-youtube` repo: run `npm run build:web` in the game's folder there and replace the directory with its `dist/`. JS filenames are hashed, so remove the old bundle.

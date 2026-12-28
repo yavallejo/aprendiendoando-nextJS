@@ -10,6 +10,7 @@ export const translations = {
     nav: {
       about: 'Sobre mí',
       videos: 'Videos',
+      blog: 'Artículos',
       games: 'Juegos',
       contact: 'Contacto',
       subscribe: 'Suscribirme',
@@ -134,6 +135,7 @@ export const translations = {
     nav: {
       about: 'About',
       videos: 'Videos',
+      blog: 'Articles',
       games: 'Games',
       contact: 'Contact',
       subscribe: 'Subscribe',

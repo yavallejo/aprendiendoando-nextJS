@@ -16,6 +16,7 @@ const YOUTUBE_SUBSCRIBE_URL = 'https://www.youtube.com/@AprendiendoAndo?sub_conf
 const NAV_ITEMS = [
   { key: 'nav.about', href: '/#about-me' },
   { key: 'nav.videos', href: '/#videos' },
+  { key: 'nav.blog', href: '/blog' },
   { key: 'nav.games', href: '/games' },
   { key: 'nav.contact', href: '/#contact' },
 ]

@@ -15,6 +15,7 @@ const socialLinks = [
 const NAV_ITEMS = [
   { key: 'nav.about', href: '/about' },
   { key: 'nav.videos', href: '/#videos' },
+  { key: 'nav.blog', href: '/blog' },
   { key: 'nav.games', href: '/games' },
   { key: 'nav.contact', href: '/#contact' },
   { key: 'footer.privacy', href: '/privacy' },
