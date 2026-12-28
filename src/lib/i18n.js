@@ -117,6 +117,8 @@ export const translations = {
       back: 'Volver a juegos',
       alsoOn: 'También en',
       frameTitle: 'Juego',
+      about:
+        'Los diseño y programo yo, y funcionan en el teléfono y en el computador, sin registrarte. Cada juego tiene su propia página con las reglas, consejos y respuestas a las dudas más comunes. Tu progreso se guarda en el navegador.',
     },
     footer: {
       tagline:
@@ -242,6 +244,8 @@ export const translations = {
       back: 'Back to games',
       alsoOn: 'Also on',
       frameTitle: 'Game',
+      about:
+        'I design and code them myself, and they work on phones and computers with no sign-up. Each game has its own page with the rules, tips and answers to common questions. Your progress is saved in your browser.',
     },
     footer: {
       tagline:
