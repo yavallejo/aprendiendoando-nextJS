@@ -1,0 +1,115 @@
+export const meta = {
+  title: 'Claves SSH en Mac: conecta GitHub sin escribir contraseñas',
+  description:
+    'Genera una clave SSH con el tipo que GitHub recomienda ahora, guárdala en el llavero de macOS, añádela a tu cuenta y comprueba la conexión.',
+  date: '2026-12-28',
+  videoId: 'eRgniwH5DpQ',
+}
+
+Con una clave SSH, tu Mac se identifica ante GitHub sin pedirte usuario ni token en cada `git push`. Se configura una vez y son cinco pasos. Funcionan en cualquier terminal: en el video uso Warp, pero la aplicación Terminal de macOS sirve igual.
+
+## Cómo funciona
+
+Se crean dos archivos que van juntos:
+
+- **La clave privada** se queda en tu Mac. No la compartas ni la subas a un repositorio.
+- **La clave pública**, que termina en `.pub`, es la que entregas a GitHub.
+
+## 1. Revisa si ya tienes una
+
+```bash
+ls -al ~/.ssh
+```
+
+Si ves una pareja como `id_ecdsa` e `id_ecdsa.pub`, o `id_ed25519` e `id_ed25519.pub`, ya tienes clave y puedes saltar al paso 3 usando ese nombre. Si la carpeta no existe, es que aún no has creado ninguna.
+
+## 2. Genera la clave
+
+```bash
+ssh-keygen -t ecdsa -b 384 -C "tu-correo@ejemplo.com"
+```
+
+Este es el comando que muestra hoy [la documentación de GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent). Muchos tutoriales usan `-t ed25519`; si ya tienes una clave de ese tipo, no necesitas cambiarla.
+
+La terminal te hará dos preguntas:
+
+1. **Dónde guardarla.** Pulsa Enter para aceptar la ubicación propuesta. Si avisa de que el archivo ya existe, no lo sobrescribas: perderías la clave anterior.
+2. **Una frase de contraseña.** Es opcional, pero recomendable. Protege la clave si alguien accede a tus archivos, y en el siguiente paso el llavero la recordará por ti.
+
+## 3. Guárdala en el llavero de macOS
+
+Abre el archivo de configuración. El primer comando lo crea si no existe:
+
+```bash
+touch ~/.ssh/config
+open -e ~/.ssh/config
+```
+
+Añade este bloque y guarda:
+
+```bash
+Host github.com
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ecdsa
+```
+
+Ahora carga la clave:
+
+```bash
+ssh-add --apple-use-keychain ~/.ssh/id_ecdsa
+```
+
+Si no pusiste frase de contraseña, quita la línea `UseKeychain` y ejecuta `ssh-add` sin la opción `--apple-use-keychain`.
+
+## 4. Añade la clave pública a GitHub
+
+Cópiala al portapapeles. Fíjate en que termina en `.pub`:
+
+```bash
+pbcopy < ~/.ssh/id_ecdsa.pub
+```
+
+1. En GitHub, haz clic en tu foto de perfil y abre **Settings**.
+2. En la sección **Access**, entra en **SSH and GPG keys**.
+3. Pulsa **New SSH key**.
+4. En **Title** pon un nombre que identifique el equipo, como «MacBook personal».
+5. Deja el tipo en **Authentication**, pega la clave en **Key** y guarda.
+
+## 5. Comprueba la conexión
+
+```bash
+ssh -T git@github.com
+```
+
+La primera vez verás un aviso con la huella del servidor. Antes de escribir `yes`, compárala con [las que publica GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). La de tipo Ed25519 es:
+
+```bash
+SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+```
+
+Si todo está bien, GitHub te saluda por tu nombre de usuario: `You've successfully authenticated, but GitHub does not provide shell access`. No es un error; significa que la clave funciona.
+
+## Cambia tus repositorios de HTTPS a SSH
+
+Los que clonaste con HTTPS seguirán usando HTTPS. Compruébalo dentro del proyecto:
+
+```bash
+git remote -v
+```
+
+Si la dirección empieza por `https://`, cámbiala con tu usuario y el nombre del repositorio:
+
+```bash
+git remote set-url origin git@github.com:USUARIO/REPOSITORIO.git
+```
+
+## Problemas comunes
+
+**`Permission denied (publickey)`.** GitHub no reconoce la clave. Revisa que hayas pegado el archivo `.pub` correcto y que `IdentityFile` apunte a la misma clave.
+
+**`illegal option -- apple-use-keychain`.** Estás usando un `ssh-add` que no es el de Apple, normalmente uno instalado con Homebrew. Llama al del sistema con `/usr/bin/ssh-add`.
+
+**`Bad configuration option: usekeychain`.** Añade la línea `IgnoreUnknown UseKeychain` dentro del bloque `Host github.com`.
+
+¿Todavía no tienes Git? Empieza por [instalarlo con Homebrew](/blog/instalar-git-mac-homebrew).

@@ -1,0 +1,106 @@
+export const meta = {
+  title: 'Configura php.validate.executablePath en VS Code (Windows y Mac)',
+  description:
+    'Soluciona el aviso «Cannot validate since a PHP installation could not be found» en VS Code con XAMPP o Homebrew, paso a paso.',
+  date: '2026-12-28',
+  videoId: 'TKYpho9biSc',
+}
+
+Abres un archivo PHP en Visual Studio Code y aparece este aviso:
+
+```bash
+Cannot validate since a PHP installation could not be found. Use the setting 'php.validate.executablePath' to configure the PHP executable.
+```
+
+El editor no está roto. VS Code revisa tus archivos con el propio PHP, ejecutando `php -l`, y no sabe dónde está instalado. Hay que indicárselo.
+
+## 1. Averigua dónde está PHP
+
+**En Windows**, abre el símbolo del sistema:
+
+```bash
+where php
+```
+
+Si usas XAMPP en su carpeta habitual y el comando no encuentra nada, la ruta es `C:\xampp\php\php.exe`.
+
+**En Mac**, abre la terminal:
+
+```bash
+which php
+```
+
+Estas son las rutas más comunes:
+
+- Homebrew en un Mac con Apple Silicon: `/opt/homebrew/bin/php`
+- XAMPP: `/Applications/XAMPP/xamppfiles/bin/php`
+
+Si no aparece ninguna, probablemente no tienes PHP. macOS lo incluía, pero [dejó de hacerlo en la versión 12 (Monterey)](https://www.php.net/manual/en/install.macosx.php). Puedes instalarlo con Homebrew:
+
+```bash
+brew install php
+```
+
+## 2. Añade la ruta en VS Code
+
+1. Abre la configuración con Control + coma, o Command + coma en Mac.
+2. Busca `php.validate`.
+3. En **PHP › Validate: Executable Path**, pulsa **Editar en settings.json**.
+4. Añade la ruta que encontraste.
+
+En Windows con XAMPP:
+
+```json
+{
+  "php.validate.executablePath": "C:/xampp/php/php.exe"
+}
+```
+
+En Mac con Homebrew:
+
+```json
+{
+  "php.validate.executablePath": "/opt/homebrew/bin/php"
+}
+```
+
+En Windows usa barras normales, como en el ejemplo. Si prefieres las invertidas, escríbelas dobles (`C:\\xampp\\php\\php.exe`), porque en JSON una sola inicia una secuencia de escape.
+
+Si el archivo ya tenía otras opciones, no pegues las llaves de nuevo: añade solo la línea y separa cada opción con una coma.
+
+## 3. Comprueba que funciona
+
+Crea un archivo `prueba.php` con un error a propósito. Falta el punto y coma:
+
+```php
+<?php
+echo "Hola"
+echo "Mundo";
+```
+
+Guárdalo. VS Code debe subrayar el error y mostrarlo en el panel **Problemas**. Si lo corriges y guardas otra vez, desaparece.
+
+También puedes hacer la misma revisión desde la terminal:
+
+```bash
+php -l prueba.php
+```
+
+## Las otras opciones del validador
+
+Según [la documentación de VS Code](https://code.visualstudio.com/docs/languages/php), hay dos más:
+
+- `php.validate.run` decide cuándo revisar. Por defecto es `onSave`, al guardar. Con `onType` lo hace mientras escribes.
+- `php.validate.enable` apaga la revisión con el valor `false`. Tiene sentido si una extensión ya detecta los errores.
+
+## Si el aviso continúa
+
+**La ruta apunta a la carpeta.** Tiene que terminar en el ejecutable: `php.exe` en Windows y `php` en Mac.
+
+**La ruta no existe.** Pégala en la terminal seguida de `-v`. Si muestra la versión de PHP, es correcta.
+
+**Lo configuraste en otro sitio.** Una opción guardada en el espacio de trabajo se impone a la de usuario. Busca `php.validate` en la configuración y revisa ambas pestañas.
+
+**Trabajas en un contenedor o por SSH.** La ruta debe ser la de PHP dentro de ese entorno, no la de tu computador.
+
+Este validador solo encuentra errores de sintaxis. No detecta funciones mal escritas ni fallos de lógica: para eso necesitas una extensión de PHP más completa.
