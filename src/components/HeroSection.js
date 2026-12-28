@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Button } from '@/components/ui/button'
 import { BGPattern } from '@/components/ui/bg-pattern'
 import { useLanguage } from '@/components/LanguageProvider'
-import { Youtube, ArrowRight } from 'lucide-react'
+import { Youtube } from 'lucide-react'
 
 const subscriberEstimate =
   typeof process.env.NEXT_PUBLIC_YOUTUBE_SUBSCRIBERS_ESTIMATE === 'string' &&
@@ -143,7 +143,7 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pb-8"
+      className="relative isolate min-h-screen flex items-center justify-center overflow-hidden pb-8"
       style={{
         background: `
           radial-gradient(
@@ -156,9 +156,6 @@ export function HeroSection() {
     >
       {/* Visual pattern overlay. `bg-pattern.js` leverages native Next.js UI conventions via `shadcn/ui` */}
       <BGPattern variant="grid" mask="fade-edges" fill="hsl(var(--accent-brand)/0.05)" />
-      
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-linear-to-b from-transparent via-background to-background pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 md:py-28 text-center">
         {/* Hero badge */}
@@ -185,29 +182,17 @@ export function HeroSection() {
           {t('hero.subheadline')}
         </p>
 
-        {/* Primary CTA buttons */}
+        {/* Primary CTA */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button
             size="lg"
             asChild
-            className="h-12 px-8 text-base rounded-full bg-[hsl(var(--accent-brand))] text-[hsl(var(--accent-brand-foreground))] hover:opacity-90 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:scale-105 active:scale-[0.98]"
-          >
-            <a href="#premium-courses">
-              {t('hero.ctaCourses')}
-              <ArrowRight size={18} className="ml-2" />
-            </a>
-          </Button>
-          <Button
-            asChild
-            variant="ghost"
-            size="lg"
-            className="h-12 px-8 text-base rounded-full text-muted-foreground hover:text-foreground border border-border/50 bg-accent/5 transition-[color,transform] duration-200 ease-out hover:scale-[1.02]"
+            className="h-12 px-8 text-base rounded-full bg-[hsl(var(--accent-brand))] text-[hsl(var(--accent-brand-foreground))] hover:bg-[hsl(var(--accent-brand))] hover:opacity-90 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:scale-105 active:scale-[0.98]"
           >
             <a
               href="https://www.youtube.com/@AprendiendoAndo?sub_confirmation=1"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2"
             >
               <Youtube size={20} />
               {t('hero.ctaYoutube')}
@@ -222,7 +207,7 @@ export function HeroSection() {
               <div key={index} className="text-center">
                 <div className="text-3xl md:text-4xl font-bold text-foreground mb-1">
                   <span ref={(el) => { numberRefs.current[index] = el }}>
-                    0{stat.suffix}
+                    {stat.num.toLocaleString(numberLocale) + stat.suffix}
                   </span>
                 </div>
                 <div className="text-sm text-muted-foreground capitalize">

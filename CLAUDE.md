@@ -28,9 +28,9 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 
 ## Gotchas
 
-- shadcn color classes (`bg-background`, `text-muted-foreground`, `bg-card`...) appear throughout the code but generate no CSS: Tailwind v4 needs `--color-*` entries in `@theme` (`src/styles/globals.css`), and only fonts are there. `tailwind.config.js` is not loaded. Use `bg-[hsl(var(--accent-brand))]` style values when a color has to show.
-- `CoursesSection` and `src/data/courses.js` are not rendered anywhere, but the hero still links to `#premium-courses`.
-- When `/api/youtube` returns no videos, the UI shows made-up placeholder videos, so a populated grid does not prove the API works.
+- `tailwind.config.js` is not loaded (Tailwind v4). A new color token needs its variable in `:root` and `.dark` plus a `--color-*` entry in `@theme inline`, all in `src/styles/globals.css`.
+- Never load a component that wraps `children` in `src/app/providers.js` with `ssr: false`: every page's server HTML becomes empty. Check with `curl`, not the browser.
+- `CoursesSection` and `src/data/courses.js` are not rendered or linked anywhere.
 - `/api/contact` sends real email, with a copy to the address typed in the form.
 - Some docs are outdated. The contact route is `src/app/api/contact/route.js`, not `src/pages/`. `YOUTUBE_API_KEY` in `docs/API_SETUP.md` is unused; the variables actually read are:
   - `RESEND_API_KEY`, `CONTACT_EMAIL`
