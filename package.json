@@ -13,7 +13,8 @@
     "build": "next build",
     "build:analyze": "ANALYZE=true next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "prepare": "husky"
   },
   "dependencies": {
     "@radix-ui/react-label": "2.1.8",
@@ -34,9 +35,12 @@
     "tailwind-merge": "3.4.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@next/bundle-analyzer": "16.1.7",
     "@tailwindcss/postcss": "4.1.18",
     "autoprefixer": "10.4.23",
+    "husky": "9.1.7",
     "postcss": "8.5.6",
     "tailwindcss": "4.1.18",
     "typescript": "5.9.3"
