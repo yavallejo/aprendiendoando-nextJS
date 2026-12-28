@@ -15,18 +15,18 @@ export function YouTubeSection() {
   const subscriberCount = data?.subscriberCount ?? null
   const videos = data?.videos ?? []
 
-  // Placeholder videos for when the API is not configured
-  const placeholderVideos = [
-    { id: '1', title: 'Building your first project with Next.js 14', thumbnail: null, publishedAt: '2024-01-15' },
-    { id: '2', title: 'Tailwind CSS: Advanced tips and tricks', thumbnail: null, publishedAt: '2024-01-10' },
-    { id: '3', title: 'React Server Components explained', thumbnail: null, publishedAt: '2024-01-05' },
-    { id: '4', title: 'Deploying applications on Vercel', thumbnail: null, publishedAt: '2024-01-01' },
-    { id: '5', title: 'TypeScript for beginners', thumbnail: null, publishedAt: '2023-12-28' },
-    { id: '6', title: 'Build a professional portfolio', thumbnail: null, publishedAt: '2023-12-20' },
-  ]
-
-  const displayVideos = videos.length > 0 ? videos : placeholderVideos
   const dateLocale = lang === 'en' ? 'en-US' : 'es-ES'
+
+  // The HTML fallback of /api/youtube returns relative dates ("hace 2 días"), or none
+  const formatDate = (value) => {
+    const date = new Date(value)
+    if (!value || Number.isNaN(date.getTime())) return value
+    return date.toLocaleDateString(dateLocale, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    })
+  }
 
   return (
     <section id="videos" className="relative py-12 md:py-16">
@@ -63,10 +63,14 @@ export function YouTubeSection() {
 
         {/* Videos grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayVideos.slice(0, 6).map((video, index) => (
+          {isLoading &&
+            Array.from({ length: 6 }, (_, i) => (
+              <div key={i} className="aspect-video rounded-lg bg-accent/50 motion-safe:animate-pulse" aria-hidden />
+            ))}
+          {videos.slice(0, 6).map((video) => (
             <a
               key={video.id}
-              href={videos.length > 0 ? `https://www.youtube.com/watch?v=${video.id}` : 'https://www.youtube.com/@AprendiendoAndo'}
+              href={`https://www.youtube.com/watch?v=${video.id}`}
               target="_blank"
               rel="noopener noreferrer"
               className="group"
@@ -102,11 +106,7 @@ export function YouTubeSection() {
                     {video.title}
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    {new Date(video.publishedAt).toLocaleDateString(dateLocale, {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    })}
+                    {formatDate(video.publishedAt)}
                   </p>
                 </div>
               </Card>

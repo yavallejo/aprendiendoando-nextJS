@@ -23,7 +23,6 @@ export const translations = {
       subline: 'Desarrollo Web',
       subheadline:
         'Domina la terminal, exprime el ecosistema de Mac, lleva tu flujo de trabajo al extremo y descubre el desarrollo avanzando con WordPress.',
-      ctaCourses: 'Ver cursos',
       ctaYoutube: 'Canal de YouTube',
       statYears: 'Años de experiencia',
       statCountries: 'Países remotos',
@@ -141,7 +140,6 @@ export const translations = {
       subline: 'Web Development',
       subheadline:
         'Master the terminal, get the most out of the Mac ecosystem, push your workflow to the limit, and level up with advanced WordPress development.',
-      ctaCourses: 'View courses',
       ctaYoutube: 'YouTube channel',
       statYears: 'Years of experience',
       statCountries: 'Remote countries',
