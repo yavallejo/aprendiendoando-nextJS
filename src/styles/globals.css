@@ -262,3 +262,38 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
 }
+
+/* MDX article body (src/content/blog) */
+@layer components {
+  .article {
+    color: hsl(var(--muted-foreground));
+    line-height: 1.75;
+  }
+  .article > * + * { margin-top: 1.25rem; }
+  .article > * + h2 { margin-top: 3rem; }
+  .article :is(h2, h3, strong) { color: hsl(var(--foreground)); }
+  .article h2 { font-size: 1.5rem; line-height: 1.3; }
+  .article h3 { font-size: 1.25rem; }
+  .article a { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 4px; }
+  .article ul { list-style: disc; padding-left: 1.25rem; }
+  .article ol { list-style: decimal; padding-left: 1.5rem; }
+  .article li + li { margin-top: 0.5rem; }
+  .article code {
+    font-size: 0.875em;
+    color: hsl(var(--foreground));
+    background: hsl(var(--muted));
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.375rem;
+  }
+  .article pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    background: hsl(var(--card));
+  }
+  .article pre code { padding: 0; background: none; }
+}
+
+/* Unlayered, like the global heading rule it overrides */
+.article :is(h2, h3) { text-transform: none; }

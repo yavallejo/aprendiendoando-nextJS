@@ -1,8 +1,10 @@
 import { GAMES } from '@/data/games'
+import { getPosts } from '@/lib/blog'
 
 const siteUrl = 'https://www.aprendiendoando.com'
 
-export default function sitemap() {
+export default async function sitemap() {
+  const posts = await getPosts()
   return [
     {
       url: siteUrl,
@@ -16,6 +18,17 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    {
+      url: `${siteUrl}/blog`,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    ...posts.map((post) => ({
+      url: `${siteUrl}/blog/${post.slug}`,
+      lastModified: post.date,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    })),
     ...['about', 'privacy', 'terms'].map((page) => ({
       url: `${siteUrl}/${page}`,
       changeFrequency: 'yearly',
