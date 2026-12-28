@@ -1,0 +1,71 @@
+export const meta = {
+  title: 'Powerlevel10k: arregla los iconos en la terminal de Cursor y VS Code',
+  description:
+    'Si ves cuadros o signos de interrogación en lugar de iconos, el editor no está usando la fuente correcta. Así se corrige en Cursor, VS Code, iTerm2 y Terminal.',
+  date: '2026-12-28',
+  videoId: 'Z0PzrC59QGg',
+}
+
+Instalas Oh My Zsh con el tema Powerlevel10k, tu terminal queda perfecta y, al abrir la terminal integrada de Cursor o VS Code, aparecen cuadros vacíos donde debería haber iconos. No está mal instalado: falta indicarle al editor qué fuente usar.
+
+## La solución rápida
+
+Si ya instalaste la fuente recomendada, basta un ajuste:
+
+1. En Cursor o VS Code, abre la configuración con Command + coma.
+2. Busca `terminal font`.
+3. En **Terminal › Integrated: Font Family**, escribe `MesloLGS NF`.
+4. Cierra la terminal integrada y abre una nueva.
+
+Si prefieres editar el archivo, abre la paleta con Shift + Command + P, elige **Preferences: Open User Settings (JSON)** y agrega esta línea:
+
+```json
+"terminal.integrated.fontFamily": "MesloLGS NF"
+```
+
+El nombre debe ser exacto, con los espacios. Si hay otra propiedad debajo, termina la línea con una coma.
+
+## Por qué ocurre
+
+Los iconos de Powerlevel10k (la rama de Git, la carpeta, las flechas) no son imágenes. Son caracteres especiales que solo existen en algunas fuentes, llamadas *Nerd Fonts*. Si la fuente activa no los incluye, el sistema dibuja un cuadro.
+
+Cada aplicación elige su propia fuente. Por eso iTerm2 puede verse bien y el editor mal al mismo tiempo: configurar una no cambia la otra.
+
+## Si aún no tienes la fuente
+
+Powerlevel10k recomienda **MesloLGS NF**. Son cuatro archivos:
+
+- [MesloLGS NF Regular.ttf](https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Regular.ttf)
+- [MesloLGS NF Bold.ttf](https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold.ttf)
+- [MesloLGS NF Italic.ttf](https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Italic.ttf)
+- [MesloLGS NF Bold Italic.ttf](https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold%20Italic.ttf)
+
+Descárgalos, haz doble clic en cada uno y pulsa **Instalar**. Después, cierra por completo el editor con Command + Q y vuelve a abrirlo para que reconozca la fuente.
+
+## Configúrala en otras terminales
+
+**iTerm2.** Abre los ajustes, entra en Profiles → Text y elige `MesloLGS NF`. También puedes ejecutar `p10k configure` y aceptar cuando te ofrezca instalarla.
+
+**Terminal de macOS.** Abre los ajustes, entra en Perfiles → Texto, pulsa **Cambiar** junto a la fuente y selecciona la familia `MesloLGS NF`.
+
+Después de cambiar la fuente, vuelve a ejecutar el asistente, porque la configuración anterior puede no encajar con la nueva:
+
+```bash
+p10k configure
+```
+
+El asistente te muestra varios símbolos y pregunta si los ves bien. Es la forma más directa de comprobar que todo funciona.
+
+## Si sigue sin funcionar
+
+**Comprueba que la fuente está instalada.** Abre la aplicación Catálogo Tipográfico y busca "Meslo". Si no aparece, instálala de nuevo.
+
+**Revisa si el proyecto tiene su propio ajuste.** Un archivo `.vscode/settings.json` en la carpeta del proyecto tiene prioridad sobre tu configuración personal.
+
+**Los iconos se ven, pero cortados o muy juntos.** Suele pasar con otras Nerd Fonts. Prueba con MesloLGS NF, que está adaptada para este tema.
+
+**Quieres evitar las fuentes especiales.** Ejecuta `p10k configure` y responde que no ves los iconos. El asistente te ofrecerá un estilo que no los necesita.
+
+## ¿Sigue valiendo la pena Powerlevel10k?
+
+Funciona bien y es el que muestro en el video, pero conviene saber que [su repositorio](https://github.com/romkatv/powerlevel10k) avisa de que el proyecto tiene soporte muy limitado y no habrá funciones nuevas. Si ya lo usas, no hay prisa por cambiar. Si empiezas de cero, tenlo en cuenta al elegir. En cualquier caso, lo que aprendiste aquí te servirá con otros temas que usen iconos: casi siempre el problema es la fuente.
