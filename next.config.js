@@ -7,6 +7,10 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The home revalidates on the server, where blog.js lists this directory
+  outputFileTracingIncludes: {
+    '/': ['./src/content/blog/**/*'],
+  },
   experimental: {
     optimizePackageImports: [
       'lucide-react',

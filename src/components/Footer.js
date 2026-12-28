@@ -28,7 +28,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border/50">
-      <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
+      <div className="max-w-[1200px] mx-auto px-6 py-12 md:py-16">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           {/* Logo and short description */}
           <div className="max-w-sm">

@@ -22,9 +22,15 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 - `useScrollAnimations` (`src/lib/gsap-config.js`) fades in every `<section>` on the page except the first. A section with its own entrance animation needs `data-skip-reveal` on it or an ancestor.
 - Animations must respect `prefers-reduced-motion`. Lenis and the scroll reveals are also off below 768px and with data saver.
 
+## Home
+
+- The 3D keyboard is plain three.js in `src/components/home/keyboard/`, loaded after the page. `KeyboardFallback` (CSS) replaces it without JS or WebGL, with reduced motion and with data saver, so check both when changing the layout or the palette. The scene has its own copy of the colors.
+- It renders on demand: call `redraw()` after changing scene state, and do not add a permanent loop.
+- Home sections sit inside `data-skip-reveal`. The design is in `docs/superpowers/specs/2026-12-28-home-keyboard-design.md`.
+
 ## Blog
 
-- Articles are Spanish-only MDX files in `src/content/blog/<slug>.mdx` that export `meta` (`title`, `description`, `date`, `videoId`). Adding a file publishes it to `/blog` and the sitemap.
+- Articles are Spanish-only MDX files in `src/content/blog/<slug>.mdx` that export `meta` (`title`, `description`, `date`, `videoId`). Adding a file publishes it to `/blog` and the sitemap. Also list its slug in `src/data/topics.js`, or it will not appear on the home page.
 - They are based on Yan's own videos. Check prices, versions and commands against official sources, and do not invent personal experience.
 - Link to YouTube videos instead of embedding the player, which would add third-party cookies.
 
@@ -42,4 +48,4 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 - Some docs are outdated. The contact route is `src/app/api/contact/route.js`, not `src/pages/`. `YOUTUBE_API_KEY` in `docs/API_SETUP.md` is unused; the variables actually read are:
   - `RESEND_API_KEY`, `CONTACT_EMAIL`
   - `YOUTUBE_CHANNEL_ID`, `YOUTUBE_CHANNEL_HANDLE`, `YOUTUBE_VIDEO_IDS`, `YOUTUBE_SUBSCRIBERS_ESTIMATE`
-  - `NEXT_PUBLIC_YOUTUBE_SUBSCRIBERS_ESTIMATE` (hero), `NEXT_PUBLIC_GA_MEASUREMENT_ID`
+  - `NEXT_PUBLIC_GA_MEASUREMENT_ID`

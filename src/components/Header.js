@@ -284,7 +284,7 @@ export function Header() {
           : 'bg-transparent'
         }`}
     >
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-[1200px] mx-auto px-6">
         <div className="flex h-16 items-center">
           {/* Logo with subtle hover animation (GSAP) */}
           <Link
@@ -318,7 +318,7 @@ export function Header() {
           </Link>
 
           {/* Desktop navigation — centered */}
-          <nav className="hidden md:flex flex-1 items-center justify-center">
+          <nav className="hidden lg:flex flex-1 items-center justify-center">
             <div className="flex items-center gap-1">
               {NAV_ITEMS.map((item) => (
                 <Link
@@ -349,7 +349,7 @@ export function Header() {
           </nav>
 
           {/* Actions: subscribe (accent), theme toggle and mobile menu */}
-          <div className="flex flex-1 md:flex-none items-center justify-end gap-2">
+          <div className="flex flex-1 lg:flex-none items-center justify-end gap-2">
             <a
               href={YOUTUBE_SUBSCRIBE_URL}
               target="_blank"
@@ -365,7 +365,7 @@ export function Header() {
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-[color,transform] duration-200 ease-out hover:scale-105 active:scale-95"
+              className="lg:hidden p-2 text-muted-foreground hover:text-foreground transition-[color,transform] duration-200 ease-out hover:scale-105 active:scale-95"
               aria-label={t('nav.toggleMenu')}
             >
               {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -376,7 +376,7 @@ export function Header() {
         {/* Mobile navigation — container spans full content width */}
         <div
           ref={mobileNavWrapperRef}
-          className="md:hidden -mx-6 w-[calc(100%+3rem)] max-w-none bg-background/95 backdrop-blur-md border-t border-border/50 shadow-[0_10px_40px_-12px_hsl(var(--foreground)/0.12)]"
+          className="lg:hidden -mx-6 w-[calc(100%+3rem)] max-w-none bg-background/95 backdrop-blur-md border-t border-border/50 shadow-[0_10px_40px_-12px_hsl(var(--foreground)/0.12)]"
           style={{ overflow: 'hidden' }}
           aria-hidden={!isMobileMenuOpen}
         >

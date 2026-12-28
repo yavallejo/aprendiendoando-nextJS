@@ -2,13 +2,14 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { useLanguage } from '@/components/LanguageProvider'
-import { Send, CheckCircle, AlertCircle, Mail, MessageSquare } from 'lucide-react'
+import { CheckCircle, AlertCircle } from 'lucide-react'
+
+const fieldClass = 'h-12 rounded-[10px] bg-card'
 
 export function ContactSection() {
   const { t, lang } = useLanguage()
@@ -68,174 +69,134 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative py-12 md:py-16">
-      <div className="px-6 mx-auto max-w-6xl">
-        <div className="grid gap-12 items-start lg:grid-cols-2">
-          {/* Left side - Info */}
-          <div>
-            <span className="inline-block px-4 py-1.5 mb-6 text-xs font-medium tracking-wider uppercase rounded-full border text-muted-foreground border-border/50">
-              {t('contact.badge')}
-            </span>
-            <h2 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              <span className="dark:gradient-text gradient-text-light">
-                {t('contact.titleLine1')}
-              </span>
-              <br />
-              <span className="text-muted-foreground">
-                {t('contact.titleLine2')}
-              </span>
-            </h2>
-            <p className="mb-10 max-w-md text-lg text-muted-foreground">
-              {t('contact.intro')}
-            </p>
+    <section id="contact" className="py-[clamp(4rem,9vw,8rem)]">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-12 px-6 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-5 lg:pr-12">
+          <h2 className="text-[clamp(2rem,3.2vw,3rem)] leading-[1.05]">
+            {t('home.contactTitle')}
+          </h2>
+          <p className="mt-4 max-w-[46ch] text-[1.0625rem] leading-[1.6] text-muted-foreground">
+            {t('contact.intro')}
+          </p>
 
-            {/* Contact options */}
-            <div className="space-y-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex shrink-0 justify-center items-center w-12 h-12 rounded-xl bg-accent/50 text-foreground">
-                  <Mail size={22} />
-                </div>
-                <div>
-                  <h3 className="mb-1 font-medium text-foreground">{t('contact.emailTitle')}</h3>
-                  <p className="text-muted-foreground">
-                    {t('contact.emailSubtitle')}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4 items-start">
-                <div className="flex shrink-0 justify-center items-center w-12 h-12 rounded-xl bg-accent/50 text-foreground">
-                  <MessageSquare size={22} />
-                </div>
-                <div>
-                  <h3 className="mb-1 font-medium text-foreground">{t('contact.freelanceTitle')}</h3>
-                  <p className="text-muted-foreground">
-                    {t('contact.freelanceSubtitle')}
-                  </p>
-                </div>
-              </div>
+          <dl className="mt-10 space-y-6">
+            <div>
+              <dt className="font-medium">{t('contact.emailTitle')}</dt>
+              <dd className="text-muted-foreground">{t('contact.emailSubtitle')}</dd>
             </div>
-          </div>
-
-          {/* Right side - Form */}
-          <div className="relative">
-            <div className="absolute -inset-1 rounded-3xl bg-[radial-gradient(circle_at_0%_0%,hsl(var(--accent-brand))/0.35,transparent_55%),radial-gradient(circle_at_100%_100%,hsl(var(--accent-brand))/0.35,transparent_55%)] opacity-60 blur-2xl pointer-events-none" />
-
-            <Card className="relative p-8 border-border/60 bg-[radial-gradient(circle_at_0%_0%,hsl(var(--accent-brand))/0.11,transparent_55%),radial-gradient(circle_at_100%_100%,hsl(var(--accent-brand))/0.12,transparent_55%),linear-gradient(to_bottom_right,hsl(var(--card)),hsl(var(--background)))] shadow-[0_24px_80px_rgba(0,0,0,0.35)] rounded-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-medium tracking-[0.18em] uppercase rounded-full border bg-background/60 border-border/60 text-muted-foreground/90">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[hsl(var(--accent-brand))] shadow-[0_0_0_4px_rgba(255,255,255,0.18)]" />
-                {t('contact.formBadge')}
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="name" className="text-sm font-medium">
-                      {t('contact.labelName')}
-                    </Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder={t('contact.placeholderName')}
-                      className="h-12 bg-background/70 border-border/60 focus:border-[hsl(var(--accent-brand))] focus:ring-2 focus:ring-[hsl(var(--accent-brand))]/40 focus-visible:ring-[hsl(var(--accent-brand))]/40"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="email" className="text-sm font-medium">
-                      {t('contact.labelEmail')}
-                    </Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder={t('contact.placeholderEmail')}
-                      className="h-12 bg-background/70 border-border/60 focus:border-[hsl(var(--accent-brand))] focus:ring-2 focus:ring-[hsl(var(--accent-brand))]/40 focus-visible:ring-[hsl(var(--accent-brand))]/40"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="company" className="text-sm font-medium">
-                    {t('contact.labelCompany')}{' '}
-                    <span className="text-muted-foreground">{t('contact.labelCompanyOptional')}</span>
-                  </Label>
-                  <Input
-                    id="company"
-                    name="company"
-                    type="text"
-                    value={formData.company}
-                    onChange={handleChange}
-                    placeholder={t('contact.placeholderCompany')}
-                    className="h-12 bg-background/70 border-border/60 focus:border-[hsl(var(--accent-brand))] focus:ring-2 focus:ring-[hsl(var(--accent-brand))]/40 focus-visible:ring-[hsl(var(--accent-brand))]/40"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="message" className="text-sm font-medium">
-                    {t('contact.labelMessage')}
-                  </Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    required
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder={t('contact.placeholderMessage')}
-                    rows={5}
-                    className="bg-background/70 border-border/60 focus:border-[hsl(var(--accent-brand))] focus:ring-2 focus:ring-[hsl(var(--accent-brand))]/40 focus-visible:ring-[hsl(var(--accent-brand))]/40 resize-none"
-                  />
-                </div>
-
-                {/* Status messages */}
-                {submitStatus === 'success' && (
-                  <div className="flex gap-3 items-center p-4 text-green-600 rounded-xl border bg-green-500/10 border-green-500/20 dark:text-green-400">
-                    <CheckCircle size={20} />
-                    <span>{t('contact.success')}</span>
-                  </div>
-                )}
-
-                {submitStatus === 'error' && (
-                  <div className="flex gap-3 items-center p-4 text-red-600 rounded-xl border bg-red-500/10 border-red-500/20 dark:text-red-400">
-                    <AlertCircle size={20} />
-                    <span>{t('contact.error')}</span>
-                  </div>
-                )}
-
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full h-12 rounded-full bg-[hsl(var(--accent-brand))] text-[hsl(var(--accent-brand-foreground))] hover:bg-[hsl(var(--accent-brand))]/90 shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:shadow-[0_18px_55px_rgba(0,0,0,0.55)] transition-shadow"
-                >
-                  {isSubmitting ? (
-                    <span className="flex gap-2 items-center">
-                      <span className="w-4 h-4 border-2 border-[hsl(var(--accent-brand-foreground))]/30 border-t-[hsl(var(--accent-brand-foreground))] rounded-full animate-spin" />
-                      {t('contact.sending')}
-                    </span>
-                  ) : (
-                    <span className="flex gap-2 items-center">
-                      <Send size={18} />
-                      {t('contact.submit')}
-                    </span>
-                  )}
-                </Button>
-                <p className="text-xs text-muted-foreground text-center">
-                  {t('contact.consent')}{' '}
-                  <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
-                    {t('contact.consentLink')}
-                  </Link>.
-                </p>
-              </form>
-            </Card>
-          </div>
+            <div>
+              <dt className="font-medium">{t('contact.freelanceTitle')}</dt>
+              <dd className="text-muted-foreground">{t('contact.freelanceSubtitle')}</dd>
+            </div>
+          </dl>
         </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6 lg:col-span-7">
+          <div className="grid gap-6 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="name">{t('contact.labelName')}</Label>
+                  <Input
+                    id="name"
+                    name="name"
+                    type="text"
+                  required
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder={t('contact.placeholderName')}
+                    className={fieldClass}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="email">{t('contact.labelEmail')}</Label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                  required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder={t('contact.placeholderEmail')}
+                    className={fieldClass}
+                  />
+                </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="company">
+              {t('contact.labelCompany')}{' '}
+              <span className="text-muted-foreground">{t('contact.labelCompanyOptional')}</span>
+            </Label>
+            <Input
+              id="company"
+              name="company"
+              type="text"
+              value={formData.company}
+              onChange={handleChange}
+              placeholder={t('contact.placeholderCompany')}
+              className={fieldClass}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="message">{t('contact.labelMessage')}</Label>
+            <Textarea
+              id="message"
+              name="message"
+              required
+              value={formData.message}
+              onChange={handleChange}
+              placeholder={t('contact.placeholderMessage')}
+              rows={5}
+              className="resize-none rounded-[10px] bg-card"
+            />
+          </div>
+
+          <div>
+            {/* The live regions stay mounted so screen readers announce changes */}
+            <div role="status">
+              {submitStatus === 'success' && (
+                <p className="mb-4 flex items-center gap-3 rounded-[10px] border border-green-700/40 bg-green-500/10 p-4 text-green-900 dark:text-green-300">
+                  <CheckCircle size={20} aria-hidden className="shrink-0" />
+                  {t('contact.success')}
+                </p>
+              )}
+            </div>
+            <div role="alert">
+              {submitStatus === 'error' && (
+                <p className="mb-4 flex items-center gap-3 rounded-[10px] border border-red-700/40 bg-red-500/10 p-4 text-red-800 dark:text-red-300">
+                  <AlertCircle size={20} aria-hidden className="shrink-0" />
+                  {t('contact.error')}
+                </p>
+              )}
+            </div>
+
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="h-12 w-full rounded-[10px] bg-[hsl(var(--accent-brand))] px-8 text-base text-[#0A2233] hover:bg-[hsl(var(--accent-brand))]/90 sm:w-auto"
+            >
+              {isSubmitting ? (
+                <span className="flex items-center gap-2">
+                  <span className="h-4 w-4 rounded-full border-2 border-[#0A2233]/30 border-t-[#0A2233] motion-safe:animate-spin" />
+                  {t('contact.sending')}
+                </span>
+              ) : (
+                t('contact.submit')
+              )}
+            </Button>
+          </div>
+
+          <p className="text-sm text-muted-foreground">
+            {t('contact.consent')}{' '}
+            <Link
+              href="/privacy"
+              className="rounded-sm underline underline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {t('contact.consentLink')}
+            </Link>.
+          </p>
+        </form>
       </div>
     </section>
   )

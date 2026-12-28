@@ -133,9 +133,9 @@ export function ThemeTransition() {
   if (!overlayState.visible || !overlayState.fromTheme) return null
 
   const isFromDark = overlayState.fromTheme === 'dark'
-  const bg = isFromDark ? '#000' : '#fafafa'
-  const gridColor = isFromDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.04)'
-  const ringColor = isFromDark ? 'rgba(34, 211, 238, 0.5)' : 'rgba(6, 182, 212, 0.45)'
+  const bg = isFromDark ? 'hsl(205 67% 12%)' : 'hsl(195 27% 91%)'
+  const gridColor = isFromDark ? 'rgba(234,242,245,0.04)' : 'rgba(10,34,51,0.05)'
+  const ringColor = isFromDark ? 'rgba(252, 191, 73, 0.5)' : 'rgba(10, 34, 51, 0.35)'
   const { x: ox, y: oy } = originRef.current
 
   return (
