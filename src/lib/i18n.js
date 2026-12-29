@@ -73,14 +73,22 @@ export const translations = {
           zones: {
             title: 'Dibuja tus zonas una sola vez',
             text: 'Cada app aparece donde la dibujaste, también con varios monitores. Función Premium.',
+            draw: 'Arrastra sobre un monitor para dibujar una zona.',
+            pick: 'Elige una distribución.',
+            layout: 'Distribución',
+            clear: 'Borrar las zonas',
           },
           schedule: {
             title: 'Se inicia sola',
             text: 'Elige los días y la hora. Función Premium.',
+            action: 'Pulsa el reloj para adelantarlo a las 9:00',
+            press: 'Pulsa el reloj',
           },
           anywhere: {
             title: 'Iníciala desde cualquier app',
             text: 'Con un atajo, la barra de menús, un enlace, Raycast, Alfred o Siri.',
+            action: 'Pulsa el atajo, Command + 1',
+            press: 'Pulsa el atajo',
           },
         },
         coupon: {
@@ -307,14 +315,22 @@ export const translations = {
           zones: {
             title: 'Draw your zones just once',
             text: 'Every app lands where you drew it, across monitors too. Premium feature.',
+            draw: 'Drag on a monitor to draw a zone.',
+            pick: 'Pick a layout.',
+            layout: 'Layout',
+            clear: 'Clear the zones',
           },
           schedule: {
             title: 'It launches itself',
             text: 'Choose the days and the time. Premium feature.',
+            action: 'Press the clock to skip to 9:00',
+            press: 'Press the clock',
           },
           anywhere: {
             title: 'Launch it from any app',
             text: 'With a shortcut, the menu bar, a link, Raycast, Alfred or Siri.',
+            action: 'Press the shortcut, Command + 1',
+            press: 'Press the shortcut',
           },
         },
         coupon: {

@@ -29,7 +29,7 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 - On desktop the open window types a command per topic (`terminal.js`). Use commands that appear in the articles, two lines of 12 characters at most.
 - `AppsSection` has three small demos: FluidZones (Yan's first Swift app, the lead), a Word Float round, and Sipfall, whose waterfall shader comes from sipfall.com. Check facts about the apps on their sites, and do not write FluidZones' price: it changes. When Apple approves the app, change `home.sipfall.soon` in `src/lib/i18n.js` to the App Store link.
 - The launch code is `PROMO` in `apps/fluidzones/Coupon.js`. It mirrors `LAUNCH_PROMO` in the FluidZones landing: set it to `null` when that promo ends.
-- `apps/fluidzones/` follows the look of fluidzones.com. Its squares (`Field.js`) run a loop, but only on screen, and are still with reduced motion or data saver.
+- `apps/fluidzones/` follows the look of fluidzones.com. Its squares (`Field.js`) run a loop, but only on screen, and are still with reduced motion or data saver. `Features.js` is a zone editor to try: drag on a monitor to draw a zone. A drag must scroll the page on touch, so the saved layouts are the way in there and for the keyboard.
 - Home sections sit inside `data-skip-reveal`. The design is in `docs/superpowers/specs/2026-12-28-home-keyboard-design.md`.
 
 ## Blog
