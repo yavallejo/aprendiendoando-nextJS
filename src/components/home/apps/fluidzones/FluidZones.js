@@ -53,8 +53,8 @@ export function FluidZones() {
         <Field ref={fieldRef} textRef={textRef} screenRef={screenRef} />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 pb-20 lg:pb-24">
-        <Features />
+      <Features />
+      <div className="relative mx-auto max-w-[1200px] px-6 pb-20 pt-6 lg:pb-24 lg:pt-12">
         <Coupon />
       </div>
     </div>
