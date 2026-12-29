@@ -1,0 +1,101 @@
+export const meta = {
+  title: 'Instala Git en Mac con Homebrew y déjalo listo para usar',
+  description:
+    'Instala Homebrew y Git en macOS, comprueba que no estés usando la versión de Apple y configura tu nombre, correo y rama principal.',
+  date: '2026-12-28',
+  videoId: 'oK0fpGp4488',
+}
+
+Tu Mac puede traer ya un Git: el de Apple, que llega con las herramientas de línea de comandos de Xcode. Sirve para empezar, pero se actualiza cuando Apple lo decide. Con [Homebrew](https://brew.sh/) lo actualizas tú, con el mismo comando que el resto de tus herramientas.
+
+## 1. Instala Homebrew
+
+Comprueba primero si ya lo tienes:
+
+```bash
+brew --version
+```
+
+Si no responde, instálalo con el comando de su web:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+El instalador explica lo que va a hacer y espera tu confirmación. Al terminar muestra unas líneas bajo **Next steps**: cópialas y ejecútalas, porque son las que permiten usar `brew` desde cualquier terminal.
+
+Homebrew [pide macOS 15 (Sequoia) o superior](https://docs.brew.sh/Installation). Si tu Mac es más antiguo, instala el Git de Apple con `xcode-select --install`.
+
+## 2. Instala Git
+
+```bash
+brew install git
+```
+
+Es el primer método que propone [la web oficial de Git](https://git-scm.com/install/mac) para macOS.
+
+## 3. Comprueba cuál estás usando
+
+Cierra la terminal, abre otra y ejecuta:
+
+```bash
+which git
+git --version
+```
+
+- `/opt/homebrew/bin/git` es el de Homebrew en un Mac con Apple Silicon.
+- `/usr/bin/git` es el de Apple.
+
+Si sigue apareciendo el de Apple, casi siempre faltan las líneas de **Next steps** del primer paso.
+
+## 4. Configura tu identidad
+
+Git firma cada commit con un nombre y un correo:
+
+```bash
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu-correo@ejemplo.com"
+```
+
+El correo queda visible en el historial de los repositorios públicos. Si prefieres no mostrarlo, GitHub ofrece [una dirección privada](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) para tus commits.
+
+Define también cómo se llamará la rama inicial de tus proyectos nuevos:
+
+```bash
+git config --global init.defaultBranch main
+```
+
+Revisa el resultado con:
+
+```bash
+git config --global --list
+```
+
+## 5. Haz una prueba
+
+```bash
+mkdir prueba-git && cd prueba-git
+git init
+echo "# Prueba" > README.md
+git add README.md
+git commit -m "docs: add readme"
+git log --oneline
+```
+
+Si la última línea muestra tu commit, todo está listo. Puedes borrar la carpeta.
+
+## Mantenlo al día
+
+```bash
+brew update
+brew upgrade git
+```
+
+El primero actualiza la lista de versiones y el segundo instala la nueva, si la hay.
+
+## Qué sigue
+
+- Conecta tu Mac con GitHub mediante [claves SSH](/blog/claves-ssh-github-mac).
+- Si prefieres una interfaz visual, mira cómo [resolver conflictos con Fork](/blog/resolver-conflictos-git-con-fork-mac).
+
+En el video aprovecho la instalación para mostrar también [los fondos de pantalla de Raycast](https://www.raycast.com/wallpapers), por si quieres darle otro aire a tu escritorio mientras termina.
