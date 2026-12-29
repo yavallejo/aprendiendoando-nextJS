@@ -31,48 +31,48 @@ export function AppsSection() {
       <FluidZones />
 
       {/* Both halves are dark in both themes, so their text is always white */}
-      <div className="relative text-white lg:grid lg:grid-cols-[minmax(0,calc(var(--edge)+(100cqw-2*var(--edge))*0.6))_minmax(0,1fr)]">
-        <div className="relative isolate overflow-hidden bg-[#3b0784] px-6 pb-24 pt-36 lg:pb-20 lg:pl-[var(--edge)] lg:pr-16">
-          <Image src={game.backdrop} alt="" fill sizes="(min-width: 1024px) 65vw, 200vw" className="-z-20 object-cover" />
-          {/* Keeps the text above 4.5:1 over the light clouds */}
-          <div className="absolute inset-0 -z-10 bg-[#12002f]/50" />
-          <div className="grid h-full items-center gap-12 md:grid-cols-2 lg:gap-8">
-            <div>
-              <h3>
-                <Image
-                  src="/play/word-float/art/logo.webp"
-                  alt={game.title}
-                  width={1200}
-                  height={636}
-                  sizes="280px"
-                  className="-ml-2 h-auto w-[min(17.5rem,80%)]"
-                />
-              </h3>
-              <p className="mt-6 max-w-[40ch] text-[1.0625rem] leading-[1.6]">{game.description[lang]}</p>
-              <Link
-                href={`/games/${game.slug}`}
-                className="mt-8 inline-flex min-h-11 items-center rounded-[10px] bg-[hsl(var(--accent-brand))] px-5 font-medium text-[#0A2233] transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                {t('home.gamePlay')}
-              </Link>
+      <div className="bg-linear-to-b from-[#171310] from-50% to-transparent to-50%">
+        <div className="overflow-clip rounded-[2.5rem] text-white lg:rounded-[4rem] lg:grid lg:grid-cols-[minmax(0,calc(var(--edge)+(100cqw-2*var(--edge))*0.6))_minmax(0,1fr)]">
+          <div className="relative isolate overflow-hidden bg-[#3b0784] px-6 pb-24 pt-16 lg:py-24 lg:pl-[var(--edge)] lg:pr-16">
+            <Image src={game.backdrop} alt="" fill sizes="(min-width: 1024px) 65vw, 200vw" className="-z-20 object-cover" />
+            {/* Keeps the text above 4.5:1 over the light clouds */}
+            <div className="absolute inset-0 -z-10 bg-[#12002f]/50" />
+            <div className="grid h-full items-center gap-12 md:grid-cols-2 lg:gap-8">
+              <div>
+                <h3>
+                  <Image
+                    src="/play/word-float/art/logo.webp"
+                    alt={game.title}
+                    width={1200}
+                    height={636}
+                    sizes="280px"
+                    className="-ml-2 h-auto w-[min(17.5rem,80%)]"
+                  />
+                </h3>
+                <p className="mt-6 max-w-[40ch] text-[1.0625rem] leading-[1.6]">{game.description[lang]}</p>
+                <Link
+                  href={`/games/${game.slug}`}
+                  className="mt-8 inline-flex min-h-11 items-center rounded-[10px] bg-[hsl(var(--accent-brand))] px-5 font-medium text-[#0A2233] transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  {t('home.gamePlay')}
+                </Link>
+              </div>
+              <WordFloatDemo />
             </div>
-            <WordFloatDemo />
+          </div>
+
+          <div className="relative bg-[#0b1f4d] px-6 pb-16 pt-12 lg:flex lg:flex-col lg:justify-center lg:py-24 lg:pl-14 lg:pr-[var(--edge)]">
+            <svg viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden className="absolute -left-10 top-0 hidden h-full w-[41px] lg:block">
+              <path fill="#0b1f4d" d={SHORE_X.area} />
+              <path fill="none" stroke="#fff" strokeWidth="5" vectorEffect="non-scaling-stroke" d={SHORE_X.line} />
+            </svg>
+            <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden className="absolute -top-10 left-0 h-[41px] w-full lg:hidden">
+              <path fill="#0b1f4d" d={SHORE_Y.area} />
+              <path fill="none" stroke="#fff" strokeWidth="5" vectorEffect="non-scaling-stroke" d={SHORE_Y.line} />
+            </svg>
+            <SipfallDemo />
           </div>
         </div>
-
-        <div className="relative bg-[#0b1f4d] px-6 pb-16 pt-12 lg:flex lg:flex-col lg:justify-center lg:pb-20 lg:pt-36 lg:pl-14 lg:pr-[var(--edge)]">
-          <svg viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden className="absolute -left-10 top-0 hidden h-full w-[41px] lg:block">
-            <path fill="#0b1f4d" d={SHORE_X.area} />
-            <path fill="none" stroke="#fff" strokeWidth="5" vectorEffect="non-scaling-stroke" d={SHORE_X.line} />
-          </svg>
-          <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden className="absolute -top-10 left-0 h-[41px] w-full lg:hidden">
-            <path fill="#0b1f4d" d={SHORE_Y.area} />
-            <path fill="none" stroke="#fff" strokeWidth="5" vectorEffect="non-scaling-stroke" d={SHORE_Y.line} />
-          </svg>
-          <SipfallDemo />
-        </div>
-        {/* The dark of FluidZones fades into both */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-[#171310] to-transparent" />
       </div>
     </section>
   )

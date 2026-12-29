@@ -5,7 +5,6 @@ import { useLanguage } from '@/components/LanguageProvider'
 import { BrewCommand } from '@/components/home/apps/fluidzones/BrewCommand'
 import { FluidZonesDemo } from '@/components/home/apps/fluidzones/Demo'
 import { Coupon } from '@/components/home/apps/fluidzones/Coupon'
-import { Dissolve } from '@/components/home/apps/fluidzones/Dissolve'
 import { Features } from '@/components/home/apps/fluidzones/Features'
 import { Field } from '@/components/home/apps/fluidzones/Field'
 import { FluidZonesIcon } from '@/components/home/apps/fluidzones/Icon'
@@ -18,8 +17,7 @@ export function FluidZones() {
   const screenRef = useRef(null)
 
   return (
-    <div className="relative mt-48 bg-[#171310] text-white">
-      <Dissolve />
+    <div className="relative mt-36 rounded-t-[2.5rem] bg-[#171310] lg:rounded-t-[4rem] text-white">
       {/* The glow and the dots of fluidzones.com */}
       <div
         aria-hidden
