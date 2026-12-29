@@ -1,0 +1,64 @@
+export const meta = {
+  title: 'Warp en Mac: instalación, bloques y qué ofrece gratis',
+  description:
+    'Instala la terminal Warp, aprende a moverte por bloques, intégrala con Raycast y conoce qué incluye su plan gratuito.',
+  date: '2026-12-29',
+  videoId: 'pa5xKNhjr1M',
+}
+
+[Warp](https://www.warp.dev/) es una terminal que cambia dos cosas básicas: escribes los comandos como en un editor de texto y cada resultado queda separado del anterior. Ejecuta los mismos comandos de siempre.
+
+## Instálala
+
+Descárgala desde [su web](https://www.warp.dev/download) o con Homebrew:
+
+```bash
+brew install --cask warp
+```
+
+Funciona en Mac con Intel o Apple Silicon, y también en Windows y Linux. Usa la shell que ya tienes configurada: [admite zsh, bash, fish y PowerShell](https://docs.warp.dev/getting-started/quickstart/installation-and-setup).
+
+Al abrirla te ofrecerá crear una cuenta. Es opcional; puedes saltar ese paso y usar la terminal.
+
+## Qué incluye gratis
+
+Las funciones de terminal son gratuitas, según [la página de precios](https://www.warp.dev/pricing?product=warp). La diferencia está en la inteligencia artificial: en el plan gratuito se paga por uso o se conecta una clave propia. El plan Build cuesta 20 dólares al mes, o 18 si pagas el año, e incluye 20 dólares de uso mensual.
+
+Los planes han cambiado varias veces, así que revisa esa página antes de decidir. Para seguir esta guía no necesitas pagar.
+
+## Trabaja con bloques
+
+Cada comando forma [un bloque](https://docs.warp.dev/terminal/blocks/block-basics) con su resultado. Es la función que más se nota:
+
+- Haz clic en un bloque para seleccionarlo entero, sin arrastrar el ratón.
+- Command + flecha arriba selecciona el último; luego te mueves con las flechas.
+- Command + Shift + flecha arriba va al principio de un resultado largo.
+- Shift + clic selecciona varios seguidos.
+
+Los comandos que fallan se marcan en rojo. Pruébalo escribiendo uno que no exista, como `xyz`.
+
+Resulta útil para pedir ayuda: seleccionas el bloque del error y copias el comando y el mensaje juntos. Antes de compartirlo, revisa que no contenga claves ni datos privados.
+
+## Escribe como en un editor
+
+En la línea de entrada puedes colocar el cursor con el ratón, seleccionar una parte y corregirla. Se agradece con comandos largos, que en otras terminales obligan a moverse letra a letra.
+
+## Intégrala con Raycast
+
+La [extensión oficial para Raycast](https://www.raycast.com/warpdotdev/warp) abre pestañas, ventanas y carpetas en Warp. Con su comando **Open in Warp** puedes abrir en la terminal lo que tengas seleccionado en el Finder.
+
+Si aún no usas Raycast, empieza por [estos primeros pasos](/blog/primeros-pasos-raycast-mac).
+
+## Revisa la privacidad
+
+Una terminal ve mucho: rutas, servidores y a veces claves. Entra en **Settings › Privacy** y revisa **Help improve Warp**, que controla los datos de uso, y **Send crash reports**, que envía los informes de fallos. [Su documentación](https://docs.warp.dev/support-and-community/privacy-and-security/privacy) detalla qué recoge cada una.
+
+Si utilizas la IA, recuerda que lo que le mandas sale de tu equipo.
+
+## ¿Te conviene?
+
+**Sí**, si pasas tiempo leyendo resultados largos o estás empezando con la terminal y quieres algo más cómodo.
+
+**Quizá no**, si tu configuración ya te funciona o prefieres una herramienta sin funciones de IA. La Terminal de macOS sirve para todas las guías de este blog.
+
+Con la terminal lista, puedes [instalar Git con Homebrew](/blog/instalar-git-mac-homebrew) y después [Node.js con nvm](/blog/instalar-node-nvm-mac).

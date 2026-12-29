@@ -1,0 +1,77 @@
+export const meta = {
+  title: 'Contenido de prueba en WordPress: datos oficiales y FakerPress',
+  description:
+    'Llena un sitio WordPress con entradas, páginas y comentarios de prueba para encontrar fallos en tu tema, y bórralos después.',
+  date: '2026-12-29',
+  videoId: '6QdPVsm1ar8',
+}
+
+Un tema se ve perfecto con tres entradas cortas. Los fallos aparecen con un título larguísimo, una tabla o comentarios anidados. Hay dos formas gratuitas de probarlo sin escribir todo a mano.
+
+Hazlo siempre en un sitio de pruebas, nunca en uno publicado. Si no tienes, puedes crearlo con [Local](/blog/instalar-wordpress-local-mac).
+
+## Opción 1: los datos oficiales
+
+WordPress mantiene un archivo llamado **Theme Unit Test Data**. Contiene entradas, páginas, comentarios e imágenes [pensados para mostrar casos difíciles](https://developer.wordpress.org/themes/advanced-topics/testing/): títulos extremos, imágenes de varios tamaños y todo tipo de etiquetas HTML.
+
+Descárgalo desde la terminal:
+
+```bash
+curl -O https://raw.githubusercontent.com/WordPress/theme-test-data/HEAD/themeunittestdata.wordpress.xml
+```
+
+También puedes bajarlo de [su repositorio en GitHub](https://github.com/WordPress/theme-test-data). Ahí encontrarás además `64-block-test-data.xml`, con contenido hecho con bloques.
+
+Para importarlo:
+
+1. En el panel, entra en **Herramientas › Importar**.
+2. En **WordPress**, instala el [importador](https://wordpress.org/plugins/wordpress-importer/) y ejecútalo.
+3. Sube el archivo XML.
+4. Asigna el contenido a un usuario tuyo.
+5. Marca **Download and import file attachments**, la opción de descargar los adjuntos, o te faltarán las imágenes.
+
+## Opción 2: FakerPress
+
+[FakerPress](https://wordpress.org/plugins/fakerpress/) genera contenido aleatorio en la cantidad que elijas: entradas, usuarios, etiquetas, categorías, comentarios e imágenes destacadas. También admite tipos de contenido personalizados y sus campos. Los títulos y los textos salen en *Lorem Ipsum*.
+
+Los nombres y las direcciones pueden generarse en español. Requiere WordPress 6.6 y PHP 8.1 o superior.
+
+Cuando termines, puedes borrar lo que generó desde **FakerPress › Settings**. Si no está seguro de haber creado algo, lo conserva y te dice cuántos elementos quedaron.
+
+## Cuál usar
+
+- **Los datos oficiales** encuentran casos raros que no se te habrían ocurrido. Úsalos para revisar el diseño.
+- **FakerPress** da volumen. Úsalo para probar la paginación, los filtros o un tipo de contenido propio.
+
+Son compatibles: puedes importar primero los oficiales y añadir después lo que falte.
+
+## Qué revisar
+
+Con el sitio lleno, repasa esta lista en computador y en móvil:
+
+- Un título muy largo y una entrada **sin** título.
+- Una palabra larga que no cabe en su columna.
+- Imágenes más anchas que el texto, alineadas a los lados y con pie de foto.
+- Tablas, listas anidadas, citas y bloques de código.
+- Comentarios con varias respuestas anidadas.
+- Una entrada protegida con contraseña.
+- La paginación, el buscador sin resultados y la página 404.
+- Un menú con varios niveles.
+
+Activa además la depuración en `wp-config.php` para ver los avisos de PHP:
+
+```php
+define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );
+define( 'WP_DEBUG_DISPLAY', false );
+```
+
+Los avisos quedan en `wp-content/debug.log`. La [guía de depuración](https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/) explica cada opción.
+
+## Problemas comunes
+
+**La importación se detiene.** Suele ser por el tiempo o la memoria del servidor mientras descarga imágenes. Vuelve a ejecutarla: el importador se salta las entradas que ya existen.
+
+**El archivo supera el tamaño permitido.** Aumenta `upload_max_filesize` y `post_max_size` en la configuración de PHP.
+
+**No aparecen las imágenes.** Faltó marcar la descarga de adjuntos, o el sitio no tiene conexión a internet.

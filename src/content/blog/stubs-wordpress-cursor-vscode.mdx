@@ -1,0 +1,81 @@
+export const meta = {
+  title: 'Autocompletado de ACF, WooCommerce y Gravity Forms en tu editor',
+  description:
+    'Instala los stubs de WordPress en Cursor o VS Code para quitar los avisos de «Undefined function», y evita el límite que impide cargarlos.',
+  date: '2026-12-29',
+  videoId: 'ONbm61NVG_Q',
+}
+
+Escribes `get_field()` en tu tema y el editor la subraya: «Undefined function». El código funciona, pero el editor solo ve tu carpeta y no sabe que esa función pertenece a Advanced Custom Fields.
+
+La solución son los **stubs**: archivos con los nombres, parámetros y tipos de las funciones de un plugin, sin su código. El editor los lee para ayudarte y tu sitio nunca los ejecuta.
+
+## 1. Instala Intelephense
+
+[Intelephense](https://open-vsx.org/extension/bmewburn/vscode-intelephense-client) es la extensión que entiende PHP. Funciona en VS Code y en Cursor, que [desde el 30 de noviembre de 2026 se llama Grok Build](https://forum.cursor.com/t/cursor-is-now-grok-build/179623).
+
+Sus autores recomiendan apagar la función equivalente que trae el editor: en Extensiones busca `@builtin php`, desactiva **PHP Language Features** y deja activa **PHP Language Basics**.
+
+## 2. Instala los stubs
+
+Con [Composer](https://getcomposer.org/), desde la raíz del proyecto:
+
+```bash
+composer require --dev php-stubs/wordpress-stubs php-stubs/acf-pro-stubs php-stubs/woocommerce-stubs php-stubs/gravity-forms-stubs
+```
+
+Quita los que no uses. La opción `--dev` los marca como herramientas de desarrollo, así que no se instalan en producción si allí ejecutas `composer install --no-dev`.
+
+Si no tienes Composer, en Mac se instala con `brew install composer`. Ese comando instala también PHP.
+
+Los repositorios son [acf-pro-stubs](https://github.com/php-stubs/acf-pro-stubs), [woocommerce-stubs](https://github.com/php-stubs/woocommerce-stubs) y [gravity-forms-stubs](https://github.com/php-stubs/gravity-forms-stubs). No necesitas la licencia de los plugins para usarlos.
+
+## 3. Sube el límite de tamaño
+
+Este paso es fácil de pasar por alto. Intelephense ignora los archivos de más de 1 MB, y varios stubs lo superan: el principal de WooCommerce ocupa casi 5 MB y el de WordPress más de 6 MB. Los de ACF sí caben, por eso puede parecer que la instalación funcionó a medias.
+
+Añade esto al `settings.json` del editor:
+
+```json
+{
+  "intelephense.files.maxSize": 10000000
+}
+```
+
+Lo comprobamos con el motor de Intelephense y los cuatro paquetes instalados. Con el límite original seguía marcando como desconocidas `wc_get_product()`, `GFAPI` y `add_action()`. Con 10 MB las reconoció todas, y siguió avisando de una función inventada, como debe ser.
+
+## 4. Vuelve a indexar
+
+Abre la paleta de comandos con Command + Shift + P y ejecuta **Intelephense: Index workspace**. Después abre un archivo PHP y escribe:
+
+```php
+<?php
+get_field( 'titulo' );
+wc_get_product( 1 );
+```
+
+Ninguna de las dos debería aparecer subrayada, y al pasar el cursor verás sus parámetros.
+
+## Si no quieres Composer en cada proyecto
+
+Descarga los archivos `.php` de los repositorios en una carpeta fija y dile a Intelephense dónde está:
+
+```json
+{
+  "intelephense.environment.includePaths": ["/Users/tu-usuario/stubs"]
+}
+```
+
+Tendrás que actualizarlos a mano cuando salgan versiones nuevas de los plugins.
+
+## Añade Error Lens
+
+[Error Lens](https://open-vsx.org/extension/usernamehw/errorlens) muestra el mensaje de cada error al final de la línea, sin pasar el cursor por encima. Instálala después de los stubs: antes llenaría la pantalla de avisos falsos.
+
+## Problemas comunes
+
+**Solo funciona [ACF](/blog/campo-repetidor-acf-wordpress).** Falta el paso 3.
+
+**Sigue sin reconocer nada.** Comprueba que abriste la carpeta donde está `vendor`, no una subcarpeta.
+
+**El editor dice que no encuentra PHP.** Es otro problema, el del validador. Se arregla con [php.validate.executablePath](/blog/configurar-php-validate-executablepath-vscode).
