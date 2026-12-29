@@ -10,6 +10,13 @@ const MOBILE = '(max-width: 1023px)'
 const REDUCED = '(prefers-reduced-motion: reduce)'
 const CODES = new Set(KEYS.map((key) => key.id))
 
+// Browsers that will get the scene wait for it with the space empty: two keyboards in a row look like a glitch.
+const WAITING = '[@media(scripting:enabled)_and_(prefers-reduced-motion:no-preference)]:opacity-0'
+
+const load = () => import('./createKeyboardScene')
+// The download starts with this file, before React hydrates the page.
+if (typeof window !== 'undefined' && !window.matchMedia(REDUCED).matches && !navigator.connection?.saveData) load().catch(() => {})
+
 const themeNow = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
 
 export function KeyboardStage({ topic = 'g', onTopic, keysEnabled, soundEnabled, morphTargetId, className }) {
@@ -20,6 +27,7 @@ export function KeyboardStage({ topic = 'g', onTopic, keysEnabled, soundEnabled,
   const onTopicRef = useRef(onTopic)
   const topicRef = useRef(topic)
   const [ready, setReady] = useState(false)
+  const [flat, setFlat] = useState(false) // the scene is not coming
   const [visible, setVisible] = useState(false)
   const { resolvedTheme } = useTheme()
 
@@ -67,11 +75,13 @@ export function KeyboardStage({ topic = 'g', onTopic, keysEnabled, soundEnabled,
     }
 
     const start = async () => {
-      if (reducedQuery.matches || navigator.connection?.saveData) return
+      if (reducedQuery.matches) return
+      if (navigator.connection?.saveData) return setFlat(true)
       let createKeyboardScene
       try {
-        ({ createKeyboardScene } = await import('./createKeyboardScene'))
+        ({ createKeyboardScene } = await load())
       } catch {
+        if (!cancelled) setFlat(true)
         return
       }
       if (cancelled || failed || teardown || reducedQuery.matches) return
@@ -79,7 +89,7 @@ export function KeyboardStage({ topic = 'g', onTopic, keysEnabled, soundEnabled,
       const mobile = mobileQuery.matches
       // A fresh canvas each time: a disposed context cannot be reused.
       const canvas = document.createElement('canvas')
-      canvas.className = 'absolute inset-0 size-full touch-pan-y opacity-0 transition-opacity duration-300'
+      canvas.className = 'absolute inset-0 size-full touch-pan-y translate-y-10 opacity-0 transition-[opacity,translate] duration-700 ease-[cubic-bezier(.22,1,.3,1)]'
       canvas.setAttribute('aria-hidden', 'true')
       host.appendChild(canvas)
 
@@ -91,16 +101,18 @@ export function KeyboardStage({ topic = 'g', onTopic, keysEnabled, soundEnabled,
           onTopic: (key) => onTopicRef.current?.(key),
           onPress: () => soundRef.current?.play(),
           onFirstFrame: () => {
-            canvas.classList.remove('opacity-0')
+            canvas.classList.remove('translate-y-10', 'opacity-0')
             setReady(true)
           },
           onContextLost: () => {
             failed = true
+            setFlat(true)
             stop()
           },
         })
       } catch {
         canvas.remove()
+        setFlat(true)
         return
       }
       sceneRef.current = scene
@@ -138,23 +150,19 @@ export function KeyboardStage({ topic = 'g', onTopic, keysEnabled, soundEnabled,
       }
     }
 
-    const schedule = () => {
-      if (window.requestIdleCallback) idle = window.requestIdleCallback(start, { timeout: 2000 })
-      else idle = window.setTimeout(start, 200)
-    }
     const restart = () => {
       stop()
       start()
     }
 
-    if (document.readyState === 'complete') schedule()
-    else window.addEventListener('load', schedule, { once: true })
+    // Build the scene when the page has a free moment.
+    if (window.requestIdleCallback) idle = window.requestIdleCallback(start, { timeout: 1000 })
+    else idle = window.setTimeout(start, 100)
     mobileQuery.addEventListener('change', restart)
     reducedQuery.addEventListener('change', restart)
 
     return () => {
       cancelled = true
-      window.removeEventListener('load', schedule)
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
       else window.clearTimeout(idle)
       mobileQuery.removeEventListener('change', restart)
@@ -218,7 +226,7 @@ export function KeyboardStage({ topic = 'g', onTopic, keysEnabled, soundEnabled,
   return (
     <div className={className}>
       <div ref={rootRef} className="relative h-full min-h-[260px] w-full">
-        <div className={`absolute inset-0 transition-opacity duration-300 ${ready ? 'opacity-0' : ''}`}>
+        <div className={`absolute inset-0 transition-opacity duration-300 ${ready ? 'opacity-0' : flat ? '' : WAITING}`}>
           <KeyboardFallback />
         </div>
         {/* The mask keeps the shadow from ending in a straight line. */}
