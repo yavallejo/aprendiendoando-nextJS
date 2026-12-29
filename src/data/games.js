@@ -8,6 +8,7 @@ export const GAMES = [
     title: 'Word Float!',
     playPath: '/play/word-float/index.html',
     thumb: '/play/word-float/art/thumb.webp',
+    logo: '/play/word-float/art/logo.webp',
     // Wide dark artwork behind the player on desktop; its text is white
     backdrop: '/play/word-float/art/fondo-horizontal.webp',
     orientation: 'portrait',

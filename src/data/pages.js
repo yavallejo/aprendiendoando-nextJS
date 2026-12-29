@@ -31,9 +31,9 @@ export const PAGES = {
           ],
         },
         {
-          heading: 'También hago juegos',
+          heading: 'También hago apps y juegos',
           body: [
-            'En la [sección de juegos](/games) publico juegos casuales gratuitos que se juegan en el navegador. El primero es [Word Float!](/games/word-float), para adivinar palabras en español, inglés y portugués, a solas o con otra persona.',
+            'En [Apps y juegos](/games) están FluidZones y Sipfall, mis dos apps para Mac, y los juegos casuales gratuitos que se juegan en el navegador. El primero es [Word Float!](/games/word-float), para adivinar palabras en español, inglés y portugués, a solas o con otra persona.',
           ],
         },
         {
@@ -68,9 +68,9 @@ export const PAGES = {
           ],
         },
         {
-          heading: 'I also make games',
+          heading: 'I also make apps and games',
           body: [
-            'In the [games section](/games) I publish free casual games that run in the browser. The first one is [Word Float!](/games/word-float), a word guessing game in Spanish, English and Portuguese, for one or two players.',
+            'In [Apps & games](/games) you will find FluidZones and Sipfall, my two Mac apps, and the free casual games that run in the browser. The first one is [Word Float!](/games/word-float), a word guessing game in Spanish, English and Portuguese, for one or two players.',
           ],
         },
         {

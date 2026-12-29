@@ -41,7 +41,7 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 ## Games
 
 - `public/play/<slug>/` is build output; do not edit it. The source is the separate `playables-youtube` repo: run `npm run build:web` in the game's folder there and replace the directory with its `dist/`. JS filenames are hashed, so remove the old bundle.
-- Adding an entry to `GAMES` in `src/data/games.js` creates the catalog card, the `/games/<slug>` page and the sitemap entry. The text under the game is in `src/data/gameGuides.js` and its screenshots in `public/images/games/<slug>/`; both describe the deployed build, so review them when replacing it.
+- Adding an entry to `GAMES` in `src/data/games.js` creates the card on `/games` ("Apps y juegos", which also lists the Mac apps, in `AppsCatalog.js`), the `/games/<slug>` page and the sitemap entry. The text under the game is in `src/data/gameGuides.js` and its screenshots in `public/images/games/<slug>/`; both describe the deployed build, so review them when replacing it.
 
 ## Gotchas
 
