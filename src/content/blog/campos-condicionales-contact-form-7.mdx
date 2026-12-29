@@ -1,0 +1,99 @@
+export const meta = {
+  title: 'Campos condicionales en Contact Form 7, paso a paso',
+  description:
+    'Muestra u oculta campos según lo que elija el usuario con el plugin Conditional Fields, y adapta también el correo que recibes.',
+  date: '2026-12-29',
+  videoId: 'B79gM5eUZyI',
+}
+
+Si alguien te escribe por un problema técnico, no tiene sentido preguntarle qué producto quiere comprar. Con campos condicionales, el formulario muestra unas preguntas u otras según lo que la persona elija.
+
+Contact Form 7 no lo trae de serie, pero hay un plugin gratuito de otro autor que lo añade: [Conditional Fields for Contact Form 7](https://wordpress.org/plugins/cf7-conditional-fields/). También tiene una versión de pago, con campos repetibles y formularios por pasos, que aquí no hace falta.
+
+## 1. Instala los dos plugins
+
+Entra en **Plugins › Añadir plugin**, busca **Contact Form 7** y **Conditional Fields for Contact Form 7**, y deja los dos activados.
+
+Revisa antes tu servidor, porque la versión actual de Contact Form 7, la 6.2.7, [pide como mínimo WordPress 7.1 y PHP 8.3](https://wordpress.org/plugins/contact-form-7/). Si ya tenías instalado Conditional Fields, actualízalo. La 2.8.9 [corrigió un fallo de seguridad](https://wordpress.org/plugins/cf7-conditional-fields/#developers) con el que una petición manipulada podía saltarse la validación del formulario.
+
+## 2. Escribe el formulario
+
+Vamos a preguntar el motivo del mensaje y mostrar un campo distinto en cada caso. Crea un formulario y pega esto en la pestaña **Formulario**:
+
+```text
+<label>Tu nombre
+[text* nombre]</label>
+
+<label>Tu correo
+[email* correo]</label>
+
+<label>¿En qué podemos ayudarte?
+[select* motivo first_as_label "Elige una opción" "Soporte" "Ventas"]</label>
+
+[group grupo-soporte]
+<label>¿Qué problema tienes?
+[textarea* problema]</label>
+[/group]
+
+[group grupo-ventas]
+<label>¿Qué producto te interesa?
+[text* producto]</label>
+[/group]
+
+[submit "Enviar"]
+```
+
+Todo lo que pongas entre `[group nombre]` y `[/group]` aparece y desaparece junto. Puedes escribir esas etiquetas a mano o insertarlas con el botón **Grupo condicional** del editor.
+
+Guarda el formulario. Si lo miras ahora en la web no verás ninguno de los dos grupos, porque todavía no tienen reglas.
+
+## 3. Añade las reglas
+
+Abre la pestaña **Campos condicionales** (**Conditional fields** si tienes WordPress en inglés), activa el **Modo texto** y pega estas dos reglas:
+
+```text
+show [grupo-soporte] if [motivo] equals "Soporte"
+show [grupo-ventas] if [motivo] equals "Ventas"
+```
+
+Si prefieres no escribirlas, desactiva ese modo y usa **+ añadir nueva regla condicional**, que te deja elegir el grupo y el campo en unos desplegables. El valor tiene que ser idéntico al del formulario, con las mismas mayúsculas y acentos.
+
+Cuando un grupo dependa de dos condiciones a la vez, añade la segunda con el botón **And** de la regla. Al terminar, vuelve a guardar.
+
+## 4. Adapta el correo
+
+En la pestaña **Correo**, cambia el **Cuerpo del mensaje** por este. Cada parte va dentro del nombre de su grupo, y así no te llega una línea "Producto:" vacía cuando alguien pide soporte:
+
+```text
+De: [nombre] <[correo]>
+Motivo: [motivo]
+
+[grupo-soporte]
+Problema: [problema]
+[/grupo-soporte]
+[grupo-ventas]
+Producto: [producto]
+[/grupo-ventas]
+```
+
+Aquí se escribe solo `[grupo-soporte]`, sin la palabra `group` que sí lleva en el formulario.
+
+En esa misma pestaña, cambia `[your-subject]` por `[motivo]` en el **Asunto** y `[your-email]` por `[correo]` en las **Cabeceras adicionales**. Son los nombres que trae la plantilla de Contact Form 7 y en este formulario no existen.
+
+También puedes mostrar un texto cuando el grupo estuvo oculto. Se hace con un signo de exclamación: `[!grupo-ventas] ... [/!grupo-ventas]`.
+
+## 5. Pruébalo
+
+Inserta el formulario en una página y envía un mensaje con cada opción. Los campos deben cambiar al elegir el motivo, y el correo debe traer solo la parte que corresponde. Tampoco debería pedirte los campos obligatorios que están ocultos, porque el plugin [no los tiene en cuenta al validar](https://wordpress.org/plugins/cf7-conditional-fields/).
+
+Si tu sitio está en Local, puedes ver los mensajes en [Mailpit](/blog/instalar-wordpress-local-mac) sin enviarlos de verdad.
+
+## Problemas comunes
+
+**Los grupos siempre se ven.** Suele ser un error de JavaScript de otro plugin o del tema; míralo en la consola del navegador. También pasa si el tema no llama a `wp_footer()` antes de cerrar `</body>`.
+
+**Llegan valores equivocados.** Revisa que no haya dos campos con el mismo nombre. Cada uno necesita el suyo aunque estén en grupos distintos, porque el plugin solo los oculta y se envían todos.
+
+**El campo oculto conserva lo que escribió el usuario.** Añade `clear_on_hide` al grupo, así: `[group grupo-ventas clear_on_hide]`. Al ocultarse, sus campos vuelven al valor inicial.
+
+Si necesitas meter unos grupos dentro de otros, el autor lo explica en [su tutorial](https://conditional-fields-cf7.bdwm.be/conditional-fields-for-contact-form-7-tutorial/), que está en inglés.

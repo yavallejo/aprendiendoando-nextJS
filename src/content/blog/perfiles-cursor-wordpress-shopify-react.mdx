@@ -1,0 +1,85 @@
+export const meta = {
+  title: 'Perfiles en Cursor y VS Code para WordPress, Shopify y React',
+  description:
+    'Separa extensiones y ajustes con perfiles en Cursor o VS Code, y abre tus proyectos desde Raycast con Project Manager.',
+  date: '2026-12-29',
+  videoId: 'QggDjxkE0js',
+}
+
+Si trabajas con WordPress, Shopify y React en el mismo editor, acabas con un montón de extensiones que en cada proyecto casi no usas. Con los perfiles puedes tener un grupo de extensiones, ajustes y tema de color para cada tipo de trabajo.
+
+Los pasos sirven para VS Code y para Cursor, que está basado en él y [ahora se llama Grok Build](https://forum.cursor.com/t/cursor-is-now-grok-build/179623).
+
+## Si vienes de VS Code
+
+Cursor puede traer tus extensiones, temas, ajustes y atajos:
+
+1. Abre los ajustes del editor (**Grok Build Settings**, antes Cursor Settings) con Command + Shift + J.
+2. Entra en **General › Account**.
+3. En **VS Code Import**, pulsa **Import** y confirma.
+
+Hazlo antes de configurar nada más, porque la importación [reemplaza los ajustes y extensiones que ya tengas en Cursor](https://docs.grok.com/build/agents-window/configuration/migrations/vscode) y no se puede deshacer.
+
+Puede que te falte alguna extensión. Cursor las toma de [Open VSX](https://docs.grok.com/build/agents-window/help/customization/extensions), donde no está todo lo que hay en la tienda de Microsoft.
+
+## Crea un perfil
+
+1. Abre la paleta de comandos con Command + Shift + P.
+2. Ejecuta **Preferences: Open Profiles (UI)**.
+3. Pulsa **New Profile**, ponle nombre y elige un icono.
+4. Decide si copias un perfil existente o empiezas con uno vacío.
+5. Pulsa **Create**.
+
+Lo que instales o cambies con ese perfil activo se queda en él. El editor también [recuerda qué perfil usaste en cada carpeta](https://code.visualstudio.com/docs/configure/profiles) y lo activa cuando la vuelves a abrir.
+
+## Qué poner en cada uno
+
+- **WordPress:** Intelephense, Error Lens y [los stubs de tus plugins](/blog/stubs-wordpress-cursor-vscode).
+- **Shopify:** la extensión oficial, [Shopify Liquid](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode).
+- **React:** ESLint, Prettier y, si lo usas, Tailwind CSS IntelliSense.
+
+Ponle un tema de color distinto a cada perfil y así sabes en cuál estás con solo ver la ventana.
+
+Seguro hay cosas que quieres igual en todos, como la fuente o el tamaño del texto. Busca esa opción en los ajustes, abre su menú y marca **Apply Setting to all Profiles**. Con las extensiones se hace igual, y ahí la opción se llama **Apply Extension to all Profiles**.
+
+## Guarda tus proyectos
+
+[Project Manager](https://open-vsx.org/extension/alefragnani/project-manager) es una extensión que guarda una lista de tus carpetas, para que no tengas que buscarlas en el Finder. Se maneja desde la paleta de comandos:
+
+- **Project Manager: Save Project** guarda la carpeta abierta.
+- **Project Manager: List Projects to Open** muestra la lista.
+- **Project Manager: Edit Projects** abre el archivo `projects.json`.
+
+En ese archivo puedes ponerle etiquetas a cada proyecto y decir con qué perfil se abre:
+
+```json
+[
+  {
+    "name": "Tienda",
+    "rootPath": "$home/dev/tienda",
+    "tags": ["shopify"],
+    "enabled": true,
+    "profile": "Shopify"
+  }
+]
+```
+
+## Ábrelos desde Raycast
+
+La extensión [Visual Studio Code - Project Manager](https://www.raycast.com/MarkusLanger/vscode-project-manager) lee esa misma lista. Instálala, elige tu editor en sus ajustes (sirve con Cursor y otras variantes de VS Code) y ejecuta **Search Project Manager**.
+
+Si usas Grok Build y te dice que no hay proyectos guardados, es por el cambio de nombre: la extensión busca una carpeta llamada Grok Build, pero el editor sigue guardando sus datos en la de Cursor. En los ajustes de la extensión, elige esta carpeta en **Projects Location**:
+
+```text
+~/Library/Application Support/Cursor/User/globalStorage/alefragnani.project-manager
+```
+
+Raycast no tiene en cuenta el campo `profile`. El proyecto se abre con el perfil que usaste la última vez en esa carpeta.
+
+Para abrir la lista más rápido, asígnale un atajo como explicamos en [la guía de primeros pasos con Raycast](/blog/primeros-pasos-raycast-mac).
+
+## Llévalos a otro equipo
+
+En la pantalla de perfiles, abre el menú de tres puntos del que quieras llevarte y elige **Export**. Puedes guardarlo como archivo o como Gist de GitHub. En el otro equipo, abre el menú que está junto a **New Profile** y elige **Import Profile**.
+
+Los ajustes que dependen de tu máquina, como las rutas locales, no se exportan y tendrás que ponerlos de nuevo. Si vas a compartir el perfil con alguien, revisa antes que no haya claves en sus ajustes.

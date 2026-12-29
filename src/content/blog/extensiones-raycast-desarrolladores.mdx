@@ -1,0 +1,49 @@
+export const meta = {
+  title: 'Extensiones de Raycast para desarrollo web que siguen activas',
+  description:
+    'Logos SVG, clases de Tailwind, Google Fonts, textos de relleno y más. Qué hace hoy cada extensión de Raycast y cuál te puedes ahorrar.',
+  date: '2026-12-29',
+  videoId: 'bW5ey-IX4C0',
+}
+
+Buscar un logo, copiar un texto de relleno o recordar una clase de Tailwind suele acabar en otra pestaña del navegador. Con estas extensiones lo haces desde Raycast.
+
+Todas siguen publicadas en diciembre de 2026, y puedes instalarlas con el plan gratuito. Abre **Store** en Raycast y busca el nombre, o entra en el enlace de cada una. Salvo Brew y Rectangle, que son solo para macOS, también funcionan en Windows.
+
+## Diseño e interfaz
+
+**[Svgl](https://www.raycast.com/1weiho/svgl).** Busca logos de marcas y tecnologías. Los copias como SVG o como componente de React, Vue, Svelte, Angular o Astro.
+
+**[Google Fonts](https://www.raycast.com/GastroGeek/google-fonts).** Busca una tipografía, mira cómo se ve y copia la etiqueta `<link>` o el `@import` para tu web. En macOS también puede instalarla en tu equipo. En Windows, descargas los archivos.
+
+**[Tailwind CSS](https://www.raycast.com/vimtor/tailwindcss).** Busca en la documentación, las clases y la paleta de colores. La documentación y los colores ya incluyen la versión 4, pero el buscador de clases [sigue usando la 3](https://github.com/raycast/extensions/blob/main/extensions/tailwindcss/CHANGELOG.md). Si tu proyecto usa la 4 y no encuentras una clase, búscala en la documentación.
+
+## Texto y código
+
+**[Lorem Ipsum](https://www.raycast.com/AntonNiklasson/lorem-ipsum).** Copia al portapapeles palabras, frases o párrafos de relleno. También genera un documento de prueba en Markdown o HTML. El comando **Generate with AI** necesita Raycast AI, que [no viene en el plan gratuito](https://www.raycast.com/pricing).
+
+**[Change Case](https://www.raycast.com/erics118/change-case).** Selecciona un texto y pásalo a `camelCase`, `snake_case`, `kebab-case` o `CONSTANT_CASE`, entre otros. Sirve, por ejemplo, para convertir un título en nombre de archivo. Si siempre usas el mismo formato, activa su comando directo en los ajustes de la extensión y asígnale un atajo.
+
+## Terminal y proyectos
+
+**[Warp](https://www.raycast.com/warpdotdev/warp).** Es la extensión oficial de esa terminal. Abre pestañas, ventanas y carpetas en Warp. Si todavía no lo usas, tenemos una [guía de Warp](/blog/warp-terminal-mac).
+
+**[Brew](https://www.raycast.com/nhojb/brew).** Busca, instala, actualiza y desinstala paquetes de Homebrew.
+
+**[Project Manager](https://www.raycast.com/MarkusLanger/vscode-project-manager).** Abre los proyectos que tienes guardados en VS Code o Cursor. Antes necesitas instalar en el editor la extensión Project Manager y guardar al menos un proyecto. Lo explicamos en [la guía de perfiles](/blog/perfiles-cursor-wordpress-shopify-react).
+
+## Rectangle, solo si ya lo usas
+
+En el video también aparece **[Rectangle](https://www.raycast.com/crickford/rectangle)**. La extensión maneja la aplicación [Rectangle](https://rectangleapp.com/), que se instala aparte.
+
+Si no la tienes, prueba primero [la gestión de ventanas de Raycast](https://manual.raycast.com/window-management). Las mitades, los tercios y los cuartos vienen en el plan gratuito. Crear tus propios comandos de ventanas ya es de pago.
+
+## Antes de instalar otra
+
+Cualquiera puede proponer una extensión, y [se revisa antes de publicarla](https://developers.raycast.com/basics/publish-an-extension). Aun así, mira en su página quién la hizo y cuándo se actualizó por última vez. Si es para un servicio concreto, busca primero la oficial.
+
+El código de todas es público, pero [no se ejecutan aisladas](https://developers.raycast.com/information/security) del resto del equipo. Si una te pide una clave de acceso, dale solo los permisos que necesite.
+
+## Ponles un alias
+
+Al comando que más abras ponle un alias corto, como `svg` para **Search SVG Logos** o `tw` para **Search Classes**. Selecciónalo en Raycast, pulsa Command + K (Ctrl + K en Windows) y entra en **Configure Command › Set Alias**. Hay más sobre alias y atajos en [los primeros pasos con Raycast](/blog/primeros-pasos-raycast-mac).

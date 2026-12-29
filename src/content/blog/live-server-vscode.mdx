@@ -1,0 +1,89 @@
+export const meta = {
+  title: 'Live Server en VS Code: recarga automática y uso seguro',
+  description:
+    'Cómo ver tus cambios de HTML y CSS sin recargar el navegador a mano, y por qué conviene tener la versión 5.7.10 de Live Server.',
+  date: '2026-12-29',
+  videoId: 'iNC4807yy74',
+}
+
+Con [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) tienes un servidor local dentro de VS Code. Guardas un archivo HTML o CSS y ves el cambio en el navegador sin recargar a mano.
+
+## Actualízala primero
+
+En febrero de 2026 se hizo público un fallo de seguridad, [CVE-2025-65717](https://nvd.nist.gov/vuln/detail/CVE-2025-65717), que afecta a la 5.7.9 y a las anteriores. Si tenías el servidor encendido y abrías una web maliciosa, esa web podía [leer los archivos que Live Server estaba sirviendo](https://www.ox.security/blog/cve-2025-65717-live-server-vscode-vulnerability/) y enviarlos a otro sitio.
+
+El autor lo corrigió en la [versión 5.7.10](https://github.com/ritwickdey/vscode-live-server/releases/tag/5.7.10), que ya no deja que cualquier web lea esas respuestas. Para saber cuál tienes:
+
+1. Abre Extensiones con Command + Shift + X, o Control + Shift + X en Windows.
+2. Busca **Live Server**, de **Ritwick Dey**.
+3. Si no la tienes, instálala. Si ya estaba, mira que sea la 5.7.10 o una más nueva y, si no, pulsa **Actualizar**.
+
+## Úsala
+
+1. Abre la **carpeta** del proyecto, no un archivo suelto.
+2. Pulsa **Go Live** en la barra inferior. También puedes hacer clic derecho en un HTML y elegir **Open with Live Server**.
+3. Se abre el navegador en una dirección como `http://127.0.0.1:5500`.
+4. Cambia algo, guarda y mira el resultado.
+
+Para apagar el servidor, haz clic en ese mismo botón, que ahora muestra el puerto.
+
+Si no tienes un proyecto a mano, prueba con este `index.html`:
+
+```html
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prueba</title>
+  </head>
+  <body>
+    <h1>Hola</h1>
+  </body>
+</html>
+```
+
+No borres las etiquetas de cierre. Live Server mete el código que recarga la página justo antes de `</body>` o, si no la encuentra, de `</head>`.
+
+## Por qué no abrir el archivo directamente
+
+Si abres el HTML con doble clic, el navegador usa una dirección `file://`. Para una página sencilla alcanza, pero [los módulos de JavaScript no cargan](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web) y las peticiones con `fetch()` a archivos locales suelen fallar. Además, una ruta que empieza por `/` apunta a la raíz del disco y no a la de tu proyecto.
+
+## Ajustes útiles
+
+Puedes ponerlos en el archivo `.vscode/settings.json` de tu proyecto:
+
+```json
+{
+  "liveServer.settings.port": 5501,
+  "liveServer.settings.root": "/public",
+  "liveServer.settings.CustomBrowser": "firefox"
+}
+```
+
+- `port` cambia el puerto. Con `0` usa uno al azar.
+- `root` es la carpeta que se sirve, por si tu HTML no está en la raíz del proyecto.
+- `CustomBrowser` es el navegador que se abre. También acepta `chrome` y `microsoft-edge`, entre otros.
+
+El resto está en [la documentación de la extensión](https://github.com/ritwickdey/vscode-live-server/blob/master/docs/settings.md).
+
+## Antes de dejarla encendida
+
+La 5.7.10 también acepta conexiones de otros equipos de tu red. Sirve para [ver la página desde el celular](https://github.com/ritwickdey/vscode-live-server/blob/master/docs/faqs.md#how-to-access-the-server-from-mobile), pero en un wifi público alguien más podría abrir tu proyecto. Apaga el servidor cuando termines y no dejes contraseñas ni claves en la carpeta que sirves.
+
+Verás también un ajuste llamado `liveServer.settings.cors`, que viene desactivado. Déjalo así, porque al activarlo vuelves a dar acceso a cualquier web.
+
+## Cuándo no la necesitas
+
+Si trabajas con Vite, Next.js o Astro, ya tienes un servidor con recarga, que normalmente se arranca con `npm run dev`.
+
+Live Server tampoco ejecuta PHP. Para WordPress te sirve más [Local](/blog/instalar-wordpress-local-mac).
+
+## Problemas comunes
+
+**No aparece Go Live.** Si abriste la carpeta en modo restringido, VS Code [desactiva la extensión](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) hasta que confíes en ella. Hazlo solo si conoces el origen del proyecto.
+
+**Go Live te pide abrir una carpeta.** Tienes un archivo suelto. Ve a **File > Open Folder** y abre la carpeta donde está.
+
+**La página no se recarga.** Comprueba que guardaste el archivo y que el HTML tiene `</body>` o `</head>`.
+
+**Se abre una lista de archivos.** No hay un `index.html` en la carpeta que se está sirviendo. Entra a tu archivo desde la lista o cambia `root`.
