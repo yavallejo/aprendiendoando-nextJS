@@ -50,7 +50,8 @@ export function HeroCopy({
   return (
     <>
       <div className="flex flex-col justify-end pt-10 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:min-h-[calc(52svh-4rem)] lg:pt-6">
-        <h1 className="text-[clamp(2.75rem,5.2vw,5rem)] lg:text-[clamp(2.75rem,min(5.2vw,8.4svh),5rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance text-foreground">
+        {/* On desktop it leaves its column, over the empty corner above the keyboard */}
+        <h1 className="relative z-10 text-[clamp(2.75rem,5.2vw,5rem)] lg:w-[10.4em] lg:text-[clamp(2.75rem,min(5.2vw,8.4svh),5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-balance text-foreground">
           {t('home.title')}
         </h1>
         <p className="mt-6 max-w-[62ch] text-[1.0625rem] leading-[1.6] text-muted-foreground">{t('home.intro')}</p>
