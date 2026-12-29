@@ -1,0 +1,70 @@
+export const meta = {
+  title: 'Raycast en Mac: primeros pasos y qué incluye gratis',
+  description:
+    'Instala Raycast, cambia su atajo y empieza con el historial del portapapeles, las ventanas y los atajos. Qué es gratis y qué no.',
+  date: '2026-12-29',
+  videoId: 'LCe1elGUMkg',
+}
+
+[Raycast](https://www.raycast.com/) es un buscador que se abre con el teclado, como Spotlight, pero que además ejecuta acciones: mover ventanas, recuperar algo que copiaste hace una hora o abrir un proyecto. Esta guía va a lo que más se aprovecha los primeros días.
+
+## Instálalo
+
+Descárgalo desde [su web](https://www.raycast.com/) o usa Homebrew:
+
+```bash
+brew install --cask raycast
+```
+
+La versión actual, Raycast 2, [requiere macOS Tahoe y un Mac con Apple Silicon](https://www.raycast.com/new). Compruébalo antes en el menú Apple › **Acerca de este Mac**.
+
+Se abre con Option + Espacio, [el atajo predeterminado](https://manual.raycast.com/settings). Si prefieres Command + Espacio, quítaselo antes a Spotlight en **Ajustes del Sistema › Teclado › Funciones rápidas de teclado** y asígnalo después en los ajustes de Raycast.
+
+## Qué es gratis
+
+Según [la página de precios](https://www.raycast.com/pricing), el plan gratuito incluye las funciones de esta guía: historial del portapapeles, ventanas, snippets, quicklinks, calculadora y extensiones. El historial guarda hasta tres meses; para conservarlo más tiempo hace falta Pro.
+
+La inteligencia artificial, en cambio, no forma parte del plan gratuito. Si ves un tutorial que la muestra gratis con mensajes limitados, compruébalo en esa página antes de contar con ella.
+
+## Historial del portapapeles
+
+Busca **Clipboard History**. Verás lo que has copiado: textos, imágenes, archivos, enlaces y colores.
+
+- Enter pega el elemento elegido.
+- Command + P filtra por tipo.
+- Command + K muestra más acciones, como pegar sin formato o [extraer el texto de una captura](https://manual.raycast.com/clipboard-history).
+
+## Organiza las ventanas
+
+Escribe el nombre de la posición y pulsa Enter:
+
+- **Left Half** y **Right Half** ponen dos ventanas lado a lado.
+- **Maximize** ocupa toda la pantalla sin entrar en pantalla completa.
+- **Center** la centra sin cambiar su tamaño.
+- **Restore** la devuelve a como estaba.
+
+Hay muchas más en [la lista completa](https://manual.raycast.com/window-management), incluidas tercios y cuartos.
+
+## Alias y atajos
+
+Buscar «Clipboard History» cada vez es lento. Hay dos formas de acortarlo:
+
+- **Un alias** es una abreviatura que escribes dentro de Raycast, como `cb`.
+- **Un atajo** ejecuta la acción desde cualquier aplicación, sin abrir Raycast.
+
+Selecciona el comando, pulsa Command + K, entra en **Configure Command** y elige **Set Alias** o **Set Hotkey**. [El manual](https://manual.raycast.com/command-aliases-and-hotkeys) lo explica con detalle.
+
+Una recomendación: empieza con tres atajos. El portapapeles, la mitad izquierda y la mitad derecha son buenos candidatos. Añade otros cuando esos te salgan solos.
+
+## Calcula sin abrir nada
+
+Escribe la operación directamente en la barra, como `1250 * 0.19`. El resultado aparece mientras escribes, y Command + K muestra las acciones para copiarlo o pegarlo. También [convierte unidades y monedas](https://manual.raycast.com/calculator).
+
+## Instala extensiones
+
+Abre **Store** dentro de Raycast y busca por nombre. Las hacen terceros, así que mira quién la publica y qué permisos o claves pide.
+
+## Qué sigue
+
+- [Evitar que tu Mac se duerma](/blog/evitar-que-mac-se-duerma-amphetamine-raycast) durante una tarea larga, controlándolo desde Raycast.
+- [Instalar Warp](/blog/warp-terminal-mac), una terminal que también se abre desde Raycast.
