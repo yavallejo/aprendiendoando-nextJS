@@ -31,8 +31,8 @@ export function AppsSection() {
       <FluidZones />
 
       {/* Both halves are dark in both themes, so their text is always white */}
-      <div className="text-white lg:grid lg:grid-cols-[minmax(0,calc(var(--edge)+(100cqw-2*var(--edge))*0.6))_minmax(0,1fr)]">
-        <div className="relative isolate overflow-hidden bg-[#3b0784] px-6 pb-24 pt-16 lg:py-20 lg:pl-[var(--edge)] lg:pr-16">
+      <div className="relative text-white lg:grid lg:grid-cols-[minmax(0,calc(var(--edge)+(100cqw-2*var(--edge))*0.6))_minmax(0,1fr)]">
+        <div className="relative isolate overflow-hidden bg-[#3b0784] px-6 pb-24 pt-36 lg:pb-20 lg:pl-[var(--edge)] lg:pr-16">
           <Image src={game.backdrop} alt="" fill sizes="(min-width: 1024px) 65vw, 200vw" className="-z-20 object-cover" />
           {/* Keeps the text above 4.5:1 over the light clouds */}
           <div className="absolute inset-0 -z-10 bg-[#12002f]/50" />
@@ -60,7 +60,7 @@ export function AppsSection() {
           </div>
         </div>
 
-        <div className="relative bg-[#0b1f4d] px-6 pb-16 pt-12 lg:flex lg:flex-col lg:justify-center lg:py-20 lg:pl-14 lg:pr-[var(--edge)]">
+        <div className="relative bg-[#0b1f4d] px-6 pb-16 pt-12 lg:flex lg:flex-col lg:justify-center lg:pb-20 lg:pt-36 lg:pl-14 lg:pr-[var(--edge)]">
           <svg viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden className="absolute -left-10 top-0 hidden h-full w-[41px] lg:block">
             <path fill="#0b1f4d" d={SHORE_X.area} />
             <path fill="none" stroke="#fff" strokeWidth="5" vectorEffect="non-scaling-stroke" d={SHORE_X.line} />
@@ -71,6 +71,8 @@ export function AppsSection() {
           </svg>
           <SipfallDemo />
         </div>
+        {/* The dark of FluidZones fades into both */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-[#171310] to-transparent" />
       </div>
     </section>
   )

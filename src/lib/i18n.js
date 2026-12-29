@@ -83,6 +83,11 @@ export const translations = {
             text: 'Con un atajo, la barra de menús, un enlace, Raycast, Alfred o Siri.',
           },
         },
+        coupon: {
+          title: 'Un clic abre tu espacio de trabajo. Otro te quita el {percent} %.',
+          text: 'Es el código de lanzamiento de FluidZones Premium. El botón abre la página de pago con el descuento ya aplicado.',
+          buy: 'Comprar con {percent} % menos',
+        },
         scenes: { code: 'Programar', write: 'Escribir', design: 'Diseñar' },
         windows: {
           editor: 'Editor',
@@ -310,6 +315,11 @@ export const translations = {
             title: 'Launch it from any app',
             text: 'With a shortcut, the menu bar, a link, Raycast, Alfred or Siri.',
           },
+        },
+        coupon: {
+          title: 'One click opens your workspace. Another takes {percent}% off.',
+          text: 'It is the launch code for FluidZones Premium. The button opens the checkout with the discount already applied.',
+          buy: 'Buy with {percent}% off',
         },
         scenes: { code: 'Code', write: 'Write', design: 'Design' },
         windows: {
