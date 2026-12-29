@@ -1,0 +1,92 @@
+export const meta = {
+  title: 'Snippets y quicklinks en Raycast: cómo crearlos, con ejemplos',
+  description:
+    'Crea abreviaturas que se convierten en textos con fecha o portapapeles, y enlaces que buscan en GitHub, WordPress o MDN. Con ejemplos para copiar.',
+  date: '2026-12-29',
+  videoId: '02IFuHaA4qs',
+}
+
+Si escribes el mismo correo varias veces por semana o abres siempre las mismas páginas, Raycast te ahorra buena parte de ese trabajo. Los **snippets** guardan textos y los **quicklinks** guardan enlaces, y los dos entran en el [plan gratuito](https://www.raycast.com/pricing).
+
+En el video también uso la inteligencia artificial de Raycast, que en ese momento se podía probar gratis con un límite. Hoy es parte de los planes de pago, así que esta guía no la usa.
+
+## Crea tu primer snippet
+
+1. Abre Raycast y busca **Create Snippet**.
+2. Escribe el texto y ponle un nombre.
+3. En **Keyword** pon una abreviatura, como `!correo`.
+4. Guarda.
+
+Ahora escribe `!correo` en un campo de texto y Raycast lo cambia por el texto completo. En algunos editores de código y terminales puede no funcionar; ahí abre **Search Snippets** y pégalo desde la lista.
+
+Conviene que la abreviatura empiece con algo como `!` o `;;`, porque una palabra normal se puede activar sin querer. [No puede llevar](https://manual.raycast.com/snippets) espacios ni comillas.
+
+## Agrega fechas y otros datos
+
+Dentro del texto puedes poner [marcadores](https://manual.raycast.com/dynamic-placeholders) que Raycast reemplaza cuando usas el snippet:
+
+- `{clipboard}` inserta el último texto que copiaste.
+- `{date}` y `{time}` insertan la fecha y la hora.
+- `{cursor}` marca dónde queda el cursor. Solo puede haber uno por snippet.
+- `{argument}` te pide un dato antes de insertar el texto. Puedes usar hasta tres distintos.
+
+Por ejemplo, una respuesta para clientes con la fecha de dentro de tres días:
+
+```text
+Hola, {argument name="nombre"}:
+
+Gracias por escribir. Te envío la propuesta antes del {date offset="+3d"}.
+
+{cursor}
+```
+
+En `offset` importan las mayúsculas: `m` son minutos y `M` son meses.
+
+Este otro arma un enlace en Markdown con la dirección que acabas de copiar y deja el cursor donde va el texto:
+
+```text
+[{cursor}]({clipboard})
+```
+
+Y este escribe la fecha como 2026-12-29, útil para nombrar archivos y que queden en orden:
+
+```text
+{date format="yyyy-MM-dd"}
+```
+
+## Crea un quicklink
+
+Un quicklink abre una página, un archivo o una carpeta cuando escribes su nombre en Raycast.
+
+1. Busca **Create Quicklink**.
+2. Pega la dirección. También puede ser una ruta, como `~/dev/mi-proyecto`.
+3. Ponle nombre y, si quieres, elige en **Open With** con qué aplicación se abre.
+4. Guarda con Command + Enter.
+
+Si pones la carpeta de un proyecto y eliges tu editor en **Open With**, lo abres directo desde Raycast.
+
+## Busca en cualquier web
+
+Los quicklinks también aceptan `{argument}`. Ponlo en la dirección de un buscador y Raycast te preguntará qué quieres buscar. Estos tres buscan en GitHub, en la documentación de WordPress y en MDN:
+
+```text
+https://github.com/search?q={argument name="texto"}
+```
+
+```text
+https://developer.wordpress.org/?s={argument name="texto"}
+```
+
+```text
+https://developer.mozilla.org/es/search?q={argument name="texto"}
+```
+
+Para hacer el tuyo, busca algo en esa web y mira la dirección del resultado. Si aparece lo que buscaste, cámbialo por el marcador. De los espacios y los acentos [se encarga Raycast](https://manual.raycast.com/dynamic-placeholders#modifiers).
+
+También hay [cientos ya hechos](https://manual.raycast.com/quicklinks#add-from-library) en **Settings › Quicklinks**, con el botón **Add from Library**.
+
+## Ordénalos con etiquetas
+
+Cuando tengas muchos, ponles etiquetas, por ejemplo una por cliente. Luego puedes filtrar por etiqueta en **Search Snippets** y en **Search Quicklinks**.
+
+Si todavía no tienes Raycast instalado, empieza por [los primeros pasos](/blog/primeros-pasos-raycast-mac).

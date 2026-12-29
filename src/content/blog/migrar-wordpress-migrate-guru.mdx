@@ -1,0 +1,70 @@
+export const meta = {
+  title: 'Migra WordPress a otro hosting con Migrate Guru',
+  description:
+    'Cómo pasar un sitio WordPress a otro servidor con un plugin gratuito, qué límites tiene y qué hacer con el dominio cuando termine la copia.',
+  date: '2026-12-29',
+  videoId: 'O9zt544fiHs',
+}
+
+Para cambiar un WordPress de hosting a mano hay que copiar los archivos, exportar la base de datos y corregir las direcciones. [Migrate Guru](https://wordpress.org/plugins/migrate-guru/) es un plugin gratuito de BlogVault que se encarga de todo eso desde el panel de WordPress.
+
+El trabajo pesado se hace en los servidores de la empresa, así que tu hosting no carga con él. A cambio, una copia de tu sitio pasa por un tercero, y conviene saberlo si guardas datos de clientes. Según [la web del plugin](https://migrateguru.com/), esa copia se borra cuando termina la migración.
+
+## Qué límites tiene
+
+Esto es lo que dice [su ficha en WordPress.org](https://wordpress.org/plugins/migrate-guru/):
+
+- Admite sitios de hasta 200 GB.
+- Cada usuario puede migrar cinco sitios al mes, y repetir la migración de cada uno las veces que quiera.
+- No funciona con sitios locales, así que no te sirve para publicar uno hecho con [Local](/blog/instalar-wordpress-local-mac).
+- Puede mover una red multisitio completa, pero no llevar un subsitio a otro dominio ni meter un sitio dentro de una red.
+- No hace copias de seguridad.
+
+## Antes de empezar
+
+1. Haz una copia de los archivos y la base de datos, y descárgala. Puedes usar tu plugin de siempre o el panel del hosting.
+2. Instala un WordPress limpio en el servidor nuevo. El plugin [reemplaza toda la base de datos](https://wordpress.org/support/topic/overwrite-existing-destination-site/) del destino, pero no borra los archivos que ya estuvieran ahí. Por eso su soporte recomienda una instalación nueva.
+3. Busca una hora con poco movimiento. Los pedidos o comentarios que entren al sitio antiguo después de la copia no van a aparecer en el nuevo.
+
+## Haz la migración
+
+Necesitas el plugin en los dos sitios, el antiguo y el nuevo. Se conectan con una clave que sale del nuevo.
+
+1. En los dos, entra en **Plugins › Añadir plugin**, busca «Migrate Guru», instálalo y actívalo.
+2. En el sitio **nuevo**, abre Migrate Guru y pulsa **Copy Key**. En la ventana que aparece, vuelve a pulsar **Copy Key**.
+3. En el sitio **antiguo**, abre Migrate Guru y pulsa **Yes, I've Installed It**.
+4. Pega la clave y pulsa **Validate Key**.
+5. Escribe tu correo, que es donde te avisan de cómo va la migración y de si hubo algún error.
+6. Mira bien las dos direcciones. En **Migrating From** va el sitio antiguo y en **Migrating To**, el nuevo. Si están al revés, reemplazarías el sitio bueno con el vacío.
+7. Pulsa **Initiate Migration**. Se abre una página de BlogVault donde puedes seguir el progreso.
+
+En la versión 6.86 la clave dura 30 minutos. Si dejaste la pantalla abierta un buen rato, recarga la página en los dos sitios y copia una nueva.
+
+En el video, o en otros tutoriales, puede que veas un formulario para los datos de FTP o cPanel. Ahora se usa la clave, y esos datos [quedan como alternativa](https://wordpress.org/plugins/migrate-guru/) por si ese método falla.
+
+¿Cuánto tarda? La ficha habla de menos de 30 minutos para un sitio de 1 GB, aunque es un cálculo aproximado.
+
+## Revisa el sitio nuevo
+
+Todavía no cambies el dominio. Entra al sitio nuevo con la dirección temporal que te dio el hosting y revisa:
+
+- La portada y varias páginas interiores.
+- Las imágenes, también las de entradas viejas.
+- El acceso al panel. Usa el usuario y la contraseña del sitio **antiguo**, porque los que creaste al instalar WordPress en el nuevo se reemplazaron con la base de datos.
+- Los formularios, y que el correo llegue.
+- El proceso de compra, si tienes tienda.
+
+Si la portada abre pero las páginas interiores dan error 404, entra en **Ajustes › Enlaces permanentes** y guarda sin cambiar nada. Con eso WordPress vuelve a generar sus reglas.
+
+## Cambia el dominio
+
+Cuando todo funcione, añade tu dominio al sitio en el panel del hosting nuevo, apunta el DNS a ese servidor y activa el certificado HTTPS. El cambio de DNS puede tardar en verse en todas partes.
+
+Falta un detalle si migraste a una dirección temporal. El plugin adapta las direcciones internas a la del destino, así que tu sitio quedó con la temporal y hay que cambiarla por tu dominio:
+
+1. En **Ajustes › Generales**, corrige **Dirección de WordPress (URL)** y **Dirección del sitio (URL)**.
+2. Con [Better Search Replace](https://wordpress.org/plugins/better-search-replace/), reemplaza la dirección temporal por la definitiva en la base de datos. Haz antes una copia y la prueba sin cambios («dry run»). WordPress [recomienda herramientas como esta](https://developer.wordpress.org/advanced-administration/upgrade/migrating/) porque un «buscar y reemplazar» sencillo puede dañar los datos serializados.
+
+Estos dos pasos son para un sitio normal. Si vas a mover una red multisitio, [GridPane aconseja](https://gridpane.com/kb/migrate-sites-to-gridpane-using-migrate-guru/) no usar una dirección temporal.
+
+No canceles el hosting antiguo hasta comprobar que el dominio ya abre el sitio nuevo y que todo sigue bien. Después puedes desinstalar Migrate Guru. Si llegaste a darle los datos de FTP o cPanel, cambia esas contraseñas.
