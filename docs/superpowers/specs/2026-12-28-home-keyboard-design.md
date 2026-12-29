@@ -262,3 +262,12 @@ Replaces the Game section (section 2), which had a screenshot far from its text 
 - Nothing moves until the visitor presses something.
 
 The terminal topics now share the scroll during which the keyboard is fixed. Before, the topic was the one crossing a line near the top, and the WordPress command was typed off screen.
+
+### FluidZones
+Yan's first Swift app and the one Yan wants to stand out, so it comes first, full width, above the other two.
+
+- Left: icon, tagline, description, link, Homebrew command and requirements. Right: a small Mac desktop, up to 65rem wide.
+- It starts as a mess of six overlapping windows. A scene button takes the ones it needs to their zones one by one, sends the rest to the Dock and ticks each app in a panel, as the real app does. The "Programar" layout is the app's icon.
+- With a mouse, windows can be dragged by their title bar and launched back into place. On touch screens a drag scrolls the page.
+- With reduced motion the windows change place without travelling.
+- The link goes to the home page: `/download` is written for people who already bought it.
