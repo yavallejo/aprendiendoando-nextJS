@@ -35,6 +35,10 @@ const PALETTES = {
 
 const FOV = 28
 const TAN = Math.tan((FOV / 2) * (Math.PI / 180))
+// Largest size on screen, in pixels per unit (a key is one unit): that of a 1440px laptop.
+// Larger canvases show more of the board instead of bigger keys.
+const HERO_SCALE = 72
+const WINDOW_SCALE = 58
 const PRESS_DEPTH = 0.28
 const MIN_HOLD = 0.09
 const CASE_BOTTOM = -0.75
@@ -300,9 +304,10 @@ export function createKeyboardScene(canvas, { theme, mobile, onTopic, onPress, o
     const wide = 11.4
     // Tablets give a short, very wide canvas: there the whole board fits, centred.
     const tall = mobile ? clamp(6.6 + (aspect - 1.5) * 4, 6.6, 9.4) : 9.4
-    const end = mobile && aspect > 2 ? 7.75 : 2.8
-    hero.d = Math.max(wide / 2 / (TAN * aspect), tall / 2 / TAN)
-    full.d = Math.max(16.9 / 2 / TAN, 17.6 / 2 / (TAN * aspect))
+    hero.d = Math.max(wide / 2 / (TAN * aspect), tall / 2 / TAN, height / HERO_SCALE / 2 / TAN)
+    full.d = Math.max(16.9 / 2 / TAN, 17.6 / 2 / (TAN * aspect), height / WINDOW_SCALE / 2 / TAN)
+    const shown = 2 * TAN * aspect * hero.d
+    const end = mobile ? (aspect > 2 ? 7.75 : 2.8) : clamp(2.8 + shown - wide, 2.8, 7.75)
     let left = Infinity
     let low = Infinity
     let high = -Infinity
