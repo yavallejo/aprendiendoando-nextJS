@@ -4,11 +4,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useLanguage } from '@/components/LanguageProvider'
 import { GAMES } from '@/data/games'
+import { BrewCommand } from '@/components/home/apps/BrewCommand'
+import { FluidZonesDemo, FluidZonesIcon } from '@/components/home/apps/FluidZonesDemo'
 import { SipfallDemo } from '@/components/home/apps/SipfallDemo'
 import { WordFloatDemo } from '@/components/home/apps/WordFloatDemo'
 import { SHORE_X, SHORE_Y } from '@/components/home/apps/shore'
 
-/** The game and the Mac app, each with a small part that works. */
+/** Yan's apps and game, each with a small part that works. FluidZones leads. */
 export function AppsSection() {
   const { t, lang } = useLanguage()
   const game = GAMES[0]
@@ -27,8 +29,35 @@ export function AppsSection() {
         </p>
       </div>
 
-      {/* Both halves are dark in both themes, so the text is always white */}
-      <div className="mt-12 text-white lg:grid lg:grid-cols-[minmax(0,calc(var(--edge)+(100cqw-2*var(--edge))*0.6))_minmax(0,1fr)]">
+      {/* The three are dark in both themes, so their text is always white */}
+      <div className="mt-12 bg-[#171310] px-6 py-16 text-white lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,65rem)] lg:items-center lg:gap-12 lg:py-24 lg:pl-[var(--edge)] xl:gap-16">
+        <div>
+          <h3 className="flex items-center gap-4 text-[clamp(1.75rem,2.6vw,2.5rem)] leading-none">
+            <FluidZonesIcon className="h-16 w-16 shrink-0" />
+            FluidZones
+          </h3>
+          <p className="mt-8 font-heading text-[clamp(2.25rem,3.6vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.02em]">
+            {t('home.fluidzones.headline.0')} <span className="block">{t('home.fluidzones.headline.1')}</span>
+          </p>
+          <p className="mt-6 max-w-[42ch] text-[1.0625rem] leading-[1.6]">{t('home.fluidzones.description')}</p>
+          <p className="mt-3 max-w-[42ch] text-[1.0625rem] leading-[1.6] text-[#c9bdb3]">{t('home.fluidzones.story')}</p>
+          <a
+            href={`https://fluidzones.com/${lang === 'en' ? 'en' : 'es'}`}
+            target="_blank"
+            rel="noopener"
+            className="mb-4 mt-8 inline-flex min-h-11 items-center rounded-[10px] bg-[hsl(var(--accent-brand))] px-5 font-medium text-[#0A2233] transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            {t('home.fluidzones.get')}
+          </a>
+          <BrewCommand />
+          <p className="mt-3 max-w-[42ch] text-[0.9375rem] leading-[1.5] text-[#c9bdb3]">{t('home.fluidzones.needs')}</p>
+        </div>
+        <div className="mt-12 lg:mt-0">
+          <FluidZonesDemo />
+        </div>
+      </div>
+
+      <div className="text-white lg:grid lg:grid-cols-[minmax(0,calc(var(--edge)+(100cqw-2*var(--edge))*0.6))_minmax(0,1fr)]">
         <div className="relative isolate overflow-hidden bg-[#3b0784] px-6 pb-24 pt-16 lg:py-20 lg:pl-[var(--edge)] lg:pr-16">
           <Image src={game.backdrop} alt="" fill sizes="(min-width: 1024px) 65vw, 200vw" className="-z-20 object-cover" />
           {/* Keeps the text above 4.5:1 over the light clouds */}
