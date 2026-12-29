@@ -1,0 +1,93 @@
+export const meta = {
+  title: 'Tu primer proyecto con Cursor: de la carpeta vacía a GitHub',
+  description:
+    'Crea una página sencilla con la ayuda de la IA en Cursor (ahora Grok Build), revisa los cambios y súbela a un repositorio de GitHub.',
+  date: '2026-12-28',
+  videoId: '_nzs8ycIilc',
+}
+
+En esta guía creas una página web pequeña con ayuda de la inteligencia artificial, revisas lo que hizo y la subes a GitHub. Sirve para conocer el recorrido completo antes de un proyecto real.
+
+El editor del video es Cursor. El 30 de noviembre de 2026 [cambió su nombre a Grok Build](https://forum.cursor.com/t/cursor-is-now-grok-build/179623), así que verás los dos. Los menús pueden variar un poco según tu versión.
+
+## Antes de empezar
+
+- [Git instalado](/blog/instalar-git-mac-homebrew), con tu nombre y correo configurados.
+- Una cuenta en [GitHub](https://github.com/).
+- El editor, desde [su página de descargas](https://cursor.com/download). Pide macOS 12 o superior, e iniciar sesión.
+
+La [página de precios](https://grok.com/pricing) incluye un plan gratuito con un número limitado de peticiones a la IA. Alcanza para esta prueba.
+
+## 1. Crea la carpeta
+
+Crea una carpeta llamada `mi-primera-pagina` y ábrela con **File › Open Folder**. Trabaja siempre con una carpeta abierta: es lo que la IA puede ver.
+
+## 2. Pide algo concreto
+
+Abre el panel del agente con Command + I y escribe:
+
+```text
+Crea una página de presentación personal con un archivo index.html y otro
+styles.css. Incluye mi nombre, una descripción corta y tres enlaces.
+Usa HTML semántico, que se vea bien en móvil y sin librerías externas.
+```
+
+Decir qué archivos quieres y qué **no** quieres evita que añada herramientas innecesarias.
+
+## 3. Revisa antes de aceptar
+
+Mira los archivos que propone y ábrelos. Después abre `index.html` en el navegador. Si algo no te convence, pide un cambio pequeño cada vez: «haz los enlaces más grandes en móvil» funciona mejor que «mejóralo».
+
+Cuando no entiendas una parte, selecciónala y pide que te la explique. Es la mejor forma de aprender con estas herramientas.
+
+## 4. Guarda la primera versión
+
+Antes del primer commit, crea un archivo `.gitignore` en la carpeta. Indica a Git qué no debe subir nunca:
+
+```text
+.env
+.env.*
+node_modules/
+.DS_Store
+```
+
+Después:
+
+1. Abre la vista **Source Control**, con el icono de ramas.
+2. Pulsa **Initialize Repository**.
+3. Pasa el cursor sobre **Changes** y pulsa **+** para preparar los archivos.
+4. Escribe un mensaje, como `feat: add personal page`.
+5. Pulsa **Commit**.
+
+De momento todo sigue en tu computador.
+
+## 5. Súbela a GitHub
+
+1. Abre la paleta de comandos con Command + Shift + P.
+2. Ejecuta **Publish to GitHub**.
+3. Inicia sesión en el navegador cuando lo pida.
+4. Elige un nombre y si el repositorio será privado o público. Ante la duda, empieza en privado.
+
+Es [el mismo proceso que documenta VS Code](https://code.visualstudio.com/docs/sourcecontrol/quickstart), en el que se basa Cursor.
+
+Si prefieres la terminal, crea un repositorio **vacío** en GitHub, sin README, y ejecuta:
+
+```bash
+git remote add origin https://github.com/USUARIO/mi-primera-pagina.git
+git branch -M main
+git push -u origin main
+```
+
+Para no usar contraseñas ni tokens, configura antes [una clave SSH](/blog/claves-ssh-github-mac).
+
+## 6. Sube los siguientes cambios
+
+Cada vez que termines algo, repite: revisa, prepara, escribe el mensaje y haz commit. Después usa **Push** en el menú de Source Control. Un commit por cada cambio con sentido te permitirá volver atrás si la IA rompe algo.
+
+## Lo que nunca debes subir
+
+Contraseñas, claves de API y archivos `.env`. El `.gitignore` del paso 4 excluye los `.env`, pero no detecta una clave escrita dentro del código: revísalo antes de cada commit.
+
+Si ya subiste una clave, borrar el archivo no basta, porque queda en el historial. [Anúlala y crea otra](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+
+El siguiente paso es enseñarle tus normas a la IA con [reglas de proyecto](/blog/reglas-cursor-wordpress).
