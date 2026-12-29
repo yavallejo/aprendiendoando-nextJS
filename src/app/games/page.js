@@ -1,10 +1,10 @@
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
-import { GamesGrid } from '@/components/GamesGrid'
+import { AppsCatalog } from '@/components/AppsCatalog'
 
 export const metadata = {
-  title: 'Juegos',
-  description: 'Juegos casuales hechos por AprendiendoAndo: gratis, en el navegador y sin descargar.',
+  title: 'Apps y juegos',
+  description: 'Las apps para Mac y los juegos para el navegador que hace AprendiendoAndo: FluidZones, Sipfall y Word Float!.',
   alternates: { canonical: 'https://www.aprendiendoando.com/games' },
 }
 
@@ -13,7 +13,7 @@ export default function GamesPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main style={{ paddingTop: 'var(--header-height)' }}>
-        <GamesGrid />
+        <AppsCatalog />
       </main>
       <Footer />
     </div>

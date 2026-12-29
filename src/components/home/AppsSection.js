@@ -41,7 +41,7 @@ export function AppsSection() {
               <div>
                 <h3>
                   <Image
-                    src="/play/word-float/art/logo.webp"
+                    src={game.logo}
                     alt={game.title}
                     width={1200}
                     height={636}

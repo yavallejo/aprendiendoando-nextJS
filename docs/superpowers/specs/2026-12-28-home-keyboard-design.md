@@ -275,7 +275,7 @@ Yan's first Swift app and the one Yan wants to stand out, so it comes first, ful
 ### FluidZones, second pass
 The first version had hard edges and pale windows. This one uses the language of fluidzones.com and its launch images, redrawn in code because the images have English text in them.
 
-- **Edges:** each block is a sheet with large round corners over the previous one. The live squares of `Field` cross the top edge and turn orange outside. Drawn squares (stepped, then a grid) and a fade over Word Float were tried and dropped: they looked like glitches or tiles, and dimmed the moon.
+- **Edges:** each block is a sheet with large round corners over the previous one. The live squares of `Field` stay inside the FluidZones block on every side; letting them cross its top edge was tried and dropped. Drawn squares (stepped, then a grid) and a fade over Word Float were tried and dropped: they looked like glitches or tiles, and dimmed the moon.
 - **Coupon:** the launch code, with a button to the checkout, where the code arrives applied.
 - **Squares:** `Field` is an adaptation of `HeroLayoutField` from the FluidZones landing. They drift and light up near the mouse. Launching a scene lines them up as its zones, then the windows arrive and they scatter. They stay dim behind the text and out of the demo's screen otherwise.
 - **Demo:** dark windows, the app's progress panel, zone labels, a notice for a scheduled scene (from 640px), and "Cerrar y guardar" / "Restaurar", which bring back dragged positions.

@@ -13,7 +13,6 @@ const SNAP = 0.55 // s to form the zones
 const HOLD = 0.75
 const DISPERSE = 1.1
 const POINTER_RADIUS = 190
-const RISE = 112 // px of the canvas above the block, as in its -top-28
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const lerp = (a, b, t) => a + (b - a) * t
@@ -136,13 +135,11 @@ export function Field({ ref, textRef, screenRef }) {
 
         // Quiet behind the text, and out of the demo's screen unless they form its zones
         const quiet = inside(text, x, y, 16) ? 0.35 : inside(screen, x, y) ? 0 : 1
-        // They fade near the top and the bottom, so the canvas has no visible edge
+        // They fade near the top and the bottom, and the canvas ends with the block
         const edge = clamp(Math.min(y, h - y) / 90, 0, 1)
-        // Over the page, which can be light, they are orange and stronger
-        const outside = clamp((RISE + 24 - y) / 48, 0, 1)
-        const alpha = Math.max(clamp(sq.alpha + sq.focus * 0.75 + outside * 0.55, 0, 0.95) * quiet * edge, snap * 0.95)
+        const alpha = Math.max(clamp(sq.alpha + sq.focus * 0.75, 0, 0.95) * quiet * edge, snap * 0.95)
         if (alpha < 0.01) continue
-        const mix = Math.max(sq.focus * 0.9, snap, outside)
+        const mix = Math.max(sq.focus * 0.9, snap)
         const color = sq.color.map((c, i) => Math.round(lerp(c, ACCENT[i], mix)))
         const size = lerp(sq.size * (1 + sq.focus * 0.6), 9, snap)
 
@@ -243,5 +240,5 @@ export function Field({ ref, textRef, screenRef }) {
     }
   }, [textRef, screenRef])
 
-  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute -top-28 left-0 z-10 h-[calc(100%+7rem)] w-full" />
+  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 h-full w-full rounded-t-[inherit]" />
 }

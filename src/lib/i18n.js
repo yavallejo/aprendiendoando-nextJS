@@ -11,7 +11,7 @@ export const translations = {
       about: 'Sobre mí',
       videos: 'Videos',
       blog: 'Artículos',
-      games: 'Juegos',
+      games: 'Apps y juegos',
       contact: 'Contacto',
       subscribe: 'Suscribirme',
       subscribeAria: 'Suscribirse al canal de YouTube',
@@ -215,15 +215,16 @@ export const translations = {
       consentLink: 'política de privacidad',
     },
     games: {
-      title: 'Juegos',
-      subtitle: 'Juegos casuales hechos por mí, gratis y sin descargar.',
+      title: 'Apps y juegos',
+      subtitle: 'Los diseño y programo yo: apps nativas para Mac y juegos que funcionan en el navegador.',
+      macApp: 'App para Mac',
+      browserGame: 'Juego para el navegador',
+      free: 'Gratis, sin descargar ni registrarte. Tu progreso se guarda en el navegador.',
       play: 'Jugar',
       fullscreen: 'Pantalla completa',
-      back: 'Volver a juegos',
+      back: 'Volver a apps y juegos',
       alsoOn: 'También en',
       frameTitle: 'Juego',
-      about:
-        'Los diseño y programo yo, y funcionan en el teléfono y en el computador, sin registrarte. Cada juego tiene su propia página con las reglas, consejos y respuestas a las dudas más comunes. Tu progreso se guarda en el navegador.',
     },
     footer: {
       tagline:
@@ -243,7 +244,7 @@ export const translations = {
       about: 'About',
       videos: 'Videos',
       blog: 'Articles',
-      games: 'Games',
+      games: 'Apps & games',
       contact: 'Contact',
       subscribe: 'Subscribe',
       subscribeAria: 'Subscribe to the YouTube channel',
@@ -448,15 +449,16 @@ export const translations = {
       consentLink: 'privacy policy',
     },
     games: {
-      title: 'Games',
-      subtitle: 'Casual games I made: free, no download needed.',
+      title: 'Apps & games',
+      subtitle: 'I design and code them myself: native Mac apps and games that run in the browser.',
+      macApp: 'Mac app',
+      browserGame: 'Browser game',
+      free: 'Free, with no download or sign-up. Your progress is saved in the browser.',
       play: 'Play',
       fullscreen: 'Fullscreen',
-      back: 'Back to games',
+      back: 'Back to apps & games',
       alsoOn: 'Also on',
       frameTitle: 'Game',
-      about:
-        'I design and code them myself, and they work on phones and computers with no sign-up. Each game has its own page with the rules, tips and answers to common questions. Your progress is saved in your browser.',
     },
     footer: {
       tagline:
