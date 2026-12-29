@@ -295,7 +295,7 @@ export function Header() {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground hover:opacity-80 transition-[opacity,transform] duration-200 ease-out hover:scale-[1.02] active:scale-[0.98] shrink-0"
+            className="flex items-center gap-1.5 text-base min-[360px]:gap-2 min-[360px]:text-lg font-semibold tracking-tight text-foreground hover:opacity-80 transition-[opacity,transform] duration-200 ease-out hover:scale-[1.02] active:scale-[0.98] shrink-0"
             onMouseEnter={handleLogoMouseEnter}
             onMouseMove={handleLogoMouseMove}
             onMouseLeave={handleLogoMouseLeave}
@@ -349,7 +349,7 @@ export function Header() {
           </nav>
 
           {/* Actions: subscribe (accent), theme toggle and mobile menu */}
-          <div className="flex flex-1 lg:flex-none items-center justify-end gap-2">
+          <div className="flex flex-1 lg:flex-none items-center justify-end min-[360px]:gap-2">
             <a
               href={YOUTUBE_SUBSCRIBE_URL}
               target="_blank"

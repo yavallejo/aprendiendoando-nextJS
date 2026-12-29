@@ -129,14 +129,17 @@ export function WindowContent({ id }) {
     )
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 bg-linear-to-b from-[#3a2050]/70 to-transparent p-3">
-      <i className="block aspect-square h-[48%] max-h-28 rounded-lg bg-[conic-gradient(from_210deg,#ff9a4d,#cba6f7,#4e8398,#ff9a4d)]" />
-      <Bar width={46} color={W} />
-      <span className="flex h-6 items-center gap-[3px]">
-        {[35, 70, 50, 95, 60, 85, 40, 75, 55, 90, 45, 65, 30].map((height, i) => (
-          <i key={i} className={`w-[3px] rounded-full ${i < 7 ? 'bg-[#ff9f55]' : 'bg-[#6b605a]'}`} style={{ height: `${height}%` }} />
-        ))}
-      </span>
+    <div className="h-full bg-linear-to-b from-[#3a2050]/70 to-transparent [container-type:size]">
+      <div className="flex h-full flex-col items-center justify-center gap-3 p-3">
+        <i className="block aspect-square h-[48%] max-h-28 rounded-lg bg-[conic-gradient(from_210deg,#ff9a4d,#cba6f7,#4e8398,#ff9a4d)]" />
+        {/* In a short window, the cover keeps its size and the rest goes */}
+        <Bar width={46} color={W} className="h-[5px] [@container(max-height:4rem)]:hidden" />
+        <span className="hidden h-6 items-center gap-[3px] [@container(min-height:8rem)]:flex">
+          {[35, 70, 50, 95, 60, 85, 40, 75, 55, 90, 45, 65, 30].map((height, i) => (
+            <i key={i} className={`w-[3px] rounded-full ${i < 7 ? 'bg-[#ff9f55]' : 'bg-[#6b605a]'}`} style={{ height: `${height}%` }} />
+          ))}
+        </span>
+      </div>
     </div>
   )
 }
