@@ -1,7 +1,7 @@
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { HomeStage } from '@/components/home/HomeStage'
-import { GameSection } from '@/components/home/GameSection'
+import { AppsSection } from '@/components/home/AppsSection'
 import { YouTubeSection } from '@/components/YouTubeSection'
 import { AboutSection } from '@/components/AboutSection'
 import { ContactSection } from '@/components/ContactSection'
@@ -43,7 +43,7 @@ export default async function HomePage() {
           videos={videos.length > 0 ? videos : videosFromPosts(posts)}
           subscriberCount={subscriberCount}
         />
-        <GameSection />
+        <AppsSection />
         <AboutSection />
         <ContactSection />
       </main>

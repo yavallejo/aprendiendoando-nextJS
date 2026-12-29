@@ -252,3 +252,13 @@ The first version ended in an empty ring of floating keys. Now the keyboard has 
 - **Light.** A small generated studio environment for the sheen, and one soft shadow on the desk. Amber keys stay mostly unlit so they keep the brand colour.
 - **A press travels** through the board as a short wave, only in answer to a key.
 - Still no permanent loop: nothing is drawn at rest.
+
+## 11. Games and apps section
+Replaces the Game section (section 2), which had a screenshot far from its text and nothing in between.
+
+- `AppsSection`: title on the page background, then two full-bleed halves, 60/40 of the 1200px column, stacked below 1024px. The wave of Sipfall's icon separates them.
+- Word Float half: logo, description and link, plus one round of the game (`WordFloatDemo`). TECLADO / KEYBOARD with E and A missing, eight keys, three balloons. It ignores the physical keyboard, whose letters belong to the 3D scene.
+- Sipfall half: the app's icon, its facts, "coming soon" and a link, plus its key (`SipfallDemo`). Pressing it drops the app's water for five seconds over that half only. No key with reduced motion or without WebGL.
+- Nothing moves until the visitor presses something.
+
+The terminal topics now share the scroll during which the keyboard is fixed. Before, the topic was the one crossing a line near the top, and the WordPress command was typed off screen.
