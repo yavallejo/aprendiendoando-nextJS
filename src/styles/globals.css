@@ -32,56 +32,60 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 3.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 3.9%;
-  --primary: 0 0% 9%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 0 0% 96.1%;
-  --secondary-foreground: 0 0% 9%;
-  --muted: 0 0% 96.1%;
-  --muted-foreground: 0 0% 45.1%;
-  --accent: 0 0% 96.1%;
-  --accent-foreground: 0 0% 9%;
-  /* Brand accent: #FCBF49 (golden amber) */
+  /* Prussian blue, the complement of the amber accent */
+  --background: 195 27% 91%;
+  --foreground: 205 67% 12%;
+  --card: 192 29% 97%;
+  --card-foreground: 205 67% 12%;
+  --popover: 192 29% 97%;
+  --popover-foreground: 205 67% 12%;
+  --primary: 205 67% 12%;
+  --primary-foreground: 195 27% 91%;
+  --secondary: 197 25% 86%;
+  --secondary-foreground: 205 67% 12%;
+  --muted: 197 25% 86%;
+  --muted-foreground: 201 21% 35%;
+  --accent: 197 25% 86%;
+  --accent-foreground: 205 67% 12%;
+  /* Brand accent: #FCBF49 (golden amber). A fill, never text on light */
   --accent-brand: 40 97% 64%;
-  --accent-brand-foreground: 0 0% 9%;
-  --destructive: 0 84.2% 60.2%;
+  --accent-brand-foreground: 205 67% 12%;
+  --destructive: 0 72% 42%;
   --destructive-foreground: 0 0% 98%;
-  --border: 0 0% 89.8%;
-  --input: 0 0% 89.8%;
-  --ring: 0 0% 3.9%;
+  --border: 199 24% 80%;
+  --input: 200 16% 51%;
+  --ring: 205 67% 12%;
   --radius: 0.5rem;
-  /* Fixed header height used for scroll offsets */
-  --header-height: 2rem; /* h-16 */
+  /* Top padding of <main>. The header itself is 4rem tall */
+  --header-height: 2rem;
 }
 
 .dark {
-  --background: 0 0% 0%;
-  --foreground: 0 0% 98%;
-  --card: 0 0% 4%;
-  --card-foreground: 0 0% 98%;
-  --popover: 0 0% 4%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 0 0% 98%;
-  --primary-foreground: 0 0% 9%;
-  --secondary: 0 0% 10%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 0 0% 14%;
-  --muted-foreground: 0 0% 55%;
-  --accent: 0 0% 14%;
-  --accent-foreground: 0 0% 98%;
+  --background: 205 67% 12%;
+  --foreground: 196 35% 94%;
+  --card: 204 62% 15%;
+  --card-foreground: 196 35% 94%;
+  --popover: 204 62% 15%;
+  --popover-foreground: 196 35% 94%;
+  --primary: 196 35% 94%;
+  --primary-foreground: 205 67% 12%;
+  --secondary: 203 50% 20%;
+  --secondary-foreground: 196 35% 94%;
+  --muted: 203 50% 20%;
+  --muted-foreground: 199 23% 69%;
+  --accent: 203 50% 20%;
+  --accent-foreground: 196 35% 94%;
   --accent-brand: 40 97% 64%;
-  --accent-brand-foreground: 0 0% 9%;
-  --destructive: 0 62.8% 30.6%;
+  --accent-brand-foreground: 205 67% 12%;
+  --destructive: 0 62.8% 42%;
   --destructive-foreground: 0 0% 98%;
-  --border: 0 0% 12%;
-  --input: 0 0% 12%;
-  --ring: 0 0% 83.1%;
+  --border: 203 47% 24%;
+  --input: 202 30% 45%;
+  --ring: 40 97% 64%;
 }
+
+/* Devices with a precise pointer, which likely have a physical keyboard */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
 
 /* Layered so that border-* utilities can override the default color */
 @layer base {
@@ -91,15 +95,17 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Ensures that sections with anchors are not hidden behind the fixed header.
    Any <section id="..."> automatically benefits when navigating with anchors (#about-me, etc.) */
 section[id] {
-  /* Proportional offset: header height + soft visual margin */
-  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  /* The 4rem header plus a soft visual margin */
+  scroll-margin-top: 5rem;
 }
 
 /* Custom Text Selection */
@@ -122,127 +128,20 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-rethink-sans), system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-transform: capitalize;
+/* Layered so that font-weight and tracking utilities can override it */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-rethink-sans), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
 }
 
-/* Gradient text: same content, only gradient color changes by theme */
 .gradient-text-light {
-  background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 100%);
+  background: linear-gradient(180deg, hsl(var(--foreground)) 0%, hsl(var(--foreground) / 0.75) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* In dark mode the gradient is light so it reads on dark background */
-.dark .gradient-text,
-.dark .gradient-text-light {
-  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.6) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glow effects */
-.glow {
-  position: relative;
-}
-
-.glow::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* Glass effect */
-.glass {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.dark .glass {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* Micro-interactions: timing + ease (slow in/out), respect reduced motion */
-@media (prefers-reduced-motion: no-preference) {
-  .micro-interaction {
-    transition-duration: 0.2s;
-    transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1); /* ease-out */
-  }
-  .micro-interaction-slow {
-    transition-duration: 0.3s;
-    transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-  }
-}
-
-/* Card hover: follow-through (lift + shadow), secondary action */
-.card-hover {
-  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1),
-    box-shadow 0.3s cubic-bezier(0.33, 1, 0.68, 1),
-    border-color 0.2s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.25);
-}
-
-.card-hover:active {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.2);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-hover:hover,
-  .card-hover:active {
-    transform: none;
-  }
-}
-
-/* Subtle border gradient */
-.border-gradient {
-  position: relative;
-}
-
-.border-gradient::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Animation */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
 }
 
 /* Custom scrollbar */
@@ -294,6 +193,3 @@ h1, h2, h3, h4, h5, h6 {
   }
   .article pre code { padding: 0; background: none; }
 }
-
-/* Unlayered, like the global heading rule it overrides */
-.article :is(h2, h3) { text-transform: none; }
