@@ -2,7 +2,7 @@ import { KEYS } from './layout'
 
 const CAPS = {
   key: 'bg-[#F7FAFB] text-[#0A2233] shadow-[0_0.45cqw_0_#C9D9E0] dark:bg-[#2A566E] dark:text-[#EAF2F5] dark:shadow-[0_0.45cqw_0_#1B3D52]',
-  mod: 'bg-[#B9CCD5] text-[#0A2233] shadow-[0_0.45cqw_0_#8FA9B5] dark:bg-[#183B4F] dark:text-[#EAF2F5] dark:shadow-[0_0.45cqw_0_#0B2030]',
+  mod: 'bg-[#ABC1CC] text-[#0A2233] shadow-[0_0.45cqw_0_#8FA9B5] dark:bg-[#183B4F] dark:text-[#EAF2F5] dark:shadow-[0_0.45cqw_0_#0B2030]',
   topic: 'bg-[hsl(var(--accent-brand))] text-[#0A2233] shadow-[0_0.45cqw_0_#C8902A]',
 }
 CAPS.space = CAPS.topic
@@ -11,11 +11,11 @@ CAPS.space = CAPS.topic
 export function KeyboardFallback() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
-      {/* Width 15.7/11 of the box; the origin is the G key, placed where the 3D scene draws it. */}
-      <div className="absolute top-[44%] left-[9%] w-[143%] origin-[41.7%_50%] [transform:translateY(-50%)_perspective(600px)_rotateX(37deg)_rotateZ(11.5deg)] sm:left-[calc(50%-16rem)] sm:w-[32rem] lg:top-[49%] lg:left-[7%] lg:w-[142%] lg:[transform:translateY(-50%)_perspective(1800px)_rotateX(33deg)_rotateZ(26deg)]">
+      {/* Width 16.2/11.4 of the box; the origin is the G key, placed where the 3D scene draws it. */}
+      <div className="absolute top-[44%] left-[9%] w-[143%] origin-[41.7%_50%] [transform:translateY(-50%)_perspective(600px)_rotateX(37deg)_rotateZ(11.5deg)] sm:left-[calc(50%-16rem)] sm:w-[32rem] lg:top-[49%] lg:left-[11%] lg:w-[142%] lg:[transform:translateY(-50%)_perspective(1800px)_rotateX(33deg)_rotateZ(26deg)]">
         <div className="@container">
-          <div className="rounded-[1.8cqw] bg-[#8FA9B5] p-[0.6cqw] shadow-[0_1.6cqw_0_#6F8B99] dark:bg-[#0F2C40] dark:shadow-[0_1.6cqw_0_#06141F]">
-            <div className="relative aspect-[3/1]">
+          <div className="rounded-[3cqw] bg-[#8AA6B3] p-[3.4cqw] shadow-[0_3cqw_0_#4F6875,0_5cqw_5cqw_rgb(10_34_51/0.35)] dark:bg-[#1D3F5E] dark:shadow-[0_3cqw_0_#0B1E2E,0_5cqw_5cqw_rgb(1_8_13/0.6)]">
+            <div className="relative aspect-[3/1] rounded-[1cqw] bg-[#6F8B99] shadow-[0_0_0_0.3cqw_#6F8B99] dark:bg-[#061A28] dark:shadow-[0_0_0_0.3cqw_#061A28]">
               {KEYS.map((key) => (
                 <span
                   key={key.id}

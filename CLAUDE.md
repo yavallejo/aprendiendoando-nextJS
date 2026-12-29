@@ -26,6 +26,7 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 
 - The 3D keyboard is plain three.js in `src/components/home/keyboard/`, loaded after the page. `KeyboardFallback` (CSS) replaces it without JS or WebGL, with reduced motion and with data saver, so check both when changing the layout or the palette. The scene has its own copy of the colors.
 - It renders on demand: call `redraw()` after changing scene state, and do not add a permanent loop.
+- On desktop the open window types a command per topic (`terminal.js`). Use commands that appear in the articles, two lines of 12 characters at most.
 - Home sections sit inside `data-skip-reveal`. The design is in `docs/superpowers/specs/2026-12-28-home-keyboard-design.md`.
 
 ## Blog
