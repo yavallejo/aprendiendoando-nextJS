@@ -271,3 +271,11 @@ Yan's first Swift app and the one Yan wants to stand out, so it comes first, ful
 - With a mouse, windows can be dragged by their title bar and launched back into place. On touch screens a drag scrolls the page.
 - With reduced motion the windows change place without travelling.
 - The link goes to the home page: `/download` is written for people who already bought it.
+
+### FluidZones, second pass
+The first version had hard edges and pale windows. This one uses the language of fluidzones.com and its launch images, redrawn in code because the images have English text in them.
+
+- **Edges:** `Dissolve` breaks the top and bottom of the block into squares. It is a server-rendered SVG pattern with fixed pseudo-random numbers.
+- **Squares:** `Field` is an adaptation of `HeroLayoutField` from the FluidZones landing. They drift and light up near the mouse. Launching a scene lines them up as its zones, then the windows arrive and they scatter. They stay dim behind the text and out of the demo's screen otherwise.
+- **Demo:** dark windows, the app's progress panel, zone labels, a notice for a scheduled scene (from 640px), and "Cerrar y guardar" / "Restaurar", which bring back dragged positions.
+- **Features:** zones, schedules and launching from any app, laid out as the app's icon: one tall amber zone, a lilac one and an off-white one. Premium features say so.
