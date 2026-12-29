@@ -221,7 +221,8 @@ export function KeyboardStage({ topic = 'g', onTopic, keysEnabled, soundEnabled,
         <div className={`absolute inset-0 transition-opacity duration-300 ${ready ? 'opacity-0' : ''}`}>
           <KeyboardFallback />
         </div>
-        <div ref={hostRef} className="absolute inset-0" />
+        {/* The mask keeps the shadow from ending in a straight line. */}
+        <div ref={hostRef} className="absolute inset-0 max-lg:[mask-image:linear-gradient(to_top,transparent,#000_10%)] lg:[mask-image:linear-gradient(to_right,transparent,#000_6%)]" />
       </div>
     </div>
   )

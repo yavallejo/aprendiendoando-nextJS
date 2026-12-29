@@ -242,3 +242,13 @@ I only read the code; nothing here has been built or run.
 If `>_` is not recognisable at once, use the modifier colour for all frame keys so the amber prompt stands out.
 
 **References looked at (stills only).** Dribbble "3D keyboard landing page" search: take the macro framing and one coloured key carrying meaning; avoid the exploded view. Contra Keychron K-04 and DUNE concepts: avoid the centred product shot; press travel matters more than effects. Awwwards WebGL listing: one object, one strong colour world.
+
+## 10. Amendment: the case becomes the terminal
+
+The first version ended in an empty ring of floating keys. Now the keyboard has a case with a raised rim, and on scroll the case itself opens (its two halves slide 4.5u apart) and its floor darkens into a screen. This replaces the fading slab of the earlier sections.
+
+- **The window types.** Once formed, it writes a command from the articles of the topic being read. Each character lights and presses its key on the frame, on the Spanish layout (`/` is on 7).
+- **Real keycaps.** Dished tops, a convex space bar, sculpted rows, and homing bumps on F and J.
+- **Light.** A small generated studio environment for the sheen, and one soft shadow on the desk. Amber keys stay mostly unlit so they keep the brand colour.
+- **A press travels** through the board as a short wave, only in answer to a key.
+- Still no permanent loop: nothing is drawn at rest.
