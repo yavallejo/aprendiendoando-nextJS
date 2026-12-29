@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLanguage } from './LanguageProvider'
+import { FluidZonesIcon } from '@/components/home/apps/fluidzones/Icon'
 import { SipfallFace } from '@/components/home/apps/SipfallFace'
 import { GAMES } from '@/data/games'
 
@@ -68,19 +69,28 @@ function Entry({ title, kind, text, note, large = false, className = '', childre
   )
 }
 
-/** The icon of FluidZones at a large size: its three zones are windows on a screen */
+/** The cover of fluidzones.com: the icon and the name over three faint zones */
 function ZonesArt() {
-  const zone = 'relative rounded-2xl before:absolute before:left-4 before:top-4 before:h-2.5 before:w-2.5 before:rounded-full before:bg-[#171310]/35 before:shadow-[1rem_0_#17131059,2rem_0_#17131059]'
+  const { t } = useLanguage()
+  const corner = '@max-md:before:hidden @max-md:after:hidden before:absolute before:left-3 before:top-3 before:h-3 before:w-3 before:rounded-tl before:border-l before:border-t before:border-white/30 after:absolute after:bottom-3 after:right-3 after:h-3 after:w-3 after:rounded-br after:border-b after:border-r after:border-white/30'
+  const zone = `relative rounded-[1.25rem] border border-white/10 ${corner}`
   return (
     <div
       aria-hidden
-      className="relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-[#171310] bg-[radial-gradient(#ffffff14_1px,transparent_1.5px),radial-gradient(60%_80%_at_20%_100%,#5a270d,transparent),radial-gradient(60%_80%_at_90%_10%,#38264f,transparent)] [background-size:40px_40px,auto,auto] p-[7%]"
+      className="relative isolate flex aspect-[16/10] flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-[#0b0908] text-center text-[#F3F1EF] @container"
     >
-      <div className="grid h-full grid-cols-[1.4fr_1fr] grid-rows-2 gap-3 sm:gap-4">
-        <div className={`${zone} row-span-2 bg-linear-to-br from-[#FF9A4D] to-[#C73700]`} />
-        <div className={`${zone} bg-[#cba6f7]`} />
-        <div className={`${zone} bg-[#F3F1EF]`} />
+      <div className="absolute inset-0 -z-10 grid grid-cols-[1.4fr_1fr] grid-rows-2 gap-2.5 bg-[radial-gradient(60%_75%_at_0%_100%,#5a270d,transparent),radial-gradient(50%_65%_at_100%_0%,#38264f,transparent)] p-3">
+        <div className={`${zone} row-span-2`} />
+        <div className={zone} />
+        <div className={zone} />
       </div>
+      {/* Hides the lines of the zones behind the name */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(46%_52%_at_50%_50%,#0b0908_55%,transparent)]" />
+      <FluidZonesIcon className="w-[26cqw] rounded-[22.5%] ring-1 ring-white/15 @md:w-[19cqw]" />
+      <p className="mt-[3.5cqw] font-heading text-[12cqw] font-semibold leading-none tracking-[-0.04em] @md:text-[9cqw]">FluidZones</p>
+      <p className="mt-[2.5cqw] hidden text-[max(0.875rem,2.7cqw)] leading-tight text-[#c9bdb3] @md:block">
+        {t('home.fluidzones.headline.0')} {t('home.fluidzones.headline.1')}
+      </p>
     </div>
   )
 }
