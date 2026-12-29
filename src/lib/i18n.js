@@ -55,6 +55,34 @@ export const translations = {
         launching: 'Iniciando…',
         ready: 'Todo en su sitio.',
         drag: 'Arrastra las ventanas y vuelve a iniciarla.',
+        close: 'Cerrar y guardar',
+        restore: 'Restaurar',
+        closed: 'Todo cerrado, y cada posición guardada para mañana. Es una función Premium.',
+        notice: 'Programar, en 10 min',
+        now: 'Iniciar ahora',
+        zones: {
+          left: 'Izquierda',
+          center: 'Centro',
+          right: 'Derecha',
+          top: 'Arriba',
+          topRight: 'Arriba a la derecha',
+          bottomLeft: 'Abajo a la izquierda',
+          bottomRight: 'Abajo a la derecha',
+        },
+        features: {
+          zones: {
+            title: 'Dibuja tus zonas una sola vez',
+            text: 'Cada app aparece donde la dibujaste, también con varios monitores. Función Premium.',
+          },
+          schedule: {
+            title: 'Se inicia sola',
+            text: 'Elige los días y la hora. Función Premium.',
+          },
+          anywhere: {
+            title: 'Iníciala desde cualquier app',
+            text: 'Con un atajo, la barra de menús, un enlace, Raycast, Alfred o Siri.',
+          },
+        },
         scenes: { code: 'Programar', write: 'Escribir', design: 'Diseñar' },
         windows: {
           editor: 'Editor',
@@ -255,6 +283,34 @@ export const translations = {
         launching: 'Launching…',
         ready: 'Everything in its place.',
         drag: 'Drag the windows and launch it again.',
+        close: 'Close and save',
+        restore: 'Restore',
+        closed: 'Everything closed, and every position saved for tomorrow. It is a Premium feature.',
+        notice: 'Code, in 10 min',
+        now: 'Launch now',
+        zones: {
+          left: 'Left',
+          center: 'Center',
+          right: 'Right',
+          top: 'Top',
+          topRight: 'Top right',
+          bottomLeft: 'Bottom left',
+          bottomRight: 'Bottom right',
+        },
+        features: {
+          zones: {
+            title: 'Draw your zones just once',
+            text: 'Every app lands where you drew it, across monitors too. Premium feature.',
+          },
+          schedule: {
+            title: 'It launches itself',
+            text: 'Choose the days and the time. Premium feature.',
+          },
+          anywhere: {
+            title: 'Launch it from any app',
+            text: 'With a shortcut, the menu bar, a link, Raycast, Alfred or Siri.',
+          },
+        },
         scenes: { code: 'Code', write: 'Write', design: 'Design' },
         windows: {
           editor: 'Editor',
