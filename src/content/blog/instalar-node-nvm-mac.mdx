@@ -1,24 +1,24 @@
 export const meta = {
   title: 'Instala Node.js en Mac con nvm y cambia de versión por proyecto',
   description:
-    'Cómo instalar nvm con el método que admiten sus autores, usar la versión LTS de Node.js y fijar una versión distinta en cada proyecto.',
+    'Cómo instalar nvm con su script oficial, usar la versión LTS de Node.js y fijar una versión distinta en cada proyecto.',
   date: '2026-12-28',
   videoId: 'znteH265KRI',
 }
 
 Un proyecto antiguo pide una versión de Node.js y el nuevo pide otra. Con [nvm](https://github.com/nvm-sh/nvm) puedes tener varias instaladas y cambiar con un comando.
 
-En el video lo instalo con Homebrew. Funciona, pero hay un detalle importante: los autores de nvm [no dan soporte a esa instalación](https://github.com/nvm-sh/nvm#important-notes), y la propia [fórmula de Homebrew](https://formulae.brew.sh/formula/nvm) lo advierte. Por eso aquí uso el script oficial.
+En el video lo instalo con Homebrew, pero los autores de nvm [no dan soporte a esa instalación](https://github.com/nvm-sh/nvm#important-notes) y la propia [fórmula de Homebrew](https://formulae.brew.sh/formula/nvm) lo advierte. Por eso aquí uso el script oficial.
 
 ## Prepara tu Mac
 
-nvm necesita las herramientas de línea de comandos de Xcode. Si ya las tienes, este comando te lo dirá:
+Antes de instalar nvm necesitas las herramientas de línea de comandos de Xcode. Este comando abre una ventana para instalarlas:
 
 ```bash
 xcode-select --install
 ```
 
-El instalador escribe su configuración en `~/.zshrc`, un archivo que macOS no crea por defecto. Asegúrate de que exista:
+El instalador de nvm escribe su configuración en `~/.zshrc`, un archivo que macOS no trae creado. Si ya lo tienes, este comando no cambia lo que hay dentro:
 
 ```bash
 touch ~/.zshrc
@@ -32,7 +32,7 @@ Si ya habías instalado nvm con Homebrew, desinstálalo antes con `brew uninstal
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 ```
 
-La 0.42.0 es la versión actual al publicar este artículo. Copia el comando desde [el README del proyecto](https://github.com/nvm-sh/nvm#installing-and-updating) para usar siempre la última; para actualizar nvm se ejecuta el mismo script.
+La 0.42.0 es la versión actual al publicar este artículo. Si lees esto más adelante, copia el comando [del README](https://github.com/nvm-sh/nvm#installing-and-updating), que trae la última. Ese mismo comando sirve para actualizar nvm.
 
 Cierra la terminal, abre otra y comprueba:
 
@@ -40,18 +40,18 @@ Cierra la terminal, abre otra y comprueba:
 command -v nvm
 ```
 
-Debe responder `nvm`. No uses `which nvm`: nvm es una función de la terminal, no un programa, y `which` puede no encontrarlo.
+Debe responder `nvm`. No lo compruebes con `which nvm`, porque nvm es una función de la terminal y no un programa.
 
 ## Instala Node.js
 
-La opción recomendable para trabajar es la **LTS**, la versión con soporte prolongado:
+Para trabajar, instala la LTS, que es la versión con soporte prolongado. Al publicar este artículo es la 26:
 
 ```bash
 nvm install --lts
 node -v
 ```
 
-La primera versión que instalas queda como predeterminada en las terminales nuevas. Para añadir otra, indica su número:
+La primera versión que instalas queda como predeterminada en las terminales nuevas. Para añadir otra, indica su número. Por ejemplo, la 24, que [tiene soporte hasta abril de 2028](https://github.com/nodejs/Release#release-schedule):
 
 ```bash
 nvm install 24
@@ -62,30 +62,29 @@ nvm install 24
 - `nvm ls` muestra las instaladas y cuál está activa.
 - `nvm use 24` cambia la versión en la terminal actual.
 - `nvm alias default 'lts/*'` elige la predeterminada para las terminales nuevas.
-- `nvm uninstall 24` borra una que ya no uses. Antes tienes que cambiar a otra.
-
-Recuerda que `nvm use` solo afecta a la ventana donde lo ejecutas.
+- `nvm uninstall 24` borra una que ya no uses. Si es la que está activa, cambia antes a otra.
 
 ## Fija la versión de cada proyecto
 
-Esto es lo que evita sorpresas en equipo. Crea un archivo `.nvmrc` en la raíz del proyecto:
+Crea un archivo `.nvmrc` en la raíz del proyecto con el número de versión:
 
 ```bash
 echo "24" > .nvmrc
 ```
 
-Quien abra el proyecto solo tiene que ejecutar dos comandos, sin saber el número:
+Súbelo al repositorio. Quien abra el proyecto ya no tiene que saber el número, le basta con ejecutar esto dentro de la carpeta:
 
 ```bash
 nvm install
-nvm use
 ```
 
-Ambos leen el archivo. Súbelo al repositorio para que todos trabajen con la misma versión. Si prefieres que el cambio sea automático al entrar en la carpeta, el README incluye [un fragmento para zsh](https://github.com/nvm-sh/nvm#calling-nvm-use-automatically-in-a-directory-with-a-nvmrc-file).
+El comando lee el archivo, instala esa versión si falta y cambia a ella. Cuando ya la tienes instalada, también puedes usar `nvm use`.
+
+Si prefieres que el cambio sea automático al entrar en la carpeta, el README incluye [un fragmento para zsh](https://github.com/nvm-sh/nvm#calling-nvm-use-automatically-in-a-directory-with-a-nvmrc-file) que aportaron sus usuarios.
 
 ## No pierdas tus paquetes globales
 
-Los paquetes instalados con `npm install -g` pertenecen a una versión concreta de Node.js. Al actualizar puedes llevártelos:
+Los paquetes instalados con `npm install -g` se quedan en la versión de Node.js que tenías activa. Cuando salga una LTS nueva, puedes instalarla y llevártelos con el mismo comando:
 
 ```bash
 nvm install --reinstall-packages-from=current 'lts/*'
@@ -93,8 +92,8 @@ nvm install --reinstall-packages-from=current 'lts/*'
 
 ## Problemas comunes
 
-**`nvm: command not found`.** Abre una terminal nueva. Si sigue igual, comprueba que `~/.zshrc` exista y vuelve a ejecutar el instalador.
+**`nvm: command not found`.** Abre una terminal nueva. Si sigue igual, crea el archivo con `touch ~/.zshrc` y vuelve a ejecutar el instalador.
 
-**La versión cambia sola al abrir otra ventana.** Es la predeterminada. Cámbiala con `nvm alias default`.
+**La versión cambia sola al abrir otra ventana.** `nvm use` solo afecta a la terminal donde lo ejecutas, y las nuevas abren con la predeterminada. Cámbiala con `nvm alias default`.
 
-**`node -v` muestra una versión que no instalaste con nvm.** Hay otro Node.js en el sistema. En `nvm ls` aparece como `system`.
+**`node -v` muestra una versión que no instalaste con nvm.** Estás usando otro Node.js que ya había en el sistema, y que `nvm ls` muestra como `system`. Vuelve al de nvm con `nvm use default`.

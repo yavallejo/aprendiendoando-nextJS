@@ -6,7 +6,7 @@ export const meta = {
   videoId: 'pa5xKNhjr1M',
 }
 
-[Warp](https://www.warp.dev/) es una terminal que cambia dos cosas básicas: escribes los comandos como en un editor de texto y cada resultado queda separado del anterior. Ejecuta los mismos comandos de siempre.
+[Warp](https://www.warp.dev/) es una terminal donde escribes los comandos como en un editor de texto y cada resultado queda separado del anterior. Los comandos son los mismos de siempre.
 
 ## Instálala
 
@@ -18,17 +18,17 @@ brew install --cask warp
 
 Funciona en Mac con Intel o Apple Silicon, y también en Windows y Linux. Usa la shell que ya tienes configurada: [admite zsh, bash, fish y PowerShell](https://docs.warp.dev/getting-started/quickstart/installation-and-setup).
 
-Al abrirla te ofrecerá crear una cuenta. Es opcional; puedes saltar ese paso y usar la terminal.
+No hace falta crear una cuenta para usar la terminal. Si más adelante quieres una, está en **Settings › Account › Sign up**.
 
 ## Qué incluye gratis
 
-Las funciones de terminal son gratuitas, según [la página de precios](https://www.warp.dev/pricing?product=warp). La diferencia está en la inteligencia artificial: en el plan gratuito se paga por uso o se conecta una clave propia. El plan Build cuesta 20 dólares al mes, o 18 si pagas el año, e incluye 20 dólares de uso mensual.
+Las funciones de terminal son gratuitas, según [la página de precios](https://www.warp.dev/pricing?product=warp). Lo que se paga es la inteligencia artificial. En el plan gratuito puedes comprar uso cuando lo necesites o conectar tu propia clave de OpenAI, Anthropic o Google. El plan Build cuesta 20 dólares al mes (18 al mes si pagas el año) y trae 20 dólares mensuales de uso de IA.
 
-Los planes han cambiado varias veces, así que revisa esa página antes de decidir. Para seguir esta guía no necesitas pagar.
+Son los precios de diciembre de 2026. Para seguir esta guía no necesitas pagar.
 
 ## Trabaja con bloques
 
-Cada comando forma [un bloque](https://docs.warp.dev/terminal/blocks/block-basics) con su resultado. Es la función que más se nota:
+Cada comando forma [un bloque](https://docs.warp.dev/terminal/blocks/block-basics) con su resultado, y puedes moverte de uno a otro:
 
 - Haz clic en un bloque para seleccionarlo entero, sin arrastrar el ratón.
 - Command + flecha arriba selecciona el último; luego te mueves con las flechas.
@@ -37,11 +37,11 @@ Cada comando forma [un bloque](https://docs.warp.dev/terminal/blocks/block-basic
 
 Los comandos que fallan se marcan en rojo. Pruébalo escribiendo uno que no exista, como `xyz`.
 
-Resulta útil para pedir ayuda: seleccionas el bloque del error y copias el comando y el mensaje juntos. Antes de compartirlo, revisa que no contenga claves ni datos privados.
+Esto viene bien para pedir ayuda, porque con clic derecho sobre el bloque puedes copiar juntos el comando y el error. Antes de pegarlo en un foro, mira que no se haya colado una clave.
 
 ## Escribe como en un editor
 
-En la línea de entrada puedes colocar el cursor con el ratón, seleccionar una parte y corregirla. Se agradece con comandos largos, que en otras terminales obligan a moverse letra a letra.
+En la línea de entrada puedes colocar el cursor con el ratón, seleccionar una parte y corregirla, [igual que en un editor](https://docs.warp.dev/terminal/editor). Donde más se agradece es en los comandos largos.
 
 ## Intégrala con Raycast
 
@@ -51,14 +51,12 @@ Si aún no usas Raycast, empieza por [estos primeros pasos](/blog/primeros-pasos
 
 ## Revisa la privacidad
 
-Una terminal ve mucho: rutas, servidores y a veces claves. Entra en **Settings › Privacy** y revisa **Help improve Warp**, que controla los datos de uso, y **Send crash reports**, que envía los informes de fallos. [Su documentación](https://docs.warp.dev/support-and-community/privacy-and-security/privacy) detalla qué recoge cada una.
+Por una terminal pasan rutas, servidores y a veces claves. Entra en **Settings › Privacy** y mira dos opciones. **Help improve Warp** controla los datos de uso, pero también la recopilación de contenido de la consola y de lo que hablas con la IA; si no quieres compartirlo, apágala. **Send crash reports** va aparte y envía los informes de fallos. [Su documentación](https://docs.warp.dev/support-and-community/privacy-and-security/privacy) explica qué datos recoge.
 
-Si utilizas la IA, recuerda que lo que le mandas sale de tu equipo.
+Si usas la IA, lo que le mandas sale de tu equipo. En esa misma pantalla, **Store AI conversations in the cloud** decide si tus conversaciones se guardan en la nube.
 
 ## ¿Te conviene?
 
-**Sí**, si pasas tiempo leyendo resultados largos o estás empezando con la terminal y quieres algo más cómodo.
+Pruébala si sueles leer resultados largos, o si estás empezando con la terminal y quieres algo más cómodo. Si tu configuración ya te funciona, o prefieres una herramienta sin funciones de IA, puedes quedarte con la Terminal de macOS.
 
-**Quizá no**, si tu configuración ya te funciona o prefieres una herramienta sin funciones de IA. La Terminal de macOS sirve para todas las guías de este blog.
-
-Con la terminal lista, puedes [instalar Git con Homebrew](/blog/instalar-git-mac-homebrew) y después [Node.js con nvm](/blog/instalar-node-nvm-mac).
+Con cualquiera de las dos puedes [instalar Git con Homebrew](/blog/instalar-git-mac-homebrew) y después [Node.js con nvm](/blog/instalar-node-nvm-mac).

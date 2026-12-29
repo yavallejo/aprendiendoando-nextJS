@@ -1,22 +1,22 @@
 export const meta = {
   title: 'Cómo resolver conflictos de Git con Fork en Mac',
   description:
-    'Provoca un conflicto de merge a propósito, resuélvelo de forma visual con Fork y aprende a hacer lo mismo desde la terminal.',
+    'Provoca un conflicto de merge a propósito, resuélvelo con Fork y repite el proceso desde la terminal.',
   date: '2026-12-28',
   videoId: 'PfDhp7iwKXY',
 }
 
-Dos personas cambian la misma línea en ramas distintas y, al hacer merge, Git se detiene: no puede saber qué versión es la correcta. En esta guía vas a provocar ese conflicto en un proyecto de prueba y a resolverlo con [Fork](https://git-fork.com), el cliente visual que uso en Mac. Al final verás el mismo proceso en la terminal.
+Dos personas cambian la misma línea en ramas distintas y, al hacer merge, Git se detiene porque no puede saber cuál es la correcta. Aquí vas a provocar ese conflicto en un proyecto de prueba y a resolverlo primero con [Fork](https://git-fork.com) y después en la terminal.
 
 ## Qué es Fork y cuánto cuesta
 
 Fork es una aplicación de Git para Mac y Windows. Muestra el historial, las ramas y los cambios en una sola ventana, e incluye una herramienta para resolver conflictos.
 
-En el video digo que es una versión gratuita, y conviene precisarlo: puedes descargarla y evaluarla gratis, pero la licencia cuesta 59,99 USD. Es un pago único, para un usuario y hasta tres equipos. Compruébalo en [su página de compra](https://git-fork.com/buy), porque el precio puede cambiar.
+Puedes descargarla y evaluarla gratis, pero para usarla a largo plazo hay que [comprar una licencia](https://git-fork.com/buy). Hoy cuesta 59,99 USD, en un pago único, y sirve para una persona en hasta tres equipos a la vez.
 
 ## Prepara un conflicto de prueba
 
-Practica en un repositorio que puedas borrar. Copia esto en la terminal:
+Copia esto en la terminal para crear un repositorio que luego puedas borrar:
 
 ```bash
 mkdir practica-conflictos && cd practica-conflictos
@@ -42,23 +42,29 @@ echo '<h1>Los perritos famosos de YouTube</h1>' > index.html
 git commit -am "feat: change title on main"
 ```
 
-Ya tienes dos ramas que modificaron la misma línea. Es lo que ocurre en un equipo cuando dos personas trabajan sobre el mismo archivo sin saberlo.
+Ya tienes dos ramas que modificaron la misma línea, y Git no va a poder unirlas solo.
 
 ## Resuélvelo con Fork
 
 1. Abre la carpeta `practica-conflictos` en Fork.
-2. Comprueba que estás en `main`, la rama que va a **recibir** los cambios.
+2. Comprueba que estás en `main`, la rama que va a recibir los cambios.
 3. Haz clic derecho (o Control + clic) sobre la rama `test` y elige la opción de hacer merge en `main`.
-4. Fork analiza las ramas y avisa de que hay un conflicto que debes resolver a mano. Confirma el merge.
-5. Abre el archivo en conflicto y pulsa **Resolve** para usar la herramienta integrada.
-6. Compara las dos versiones y elige la correcta. En el ejemplo del video me quedo con la de `test`, porque es la rama en la que estaba el trabajo nuevo.
-7. Guarda la resolución y haz el commit.
+4. En la ventana que se abre, Fork te avisa de que el merge causará conflictos ("Merge will cause conflicts"). Confirma con **Merge**.
+5. En los cambios locales, selecciona `index.html`. Verás las dos versiones, la local (`main`) y la remota (`test`), aunque aquí las dos ramas estén en tu Mac. Pulsa **Merge in Fork**.
+6. Compara las dos versiones y marca la que quieras conservar. Para este ejercicio, elige la de `test`. El resultado aparece en su propio panel y también puedes editarlo a mano.
+7. Pulsa **Resolve** y haz el commit. Si Fork te indica antes que ya puedes preparar el archivo, pulsa **Stage**.
 
-La ventaja es que ves las dos versiones a la vez. En un archivo de una línea parece un detalle; en uno de 400 líneas con seis conflictos, cambia mucho.
+En un archivo de una línea no se nota mucho la ayuda. Se agradece más cuando hay varios conflictos repartidos en un archivo largo.
 
 ## Lo mismo, desde la terminal
 
-Aunque uses una aplicación visual, conviene saber qué hace por debajo. Este es el merge:
+Si ya hiciste el merge con Fork, Git te dirá que no queda nada por unir. Para repetir el ejercicio, deshaz ese commit desde la carpeta del proyecto:
+
+```bash
+git reset --hard HEAD~1
+```
+
+Ahora lanza el merge, también desde `main`:
 
 ```bash
 git merge test
@@ -82,37 +88,38 @@ Y deja las dos versiones marcadas dentro del archivo:
 >>>>>>> test
 ```
 
-Lo que está entre `<<<<<<< HEAD` y `=======` es la versión de la rama en la que estás. Lo que sigue, hasta `>>>>>>> test`, es la que llega. Edita el archivo, deja el contenido final y **borra las tres marcas**. Después:
+Lo que está entre `<<<<<<< HEAD` y `=======` es la versión de la rama en la que estás. Lo que sigue, hasta `>>>>>>> test`, es la que llega. Edita el archivo, deja el contenido final y borra las tres líneas de marcas. Después:
 
 ```bash
 git add index.html
 git commit
 ```
 
-Si quieres quedarte con un archivo completo de uno de los lados, no hace falta editarlo:
+Si quieres quedarte con el archivo completo de uno de los lados, no hace falta editarlo. Usa uno de estos dos comandos, y luego el mismo `git add` y `git commit`:
 
 ```bash
 git checkout --theirs index.html   # la versión que llega (test)
 git checkout --ours index.html     # la versión de tu rama (main)
 ```
 
-Úsalo con cuidado: descarta el otro lado en todo el archivo, no solo en la línea que estás mirando.
+Ten en cuenta que así descartas los cambios del otro lado en todo el archivo, incluso los que no daban conflicto.
 
 ## Si te equivocas
 
-- **Aún no has hecho el commit:** `git merge --abort` te devuelve al punto anterior al merge.
+- **Aún no has hecho el commit:** `git merge --abort` te devuelve al punto anterior al merge. Si tenías cambios sin guardar en un commit, puede que no logre recuperarlos.
 - **Ya hiciste el commit, pero no el push:** `git reset --hard HEAD~1` deshace el merge. También borra los cambios que no hayas guardado en un commit, así que revisa antes con `git status`.
-- **Ya hiciste el push:** no reescribas el historial compartido. Usa `git revert -m 1 <commit-del-merge>`, que crea un commit nuevo que lo deshace.
+- **Ya hiciste el push:** no reescribas el historial compartido. Usa `git revert -m 1 <commit-del-merge>`, que deshace los cambios con un commit nuevo. Si más adelante vuelves a unir esa rama, Git no traerá otra vez los cambios que revertiste.
 
 ## Cómo tener menos conflictos
 
-- Haz ramas cortas y fusiónalas pronto. Cuanto más vive una rama, más se aleja de `main`.
-- Trae los cambios de `main` a tu rama con frecuencia, para resolver conflictos pequeños.
+- Haz ramas cortas y fusiónalas pronto, antes de que se alejen mucho de `main`.
+- Trae los cambios de `main` a tu rama con frecuencia. Los conflictos que aparezcan serán más pequeños.
 - No mezcles cambios de formato con cambios de lógica en el mismo commit.
-- Si no sabes qué versión es la correcta, pregunta a quien escribió la otra. Elegir a ciegas es la forma más fácil de borrar el trabajo de alguien.
+
+Y si te toca uno y no sabes qué versión es la correcta, pregúntale a quien escribió la otra antes de borrarla.
 
 ## ¿Fork o la terminal?
 
-Uso los dos. Para commits y push, la terminal o la paleta de comandos del editor (Shift + Command + P y escribir "git push") son más rápidas. Para comparar ramas y resolver conflictos prefiero Fork, porque ver las dos versiones juntas ayuda a no equivocarse.
+Puedes combinarlos. Para un commit o un push basta con la terminal, o con la paleta de comandos de VS Code (Shift + Command + P y escribir "git push"). Fork ayuda más al comparar ramas y resolver conflictos, porque muestra las dos versiones una al lado de la otra.
 
-Cuando termines, borra la carpeta `practica-conflictos` y repite el ejercicio con un conflicto en dos archivos. Es mejor ganar confianza aquí que en producción.
+Si quieres seguir practicando, repite el ejercicio con un conflicto en dos archivos. Cuando termines, borra la carpeta `practica-conflictos`.

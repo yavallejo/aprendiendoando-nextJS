@@ -6,7 +6,7 @@ export const meta = {
   videoId: 'LCe1elGUMkg',
 }
 
-[Raycast](https://www.raycast.com/) es un buscador que se abre con el teclado, como Spotlight, pero que además ejecuta acciones: mover ventanas, recuperar algo que copiaste hace una hora o abrir un proyecto. Esta guía va a lo que más se aprovecha los primeros días.
+[Raycast](https://www.raycast.com/) es un buscador que se abre con el teclado, como Spotlight, pero también hace cosas por ti: mueve ventanas o recupera algo que copiaste hace una hora. Aquí tienes lo básico para empezar a usarlo.
 
 ## Instálalo
 
@@ -16,15 +16,15 @@ Descárgalo desde [su web](https://www.raycast.com/) o usa Homebrew:
 brew install --cask raycast
 ```
 
-La versión actual, Raycast 2, [requiere macOS Tahoe y un Mac con Apple Silicon](https://www.raycast.com/new). Compruébalo antes en el menú Apple › **Acerca de este Mac**.
+La versión actual, Raycast 2, [requiere macOS Tahoe y un Mac con Apple Silicon](https://www.raycast.com/new). Puedes ver las dos cosas en el menú Apple › **Acerca de este Mac**. Si sigues en macOS Sequoia o uno anterior, [Homebrew te instala la versión 1](https://formulae.brew.sh/cask/raycast), y algunos pasos de esta guía pueden cambiar.
 
-Se abre con Option + Espacio, [el atajo predeterminado](https://manual.raycast.com/settings). Si prefieres Command + Espacio, quítaselo antes a Spotlight en **Ajustes del Sistema › Teclado › Funciones rápidas de teclado** y asígnalo después en los ajustes de Raycast.
+Se abre con Option + Espacio, [el atajo predeterminado](https://manual.raycast.com/settings). Si prefieres Command + Espacio, quítaselo antes a Spotlight en **Ajustes del Sistema › Teclado › Atajos de teclado › Spotlight**. Después abre los ajustes de Raycast con Command + coma y cámbialo en **General › Raycast Hotkey**.
 
 ## Qué es gratis
 
-Según [la página de precios](https://www.raycast.com/pricing), el plan gratuito incluye las funciones de esta guía: historial del portapapeles, ventanas, snippets, quicklinks, calculadora y extensiones. El historial guarda hasta tres meses; para conservarlo más tiempo hace falta Pro.
+Todo lo de esta guía entra en [el plan gratuito](https://www.raycast.com/pricing): historial del portapapeles, ventanas, snippets, quicklinks, calculadora y extensiones. El historial guarda hasta tres meses; para conservarlo más tiempo necesitas Pro.
 
-La inteligencia artificial, en cambio, no forma parte del plan gratuito. Si ves un tutorial que la muestra gratis con mensajes limitados, compruébalo en esa página antes de contar con ella.
+Raycast AI, la parte de inteligencia artificial, sí es de pago. Viene con Pro, que algunas cuentas nuevas pueden probar gratis.
 
 ## Historial del portapapeles
 
@@ -32,33 +32,33 @@ Busca **Clipboard History**. Verás lo que has copiado: textos, imágenes, archi
 
 - Enter pega el elemento elegido.
 - Command + P filtra por tipo.
-- Command + K muestra más acciones, como pegar sin formato o [extraer el texto de una captura](https://manual.raycast.com/clipboard-history).
+- Command + K abre el resto de acciones, como pegar sin formato o [extraer el texto de una captura](https://manual.raycast.com/clipboard-history).
 
 ## Organiza las ventanas
 
-Escribe el nombre de la posición y pulsa Enter:
+Estos comandos actúan sobre la ventana que tengas activa. Escribe el nombre y pulsa Enter:
 
-- **Left Half** y **Right Half** ponen dos ventanas lado a lado.
-- **Maximize** ocupa toda la pantalla sin entrar en pantalla completa.
+- **Left Half** y **Right Half** la llevan a una mitad de la pantalla.
+- **Maximize** la agranda hasta llenar la pantalla, sin entrar en pantalla completa.
 - **Center** la centra sin cambiar su tamaño.
 - **Restore** la devuelve a como estaba.
 
-Hay muchas más en [la lista completa](https://manual.raycast.com/window-management), incluidas tercios y cuartos.
+La primera vez, Raycast te pedirá permiso para mover ventanas. En [la lista completa](https://manual.raycast.com/window-management) también hay tercios y cuartos.
 
 ## Alias y atajos
 
-Buscar «Clipboard History» cada vez es lento. Hay dos formas de acortarlo:
+Para no escribir «Clipboard History» cada vez, ponle un alias o un atajo:
 
 - **Un alias** es una abreviatura que escribes dentro de Raycast, como `cb`.
 - **Un atajo** ejecuta la acción desde cualquier aplicación, sin abrir Raycast.
 
-Selecciona el comando, pulsa Command + K, entra en **Configure Command** y elige **Set Alias** o **Set Hotkey**. [El manual](https://manual.raycast.com/command-aliases-and-hotkeys) lo explica con detalle.
+Selecciona el comando, pulsa Command + K, entra en **Configure Command** y elige **Set Alias** o **Set Hotkey**. Los detalles están en [el manual](https://manual.raycast.com/command-aliases-and-hotkeys).
 
-Una recomendación: empieza con tres atajos. El portapapeles, la mitad izquierda y la mitad derecha son buenos candidatos. Añade otros cuando esos te salgan solos.
+Para empezar basta con tres atajos: el portapapeles, la mitad izquierda y la mitad derecha. Cuando esos te salgan solos, añade otros.
 
 ## Calcula sin abrir nada
 
-Escribe la operación directamente en la barra, como `1250 * 0.19`. El resultado aparece mientras escribes, y Command + K muestra las acciones para copiarlo o pegarlo. También [convierte unidades y monedas](https://manual.raycast.com/calculator).
+Escribe la operación en la barra, como `1250 * 12`, y verás el resultado ahí mismo. Enter lo copia y Command + Enter lo pega en la aplicación que estés usando. También [convierte unidades y monedas](https://manual.raycast.com/calculator): prueba con `100 usd in eur`. Si usas decimales, escríbelos con el separador que tenga tu Mac, punto o coma.
 
 ## Instala extensiones
 
