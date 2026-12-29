@@ -6,60 +6,56 @@ export const meta = {
   videoId: '1ZbYJhRKK_M',
 }
 
-En el video comparo Arc y Zen, y explico por qué elegí Arc como navegador principal. Esa recomendación ya no sirve: The Browser Company, su creadora, [cerró Arc el 22 de diciembre de 2026](https://siliconangle.com/2026/12/22/the-browser-company-kills-off-arc-despite-attracting-a-cult-following/). Si todavía lo tienes instalado, esto es lo que conviene hacer.
+En el video comparo Arc y Zen, y explico por qué elegí Arc como navegador principal. Esa recomendación ya no sirve: The Browser Company [cerró Arc el 22 de diciembre de 2026](https://siliconangle.com/2026/12/22/the-browser-company-kills-off-arc-despite-attracting-a-cult-following/). Si todavía lo tienes instalado, no lo borres. Aún puedes sacar tus cosas de ahí.
 
 ## Qué pasó con Arc
 
-La empresa había detenido las novedades en 2025 para dedicarse a Dia, su navegador con inteligencia artificial, y mantenía Arc solo con actualizaciones de seguridad. En octubre de 2026 [anunció el cierre definitivo](https://techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia/): mantener seguro un navegador le exigía un trabajo que ya no podía sostener.
+En 2025 la empresa dejó de agregarle funciones para dedicarse a Dia, su navegador con inteligencia artificial, y Arc siguió recibiendo solo actualizaciones de seguridad. En octubre de 2026 [anunció el cierre](https://techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia/) porque mantener seguro un navegador cuesta cada vez más trabajo, y prefirió poner a ese equipo en Dia.
 
-Según [el resumen de Notebookcheck](https://www.notebookcheck.net/Arc-Browser-shuts-down-today-What-happens-to-your-tabs-and-passwords.1486090.0.html), esto es lo que ocurre con tus datos:
-
-- Las cuentas de Arc se desactivan, y la aplicación de escritorio deja de darte acceso a tus Spaces y pestañas.
-- La información personal asociada a la cuenta se borra en un plazo de 30 días.
-- El historial y las contraseñas guardados en tu computador son aparte: siguen en tu disco.
+La [página de despedida de Arc](https://arc.net/) explica qué pasa con tus datos. Las cuentas se desactivaron ese mismo día y la información personal asociada a ellas se borra en un plazo de 30 días. Lo que está guardado en tu computador se queda ahí.
 
 ## Antes de nada, no desinstales Arc
 
-La lista de Spaces y pestañas ancladas está en un archivo local. Haz una copia antes de tocar nada:
+Si abres Arc verás una pantalla sin sesión iniciada. Desde ahí todavía puedes exportar tus datos como una lista de enlaces. Guárdala, porque te servirá para comprobar que no falte nada.
+
+En Mac, los Spaces y las pestañas ancladas están además en un archivo local. Cópialo también:
 
 ```bash
 cp ~/Library/Application\ Support/Arc/StorableSidebar.json ~/Desktop/
 ```
 
-Si el archivo aparece en el escritorio, ya tienes un respaldo. No lo compartas: contiene las direcciones de tus pestañas.
+Si el archivo aparece en el escritorio, ya tienes el respaldo. No lo compartas: contiene las direcciones de tus pestañas.
 
 ## Por qué Zen se parece tanto
 
-[Zen](https://zen-browser.app/) es un navegador de código abierto basado en Firefox. Comparte con Arc la idea principal: pestañas en una barra lateral, separadas por espacios de trabajo.
+[Zen](https://zen-browser.app/) es un navegador de código abierto basado en Firefox, disponible para macOS, Windows y Linux. Como Arc, pone las pestañas en una barra lateral y las separa por espacios de trabajo.
 
-Dos cambios recientes, publicados en sus [notas de versión](https://zen-browser.app/release-notes/), resuelven problemas que antes frenaban la mudanza:
+Hasta hace poco, pasarse a Zen era más complicado. Según sus [notas de versión](https://zen-browser.app/release-notes/), desde la 1.24b importa los Spaces y perfiles de Arc, y la 1.27b corrigió un error que dejaba las pestañas ancladas en orden inverso. La 1.28b, del 23 de diciembre, ya reproduce contenido con DRM, el que usan algunos servicios de streaming.
 
-- **Desde la 1.24b importa Spaces y perfiles de Arc.** La 1.27b corrigió además que las pestañas ancladas llegaran en orden inverso.
-- **Desde la 1.28b reproduce contenido con DRM**, el que usan muchos servicios de streaming.
-
-Ten en cuenta que su página de descarga todavía lo presenta como beta.
+Eso sí, su página de descarga todavía lo presenta como beta.
 
 ## Importa tus datos en Zen
 
 1. Descarga la última versión desde [zen-browser.app](https://zen-browser.app/download/).
 2. Cierra Arc por completo con Command + Q. Los navegadores basados en Chromium bloquean sus archivos mientras están abiertos.
-3. Abre Zen. Si es la primera vez, el asistente de importación aparece solo.
-4. Si ya lo usabas, entra en **Marcadores → Administrar marcadores → Importar y respaldar → Importar datos de otro navegador**.
-5. Elige Arc como origen y marca los Spaces junto con los marcadores, el historial y las contraseñas.
-6. Revisa el resultado contra tu copia antes de borrar Arc.
+3. Abre Zen. Si es la primera vez, la bienvenida te pregunta desde qué navegador quieres importar.
+4. Si ya lo usabas, entra en **Marcadores → Administrar marcadores → Importar y respaldar → Importar datos de…**
+5. Elige Arc. Si tenías varios perfiles, puedes escoger uno o importarlos todos.
+6. Marca **Espacios y pestañas fijadas**, junto con los marcadores, el historial y las contraseñas.
+7. Compara el resultado con tu lista de enlaces antes de borrar Arc.
 
-Los pasos 2, 4 y 5 vienen de [la guía de Browsers.to](https://browsers.to/articles/arc-to-zen), que añade dos advertencias: el asistente solo ofrece la barra lateral del perfil predeterminado de Arc, y repetir la importación puede duplicarlo todo.
+Haz la importación una sola vez: [la guía de Browsers.to](https://browsers.to/articles/arc-to-zen) advierte que repetirla puede duplicarlo todo. Las pestañas que no estaban ancladas no pasan con los Spaces, así que búscalas en la lista.
 
 ## Lo que tendrás que rehacer
 
 - **Extensiones.** Zen usa las de Firefox, no las de Chrome. Busca las tuyas en [addons.mozilla.org](https://addons.mozilla.org/).
-- **Boosts y Easels.** No se pueden trasladar. Zen tiene sus propios Boosts, que empiezan de cero.
-- **Cuentas separadas.** En Zen puedes asignar un [contenedor](https://docs.zen-browser.app/user-manual/workspaces) a cada espacio, para que trabajo y vida personal no compartan sesión. Separa las cookies, pero no el historial ni las extensiones.
+- **Boosts y Easels.** No se pueden trasladar. Zen tiene sus propios Boosts, pero hay que crearlos de nuevo.
+- **Cuentas separadas.** Revisa que cada espacio tenga el [contenedor](https://docs.zen-browser.app/user-manual/workspaces) que quieres, para que trabajo y vida personal no compartan sesión. Los contenedores separan las cookies, pero no el historial ni las extensiones.
 
 ## Zen, Dia u otro
 
-**Zen** encaja si lo que te gustaba de Arc era la barra lateral y puedes trabajar con un motor distinto al de Chrome.
+Si lo que te gustaba de Arc era la barra lateral y no dependes de una extensión que solo exista para Chrome, prueba **Zen**.
 
-**[Dia](https://arc.net/)** es el reemplazo oficial. También importa los Spaces de Arc, que se convierten en perfiles. Elígelo si quieres seguir con el mismo equipo y te interesa la inteligencia artificial integrada.
+**[Dia](https://www.diabrowser.com/)** es el reemplazo oficial y está para macOS y Windows. También [importa lo que tenías en Arc](https://arc.net/), extensiones incluidas, y convierte los Spaces en perfiles. El navegador es gratis, aunque el plan gratuito [no incluye las funciones de inteligencia artificial](https://www.diabrowser.com/plans).
 
-Para desarrollo web hay un matiz: aunque uses Zen a diario, conserva también un navegador basado en Chromium. Zen usa el motor de Firefox, así que tener los dos te permite comprobar tus páginas en ambos.
+Si haces desarrollo web y te quedas con Zen, conserva también un navegador basado en Chromium. Zen usa el motor de Firefox, y así puedes comprobar tus páginas en los dos.

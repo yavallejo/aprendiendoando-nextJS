@@ -6,7 +6,7 @@ export const meta = {
   videoId: 'nr9DMs0Ks4U',
 }
 
-Para probar un tema o un plugin no necesitas hosting. [Local](https://localwp.com/) crea sitios WordPress en tu computador, con su servidor, su PHP y su base de datos. Es gratuito: su web dice que lo es «y siempre lo será».
+Para probar un tema o un plugin no necesitas hosting. [Local](https://localwp.com/) crea sitios WordPress en tu computador, con su servidor, su PHP y su base de datos. Es gratis, y su web asegura que siempre lo será.
 
 ## Qué necesitas
 
@@ -28,45 +28,47 @@ brew install --cask local
 
 ## 2. Crea un sitio
 
-1. Abre Local y pulsa el botón para crear un sitio nuevo.
+1. Abre Local, pulsa el botón **+** de abajo a la izquierda y elige **Create a new site**.
 2. Escribe un nombre.
-3. Elige el entorno. **Preferred** usa la configuración recomendada. **Custom** te deja escoger las versiones, y sirve para imitar el servidor donde vas a publicar.
-4. Define el usuario y la contraseña de WordPress.
-5. Espera a que termine y pulsa **WP Admin** para entrar al panel.
+3. Elige el entorno. **Preferred** usa la configuración recomendada. Con **Custom** escoges tú las versiones, por si quieres imitar el servidor donde vas a publicar.
+4. Define el usuario, la contraseña y el correo de WordPress, y pulsa **Add Site**.
+5. Cuando termine, pulsa **WP Admin** para entrar al panel.
 
-Si vas a entrar muchas veces, activa [One-click Admin](https://localwp.com/help-docs/local-features/using-one-click-admin/) en el sitio y no tendrás que escribir la contraseña.
+Para no escribir la contraseña cada vez, activa [One-click admin](https://localwp.com/help-docs/local-features/using-one-click-admin/) en el sitio y elige con qué usuario entrar.
+
+Si el navegador desconfía del certificado, pulsa **Trust** en el apartado SSL del sitio. Las versiones recientes de macOS no dejan que Local lo apruebe solo; en ese caso, márcalo como confiable en Acceso a Llaveros siguiendo [esta guía](https://localwp.com/help-docs/getting-started/managing-local-sites-ssl-certificate-in-macos/).
 
 ## 3. Revisa los correos con Mailpit
 
-Un sitio de prueba no debería escribir a personas reales. Local incluye [Mailpit](https://localwp.com/help-docs/local-features/mailpit/), que captura los mensajes que WordPress envía con `wp_mail()` en lugar de entregarlos.
+Local incluye [Mailpit](https://localwp.com/help-docs/local-features/mailpit/), que captura los mensajes que WordPress envía con `wp_mail()` en lugar de entregarlos. Así puedes probar sin escribirle por error a un cliente.
 
-Para verlo en acción:
+La forma rápida de verlo es pedir una contraseña nueva:
 
-1. Desactiva One-click Admin y cierra la sesión de WordPress.
-2. En la pantalla de acceso, haz clic en el enlace de contraseña olvidada y escribe tu usuario.
+1. Desactiva One-click admin y cierra la sesión de WordPress.
+2. Pulsa **WP Admin**, haz clic en el enlace de contraseña olvidada y escribe tu usuario.
 3. En Local, abre **Tools › Mailpit › Open Mailpit**. Ahí estará el correo.
 
-Es la forma más cómoda de comprobar un formulario de contacto. Solo hay una excepción: si un plugin envía el correo por un servicio externo, sin pasar por la función de PHP, Mailpit no lo verá.
+También sirve para probar un formulario de contacto. Eso sí, Mailpit solo captura lo que sale por la función `mail()` de PHP. Si un plugin envía por un servicio externo, el correo no aparecerá ahí y puede llegarle a alguien.
 
 ## 4. Abre la base de datos
 
 Local trae AdminNeo, que funciona en el navegador. Si prefieres una aplicación, [la guía oficial](https://localwp.com/help-docs/advanced/connect-a-tool-like-mysql-workbench-to-my-local-sites-database/) explica cómo conectar TablePlus, DBeaver o MySQL Workbench:
 
 1. Inicia el sitio en Local.
-2. Abre la pestaña **Database** y copia los datos de conexión.
-3. En TablePlus crea una conexión de tipo MySQL y pégalos. En Mac, Local se conecta por *socket* de forma predeterminada.
-4. Pulsa **Test** y después **Connect**.
+2. Abre la pestaña **Database** y copia los datos de conexión, incluida la ruta del *socket*, que es como se conecta Local en Mac.
+3. En TablePlus crea una conexión de tipo MySQL y pégalos.
+4. Pulsa **Test**. Si los campos salen en verde, pulsa **Connect**.
 
-También existe un complemento de TablePlus que abre la base de datos desde la propia aplicación de Local.
+Si ya usas TablePlus, hay un complemento de Local que abre ahí la base de datos del sitio sin copiar nada.
 
 ## Otras funciones útiles
 
-- **[Live Links](https://localwp.com/help-docs/local-features/live-links/)** crea una dirección temporal para enseñar tu sitio a otra persona.
+- **[Live Links](https://localwp.com/help-docs/local-features/live-links/)** crea una dirección pública para enseñar tu sitio a otra persona. Necesitas una cuenta de Local.
 - **[Blueprints](https://localwp.com/help-docs/local-features/how-to-use-blueprints/)** guarda un sitio como plantilla para empezar los siguientes con tus plugins ya instalados.
-- **[Exportar e importar](https://localwp.com/help-docs/getting-started/how-to-import-a-wordpress-site-into-local/)** sirve para mover un sitio entre equipos.
+- **[Exportar e importar](https://localwp.com/help-docs/getting-started/how-to-import-a-wordpress-site-into-local/)** sirve para pasar un sitio a otro equipo en un archivo .zip.
 
 ## Antes de borrar un sitio
 
-Todo vive en tu disco. Expórtalo o [haz una copia](https://localwp.com/help-docs/getting-started/how-to-backup-a-local-site/) antes de eliminarlo, sobre todo si no usas Git.
+Los sitios se guardan en la carpeta `~/Local Sites` de tu Mac. Antes de eliminar uno, inícialo, haz clic derecho sobre su nombre y elige **Export**: [el .zip](https://localwp.com/help-docs/getting-started/how-to-backup-a-local-site/) incluye los archivos y la base de datos.
 
 Con el sitio en marcha, puedes [llenarlo de contenido de prueba](/blog/contenido-de-prueba-wordpress) o practicar con [un campo repetidor](/blog/campo-repetidor-acf-wordpress).

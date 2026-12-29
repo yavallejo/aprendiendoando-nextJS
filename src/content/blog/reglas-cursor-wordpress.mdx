@@ -6,13 +6,13 @@ export const meta = {
   videoId: 'KOQwOnNAQok',
 }
 
-Le pides a la inteligencia artificial una función para tu tema y te devuelve PHP correcto, pero sin escapar los datos o con una consulta directa a la base de datos. No conoce tus normas. Las **reglas** se las recuerdan en cada conversación.
+Le pides a la inteligencia artificial una función para tu tema y te devuelve PHP que funciona, pero sin escapar los datos o con variables metidas tal cual en una consulta SQL. Con las **reglas** dejas tus normas escritas en el proyecto y no tienes que repetirlas en cada chat.
 
-Un aviso sobre el nombre: Cursor [pasó a llamarse Grok Build](https://forum.cursor.com/t/cursor-is-now-grok-build/179623) el 30 de noviembre de 2026. La carpeta de reglas se sigue llamando `.cursor`.
+Cursor [pasó a llamarse Grok Build](https://forum.cursor.com/t/cursor-is-now-grok-build/179623) el 30 de noviembre de 2026, pero la carpeta de reglas se sigue llamando `.cursor`.
 
 ## Dónde se guardan
 
-Las reglas de un proyecto son archivos `.mdc` dentro de `.cursor/rules`. Fíjate en la extensión: la documentación avisa de que en el editor un archivo `.md` normal en esa carpeta [se ignora](https://docs.grok.com/build/agents-window/rules).
+Las reglas de un proyecto son archivos `.mdc` dentro de `.cursor/rules`. Fíjate en la extensión, porque la app de escritorio [ignora los `.md` normales](https://docs.grok.com/build/agents-window/rules) que pongas en esa carpeta.
 
 ```bash
 mi-tema/
@@ -22,18 +22,18 @@ mi-tema/
       estilos.mdc
 ```
 
-Súbelas al repositorio para que todo el equipo trabaje con las mismas. Si vienes de un tutorial que usa un solo archivo `.cursorrules`, ese es el formato antiguo.
+Súbelas al repositorio para que todo el equipo trabaje con las mismas. Si vienes de un tutorial que usa un solo archivo `.cursorrules`, ese es el [formato antiguo](https://docs.grok.com/build/agents-window/help/customization/rules): pasa su contenido a una regla nueva.
 
 ## Cuándo se aplican
 
-Cada archivo empieza con unas propiedades que deciden cuándo entra en la conversación:
+Depende de las propiedades que pongas al principio del archivo:
 
 - **Siempre:** `alwaysApply: true`.
 - **Con ciertos archivos:** `alwaysApply: false` y un patrón en `globs`.
 - **Cuando la IA lo crea útil:** `alwaysApply: false` y una `description` clara.
 - **Solo si la mencionas** con `@nombre`: sin `globs` ni `description`.
 
-Para WordPress suele convenir la segunda: las normas de PHP no hacen falta mientras editas CSS.
+Para las normas de PHP usa la segunda. Así no se cargan cuando solo estás tocando el CSS.
 
 ## Una regla para empezar
 
@@ -57,21 +57,21 @@ alwaysApply: false
 
 Las cinco primeras resumen prácticas del [manual de seguridad de WordPress](https://developer.wordpress.org/apis/security/) y de sus [estándares de código](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/). Cambia `mitema_` por tu prefijo.
 
-También puedes escribir `/create-rule` en el chat y describir lo que quieres: el agente crea el archivo por ti. Léelo antes de aceptarlo.
+También puedes escribir `/create-rule` en el chat y describir lo que quieres: el agente crea el archivo por ti. Ábrelo y revisa lo que puso.
 
 ## Qué hace buena a una regla
 
-- **Es concreta.** «Escapa la salida con `esc_html()`» sirve; «escribe código seguro» no cambia nada.
-- **Es corta.** Todo lo que se aplica ocupa espacio en cada conversación.
-- **Habla de tu proyecto.** Tu prefijo y tus carpetas aportan más que una teoría general.
+Sé concreto: «escapa la salida con `esc_html()`» le dice qué hacer, y «escribe código seguro» es demasiado vago. Pon también lo que la IA no puede adivinar, como tu prefijo o en qué carpeta va cada cosa.
 
-En [Cursor Directory](https://cursor.directory/) hay reglas compartidas por la comunidad. Úsalas como inspiración y quita lo que no se aplique a tu caso.
+Procura que sea corta, porque su texto se añade al contexto cada vez que se aplica. La documentación pone el tope en 500 líneas, y con mucho menos ya puedes empezar.
+
+Cursor Directory, el sitio de reglas de la comunidad, ahora se llama [Grok Build Directory](https://grok-build.directory/rules). Si copias una de ahí, quita lo que no vaya con tu proyecto.
 
 ## Comprueba que funciona
 
-Abre un archivo PHP del tema y pide algo que la regla deba cambiar, como «crea una función que muestre el título de un campo personalizado». Si la respuesta usa tu prefijo y escapa la salida, la regla está entrando.
+Menciona en el chat un archivo PHP del tema con `@` y pide algo como «crea aquí una función que muestre el valor de un campo personalizado». Si la respuesta usa tu prefijo y escapa la salida, lo más probable es que la regla se esté aplicando. Si no, revisa que el patrón de `globs` coincida con ese archivo.
 
-Una regla orienta, pero no garantiza nada. Revisa siempre el código, en especial permisos y consultas.
+Aun con la regla puesta, la IA se puede saltar algo. Revisa el código, sobre todo los permisos y las consultas.
 
 Si el editor subraya las funciones de WordPress o de ACF, [instala sus stubs](/blog/stubs-wordpress-cursor-vscode).
 

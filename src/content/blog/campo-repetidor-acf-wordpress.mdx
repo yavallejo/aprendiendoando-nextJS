@@ -6,36 +6,34 @@ export const meta = {
   videoId: 'JhQbBZZ3ur0',
 }
 
-Quieres una sección de equipo donde el cliente añada personas sin tocar el código. ¿Cuántos campos creas, cinco, diez? Con un **repetidor** creas uno: un grupo de campos que se puede añadir tantas veces como haga falta.
+Imagina una sección de equipo en la que tu cliente pueda añadir personas sin tocar el código. No sabes si serán tres o quince, así que crear un campo para cada una no sirve. Con un **repetidor** defines los datos de una persona y quien edita añade las filas que necesite.
 
-Sirve para miembros del equipo, preguntas frecuentes, diapositivas, horarios o enlaces.
+También va bien para preguntas frecuentes, diapositivas u horarios.
 
 ## Dos formas de tenerlo
 
-**[ACF PRO](https://www.advancedcustomfields.com/pro/).** El repetidor pertenece a la versión de pago de Advanced Custom Fields. La versión gratuita no lo incluye.
+**[ACF PRO](https://www.advancedcustomfields.com/pro/)** es la versión de pago de Advanced Custom Fields, y el repetidor solo viene en ella. La gratuita no lo incluye.
 
-**[Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/) (SCF).** Es un plugin gratuito mantenido por WordPress.org, que nació a partir de ACF. [Incluye el repetidor](https://developer.wordpress.org/secure-custom-fields/features/field/repeater/) y usa las mismas funciones en el código.
+**[Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/) (SCF)** es un plugin gratuito que publica WordPress.org y que nació como una copia del código de ACF. [Incluye el repetidor](https://developer.wordpress.org/secure-custom-fields/features/field/repeater/) y las funciones que verás abajo se llaman igual, así que el código sirve para los dos. El bucle y los campos de texto están probados con SCF 6.9.14.1 y WordPress 7.2, sin licencia.
 
-El código de esta guía está comprobado con SCF 6.9.14.1 y WordPress 7.2, sin ninguna licencia.
-
-No instales los dos a la vez. SCF desactiva ACF y ACF PRO para evitar conflictos. Si ya tienes un sitio con ACF PRO, haz una copia y prueba el cambio fuera de producción, por ejemplo en [un WordPress local](/blog/instalar-wordpress-local-mac).
+No uses los dos a la vez: al activarse, SCF desactiva ACF y ACF PRO para evitar errores. Si ya tienes un sitio con ACF PRO, haz una copia y prueba el cambio fuera de producción, por ejemplo en [un WordPress local](/blog/instalar-wordpress-local-mac).
 
 ## 1. Crea el campo
 
-1. En el menú del plugin, crea un grupo de campos llamado «Equipo».
-2. Añade un campo de tipo **Repeater**, con la etiqueta «Equipo» y el nombre `equipo`.
+1. En el menú del plugin (**SCF** o **ACF**), entra en **Field Groups** (Grupos de campos) y crea uno llamado «Equipo».
+2. Añade un campo de tipo **Repeater** (Repetidor), con la etiqueta «Equipo» y el nombre `equipo`.
 3. Dentro, añade los subcampos:
    - `nombre`, de tipo texto.
    - `cargo`, de tipo texto.
-   - `foto`, de tipo imagen. En el formato de retorno elige el ID.
-4. En las reglas de ubicación, indica dónde aparece, por ejemplo en una página concreta.
-5. Guarda.
+   - `foto`, de tipo imagen. En **Return Format** (Formato de retorno) elige **Image ID**.
+4. En **Location Rules** (Reglas de ubicación), indica dónde aparece, por ejemplo en una página concreta.
+5. Guarda con **Save Changes** (Guardar cambios).
 
-Usa el nombre exacto en el código. La etiqueta es lo que ve quien edita; el nombre es lo que usas tú.
+La etiqueta la ve quien edita la página. En el código se usa el nombre, y tiene que estar escrito igual.
 
 ## 2. Rellénalo
 
-Edita la página y verás el campo con un botón para añadir filas. Crea dos o tres y arrástralas para cambiar el orden.
+Edita la página y verás el campo con un botón para añadir filas. Crea dos o tres; si las arrastras, cambias el orden.
 
 ## 3. Muéstralo en el tema
 
@@ -55,28 +53,24 @@ En la plantilla de esa página:
 <?php endif; ?>
 ```
 
-Tres detalles importan:
+El primer `have_rows()` comprueba si hay filas, para no imprimir una lista vacía. Dentro del `while`, `the_row()` pasa a la siguiente. No la olvides, porque sin ella [el bucle no termina nunca](https://www.advancedcustomfields.com/resources/have_rows/) y la página se queda en blanco.
 
-- `have_rows()` comprueba si hay filas. Sin filas, no se imprime una lista vacía.
-- `the_row()` avanza a la siguiente. Si la olvidas, el bucle no termina.
-- Dentro del bucle se usa `get_sub_field()`, no `get_field()`.
-
-`esc_html()` evita que un texto con código rompa la página o la vuelva insegura.
+Los subcampos se leen con `get_sub_field()`, no con `get_field()`. Y `esc_html()` hace que, si alguien escribe HTML en el nombre o el cargo, se muestre como texto y no se ejecute.
 
 ## Ajustes que ayudan a quien edita
 
-- **Button Label:** cambia el texto del botón por «Añadir persona».
-- **Minimum** y **Maximum Rows:** limitan la cantidad si el diseño lo exige.
-- **Layout:** la vista en tabla va bien con dos o tres subcampos; con más, usa bloques.
+- **Button Label** (Etiqueta del botón) cambia el texto del botón, por ejemplo a «Añadir persona».
+- **Minimum Rows** y **Maximum Rows** ponen un mínimo y un máximo de filas.
+- **Layout** (Estructura) decide cómo se ven las filas al editar. La tabla va bien con dos o tres subcampos; si tienes más, prueba con **Block** (Bloque).
 
 ## Cuándo no usarlo
 
-Si cada elemento necesita su propia página, o quieres buscarlos y filtrarlos, crea un tipo de contenido personalizado. El repetidor guarda las filas dentro de una entrada y no está pensado para hacer consultas sobre ellas.
+Si cada elemento necesita su propia página, o quieres buscarlos y filtrarlos, crea un tipo de contenido personalizado. Las filas del repetidor se guardan como datos de la página donde está el campo, no como entradas propias.
 
 ## Problemas comunes
 
-**No se muestra nada.** Revisa el nombre del campo y que estés en la página correcta. Fuera del bucle principal, pasa el ID: `have_rows( 'equipo', $post_id )`.
+**No se muestra nada.** Revisa el nombre del campo y que la página que abres sea la que rellenaste. Si los datos están en otra, pasa su ID, por ejemplo `have_rows( 'equipo', 42 )`, en el `if` y en el `while`.
 
-**La foto no aparece.** El campo devuelve la imagen completa o la dirección en lugar del ID.
+**La foto no aparece.** Seguramente el campo devuelve **Image Array** o **Image URL**. Cámbialo a **Image ID**.
 
-**El editor marca las funciones como desconocidas.** Le faltan las definiciones de ACF, conocidas como *stubs*. El código funciona igual. [Aquí explico cómo instalarlas](/blog/stubs-wordpress-cursor-vscode).
+**El editor marca las funciones como desconocidas.** El código funciona igual; al editor le faltan las definiciones de ACF, los *stubs*. [Aquí explico cómo instalarlas](/blog/stubs-wordpress-cursor-vscode).
