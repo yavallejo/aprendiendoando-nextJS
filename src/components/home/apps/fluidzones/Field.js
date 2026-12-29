@@ -135,7 +135,9 @@ export function Field({ ref, textRef, screenRef }) {
 
         // Quiet behind the text, and out of the demo's screen unless they form its zones
         const quiet = inside(text, x, y, 16) ? 0.35 : inside(screen, x, y) ? 0 : 1
-        const alpha = Math.max(clamp(sq.alpha + sq.focus * 0.75, 0, 0.95) * quiet, snap * 0.95)
+        // They fade near the top and the bottom, so the canvas has no visible edge
+        const edge = clamp(Math.min(y, h - y) / 90, 0, 1)
+        const alpha = Math.max(clamp(sq.alpha + sq.focus * 0.75, 0, 0.95) * quiet * edge, snap * 0.95)
         if (alpha < 0.01) continue
         const mix = Math.max(sq.focus * 0.9, snap)
         const color = sq.color.map((c, i) => Math.round(lerp(c, ACCENT[i], mix)))
@@ -144,7 +146,7 @@ export function Field({ ref, textRef, screenRef }) {
         ctx.save()
         ctx.translate(x, y)
         ctx.rotate(sq.rot * (1 - snap))
-        if (quiet > 0 && sq.focus * quiet > 0.15) {
+        if (sq.focus * quiet * edge > 0.15) {
           ctx.shadowColor = `rgba(${ACCENT},.9)`
           ctx.shadowBlur = 22 * sq.focus
         }

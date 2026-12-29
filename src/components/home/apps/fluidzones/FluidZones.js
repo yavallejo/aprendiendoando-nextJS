@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { useLanguage } from '@/components/LanguageProvider'
 import { BrewCommand } from '@/components/home/apps/fluidzones/BrewCommand'
 import { FluidZonesDemo } from '@/components/home/apps/fluidzones/Demo'
+import { Coupon } from '@/components/home/apps/fluidzones/Coupon'
 import { Dissolve } from '@/components/home/apps/fluidzones/Dissolve'
 import { Features } from '@/components/home/apps/fluidzones/Features'
 import { Field } from '@/components/home/apps/fluidzones/Field'
@@ -17,12 +18,12 @@ export function FluidZones() {
   const screenRef = useRef(null)
 
   return (
-    <div className="relative mt-40 bg-[#171310] text-white">
-      <Dissolve side="top" />
+    <div className="relative mt-48 bg-[#171310] text-white">
+      <Dissolve />
       {/* The glow and the dots of fluidzones.com */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(#ffffff14_1px,transparent_1.5px),radial-gradient(48rem_36rem_at_12%_26rem,#5a270d99,transparent),radial-gradient(52rem_44rem_at_92%_52rem,#38264f99,transparent)] [background-size:56px_56px,auto,auto]"
+        className="absolute inset-0 [mask-image:linear-gradient(transparent,#000_14rem,#000_calc(100%-14rem),transparent)] bg-[radial-gradient(#ffffff14_1px,transparent_1.5px),radial-gradient(48rem_36rem_at_12%_26rem,#5a270d99,transparent),radial-gradient(52rem_44rem_at_92%_52rem,#38264f99,transparent)] [background-size:56px_56px,auto,auto]"
       />
 
       <div className="relative px-6 pb-16 pt-12 lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,65rem)] lg:items-center lg:gap-12 lg:pb-24 lg:pl-[var(--edge)] lg:pt-20 xl:gap-16">
@@ -54,10 +55,10 @@ export function FluidZones() {
         <Field ref={fieldRef} textRef={textRef} screenRef={screenRef} />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 pb-24 lg:pb-32">
+      <div className="relative mx-auto max-w-[1200px] px-6 pb-20 lg:pb-24">
         <Features />
+        <Coupon />
       </div>
-      <Dissolve side="bottom" />
     </div>
   )
 }
