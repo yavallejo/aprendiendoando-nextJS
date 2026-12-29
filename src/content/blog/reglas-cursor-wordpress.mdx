@@ -1,0 +1,76 @@
+export const meta = {
+  title: 'Reglas de Cursor para WordPress: qué son y cómo escribir la tuya',
+  description:
+    'Crea reglas de proyecto en Cursor (ahora Grok Build) para que la IA respete las prácticas de WordPress, con un ejemplo listo para adaptar.',
+  date: '2026-12-28',
+  videoId: 'KOQwOnNAQok',
+}
+
+Le pides a la inteligencia artificial una función para tu tema y te devuelve PHP correcto, pero sin escapar los datos o con una consulta directa a la base de datos. No conoce tus normas. Las **reglas** se las recuerdan en cada conversación.
+
+Un aviso sobre el nombre: Cursor [pasó a llamarse Grok Build](https://forum.cursor.com/t/cursor-is-now-grok-build/179623) el 30 de noviembre de 2026. La carpeta de reglas se sigue llamando `.cursor`.
+
+## Dónde se guardan
+
+Las reglas de un proyecto son archivos `.mdc` dentro de `.cursor/rules`. Fíjate en la extensión: la documentación avisa de que en el editor un archivo `.md` normal en esa carpeta [se ignora](https://docs.grok.com/build/agents-window/rules).
+
+```bash
+mi-tema/
+  .cursor/
+    rules/
+      wordpress-php.mdc
+      estilos.mdc
+```
+
+Súbelas al repositorio para que todo el equipo trabaje con las mismas. Si vienes de un tutorial que usa un solo archivo `.cursorrules`, ese es el formato antiguo.
+
+## Cuándo se aplican
+
+Cada archivo empieza con unas propiedades que deciden cuándo entra en la conversación:
+
+- **Siempre:** `alwaysApply: true`.
+- **Con ciertos archivos:** `alwaysApply: false` y un patrón en `globs`.
+- **Cuando la IA lo crea útil:** `alwaysApply: false` y una `description` clara.
+- **Solo si la mencionas** con `@nombre`: sin `globs` ni `description`.
+
+Para WordPress suele convenir la segunda: las normas de PHP no hacen falta mientras editas CSS.
+
+## Una regla para empezar
+
+Guarda esto como `.cursor/rules/wordpress-php.mdc` y adáptalo:
+
+```markdown
+---
+globs: **/*.php
+alwaysApply: false
+---
+
+- Sigue los estándares de código de WordPress para PHP.
+- Escapa toda salida con esc_html(), esc_attr(), esc_url() o wp_kses_post().
+- Sanitiza los datos de entrada antes de guardarlos.
+- Verifica nonce y permisos en formularios y peticiones AJAX.
+- Usa $wpdb->prepare() si una consulta lleva variables.
+- Carga scripts y estilos con wp_enqueue_script() y wp_enqueue_style().
+- Usa el prefijo mitema_ en funciones, hooks y opciones.
+- No modifiques archivos del núcleo ni de plugins de terceros.
+```
+
+Las cinco primeras resumen prácticas del [manual de seguridad de WordPress](https://developer.wordpress.org/apis/security/) y de sus [estándares de código](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/). Cambia `mitema_` por tu prefijo.
+
+También puedes escribir `/create-rule` en el chat y describir lo que quieres: el agente crea el archivo por ti. Léelo antes de aceptarlo.
+
+## Qué hace buena a una regla
+
+- **Es concreta.** «Escapa la salida con `esc_html()`» sirve; «escribe código seguro» no cambia nada.
+- **Es corta.** Todo lo que se aplica ocupa espacio en cada conversación.
+- **Habla de tu proyecto.** Tu prefijo y tus carpetas aportan más que una teoría general.
+
+En [Cursor Directory](https://cursor.directory/) hay reglas compartidas por la comunidad. Úsalas como inspiración y quita lo que no se aplique a tu caso.
+
+## Comprueba que funciona
+
+Abre un archivo PHP del tema y pide algo que la regla deba cambiar, como «crea una función que muestre el título de un campo personalizado». Si la respuesta usa tu prefijo y escapa la salida, la regla está entrando.
+
+Una regla orienta, pero no garantiza nada. Revisa siempre el código, en especial permisos y consultas.
+
+¿Aún no tienes un proyecto en GitHub donde probarlo? Empieza por [tu primer proyecto con Cursor](/blog/primer-proyecto-cursor-github).
