@@ -1,27 +1,14 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { useLanguage } from '@/components/LanguageProvider'
+import { useCopy } from '@/components/home/apps/fluidzones/useCopy'
 
 const COMMAND = 'brew install --cask yavallejo/fluidzones/fluidzones'
 
 export function BrewCommand() {
   const { t } = useLanguage()
-  const [copied, setCopied] = useState(false)
-  const timer = useRef(null)
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(COMMAND)
-    } catch {
-      return // The command can still be selected by hand
-    }
-    setCopied(true)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setCopied(false), 2000)
-  }
+  const [copied, copy] = useCopy(COMMAND)
 
   return (
     <div className="flex max-w-[26rem] items-center rounded-[10px] bg-black/40 pl-4">
