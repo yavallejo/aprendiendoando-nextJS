@@ -4,8 +4,7 @@ import { useRef } from 'react'
 import { useLanguage } from '@/components/LanguageProvider'
 import { BrewCommand } from '@/components/home/apps/fluidzones/BrewCommand'
 import { FluidZonesDemo } from '@/components/home/apps/fluidzones/Demo'
-import { Coupon } from '@/components/home/apps/fluidzones/Coupon'
-import { Features } from '@/components/home/apps/fluidzones/Features'
+import { BuyButton, Coupon } from '@/components/home/apps/fluidzones/Coupon'
 import { Field } from '@/components/home/apps/fluidzones/Field'
 import { FluidZonesIcon } from '@/components/home/apps/fluidzones/Icon'
 
@@ -36,14 +35,18 @@ export function FluidZones() {
           </p>
           <p className="mt-6 max-w-[42ch] text-[1.0625rem] leading-[1.6]">{t('home.fluidzones.description')}</p>
           <p className="mt-3 max-w-[42ch] text-[1.0625rem] leading-[1.6] text-[#d3c7bd]">{t('home.fluidzones.story')}</p>
-          <a
-            href={`https://fluidzones.com/${lang === 'en' ? 'en' : 'es'}`}
-            target="_blank"
-            rel="noopener"
-            className="mb-4 mt-8 inline-flex min-h-11 items-center rounded-[10px] bg-[hsl(var(--accent-brand))] px-5 font-medium text-[#0A2233] transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            {t('home.fluidzones.get')}
-          </a>
+          <div className="mt-8 flex max-w-[26rem] flex-wrap gap-2.5">
+            <a
+              href={`https://fluidzones.com/${lang === 'en' ? 'en' : 'es'}`}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex min-h-11 flex-auto items-center justify-center rounded-[10px] bg-[hsl(var(--accent-brand))] px-4 font-medium text-[#0A2233] transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {t('home.fluidzones.get')}
+            </a>
+            <BuyButton />
+          </div>
+          <Coupon />
           <BrewCommand />
           <p className="mt-3 max-w-[42ch] text-[0.9375rem] leading-[1.5] text-[#d3c7bd]">{t('home.fluidzones.needs')}</p>
         </div>
@@ -51,11 +54,6 @@ export function FluidZones() {
           <FluidZonesDemo screenRef={screenRef} onLaunch={(zones) => fieldRef.current?.form(zones)} />
         </div>
         <Field ref={fieldRef} textRef={textRef} screenRef={screenRef} />
-      </div>
-
-      <Features />
-      <div className="relative mx-auto max-w-[1200px] px-6 pb-20 pt-6 lg:pb-24 lg:pt-12">
-        <Coupon />
       </div>
     </div>
   )
